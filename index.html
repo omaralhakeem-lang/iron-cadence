@@ -1,0 +1,3836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d100d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>إيقاع الحديد // كاليسثينكس عسكري</title>
+  <style>
+    :root {
+      --bg: #0c0f0c;
+      --surface: #141914;
+      --surface-2: #1b221b;
+      --surface-3: #232c23;
+      --border: #2b352b;
+      --border-strong: #3c4a3c;
+      --text: #eef1ea;
+      --text-muted: #9aa596;
+      --text-dim: #6c7769;
+      --accent: #e5a00d;
+      --accent-hover: #f2b022;
+      --accent-soft: rgba(229, 160, 13, 0.14);
+      --accent-ink: #0c0f0c;
+      --rest: #689f63;
+      --rest-soft: rgba(104, 159, 99, 0.16);
+      --danger: #e0483e;
+      --danger-soft: rgba(224, 72, 62, 0.16);
+      --ok: #5ea86b;
+      --ok-soft: rgba(94, 168, 107, 0.15);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-display: "Cairo", "Tajawal", "Barlow Condensed", "DIN Condensed", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-sans: "Cairo", "Tajawal", "Segoe UI", Tahoma, system-ui, -apple-system, Roboto, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100dvh;
+      overscroll-behavior-y: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      background-image:
+        radial-gradient(circle at 50% -15%, rgba(229, 160, 13, 0.08), transparent 48%),
+        linear-gradient(180deg, #0d110d 0%, #0a0d0a 100%);
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      border: 0;
+      background: none;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .lang-pill {
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: border-color 140ms ease, background 140ms ease, transform 100ms ease;
+    }
+
+    .lang-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lang-pill:active {
+      transform: scale(0.97);
+    }
+
+    html[dir="rtl"] .brand-title,
+    html[dir="rtl"] .brand-sub,
+    html[dir="rtl"] .preset-btn .p-name,
+    html[dir="rtl"] .preset-btn .p-meta,
+    html[dir="rtl"] .audio-pill,
+    html[dir="rtl"] .stage-tag,
+    html[dir="rtl"] .stage-source-badge,
+    html[dir="rtl"] .exercise-name,
+    html[dir="rtl"] .cue-chip,
+    html[dir="rtl"] .stage-bottom-row,
+    html[dir="rtl"] .tele-label,
+    html[dir="rtl"] .dial-phase,
+    html[dir="rtl"] .dial-sub,
+    html[dir="rtl"] .audio-queue-bar,
+    html[dir="rtl"] .ctrl-btn,
+    html[dir="rtl"] .tab-btn,
+    html[dir="rtl"] .btn-sm,
+    html[dir="rtl"] .badge,
+    html[dir="rtl"] .play-mini,
+    html[dir="rtl"] .plan-sub,
+    html[dir="rtl"] .picker-feedback,
+    html[dir="rtl"] .missing-banner strong,
+    html[dir="rtl"] .missing-banner-btn {
+      font-family: var(--font-sans);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    html[dir="rtl"] .exercise-name {
+      line-height: 1.15;
+    }
+
+    html[dir="rtl"] .next-label {
+      margin-left: 0;
+      margin-right: auto;
+    }
+
+    html[dir="rtl"] .plan-item {
+      text-align: right;
+    }
+
+    .ltr-num {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: var(--font-mono);
+    }
+
+    .audio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      transition: border-color 140ms ease, background 140ms ease, transform 100ms ease;
+    }
+
+    .audio-pill:active {
+      transform: scale(0.97);
+    }
+
+    .audio-pill.ready {
+      border-color: rgba(94, 168, 107, 0.45);
+      color: #b7e2be;
+    }
+
+    .audio-pill.warn {
+      border-color: rgba(229, 160, 13, 0.55);
+      color: #f6c963;
+    }
+
+    .audio-pill.missing {
+      border-color: rgba(224, 72, 62, 0.65);
+      background: var(--danger-soft);
+      color: #ffada7;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    .ready .dot { background: var(--ok); }
+    .warn .dot { background: var(--accent); }
+    .missing .dot { background: var(--danger); }
+
+    /* Preset Selector */
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .preset-btn {
+      padding: 9px 6px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      border: 1px solid transparent;
+      transition: background 140ms ease, border-color 140ms ease, transform 100ms ease;
+    }
+
+    .preset-btn:active {
+      transform: scale(0.98);
+    }
+
+    .preset-btn .p-name {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .preset-btn .p-meta {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-dim);
+    }
+
+    .preset-btn.active {
+      background: var(--surface-3);
+      border-color: var(--accent);
+    }
+
+    .preset-btn.active .p-name {
+      color: var(--accent);
+    }
+
+    .preset-btn.active .p-meta {
+      color: var(--text);
+    }
+
+    /* Missing File Alert Banner */
+    .missing-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--danger-soft);
+      border: 1px solid rgba(224, 72, 62, 0.65);
+      color: #ffd0cc;
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+
+    .missing-banner.visible {
+      display: flex;
+    }
+
+    .missing-banner strong {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #ffffff;
+      display: block;
+    }
+
+    .missing-banner-btn {
+      flex-shrink: 0;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--danger);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* 16:9 Tactical Exercise Display */
+    .stage-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #101510;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .stage-frame[data-phase="work"] {
+      border-color: rgba(229, 160, 13, 0.55);
+    }
+
+    .stage-frame[data-phase="rest"] {
+      border-color: rgba(104, 159, 99, 0.6);
+    }
+
+    .stage-frame[data-phase="complete"] {
+      border-color: rgba(94, 168, 107, 0.7);
+    }
+
+    .stage-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      background: #000;
+      z-index: 2;
+    }
+
+    .stage-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .stage-frame.has-video .stage-video {
+      display: block;
+    }
+
+    .stage-frame.has-video .stage-canvas {
+      display: none;
+    }
+
+    /* Tactical Card Background (shown when no MP4 is active) */
+    .tactical-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(229, 160, 13, 0.06) 0%, transparent 48%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 1px,
+          transparent 1px,
+          transparent 24px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 1px,
+          transparent 1px,
+          transparent 24px
+        ),
+        linear-gradient(180deg, #151b15 0%, #0f130f 100%);
+      transition: opacity 180ms ease;
+    }
+
+    .stage-frame[data-phase="rest"] .tactical-bg {
+      background:
+        linear-gradient(135deg, rgba(104, 159, 99, 0.14) 0%, transparent 55%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 1px,
+          transparent 1px,
+          transparent 24px
+        ),
+        linear-gradient(180deg, #131c14 0%, #0d130e 100%);
+    }
+
+    .stage-frame.has-video .tactical-bg {
+      opacity: 0;
+    }
+
+    .stage-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(8, 10, 8, 0.45) 0%, rgba(8, 10, 8, 0.08) 40%, rgba(8, 10, 8, 0.84) 100%);
+      opacity: 0;
+      transition: opacity 180ms ease;
+    }
+
+    .stage-frame.has-video .stage-scrim {
+      opacity: 1;
+    }
+
+    /* Corner brackets */
+    .reticle {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: rgba(238, 241, 234, 0.25);
+      border-style: solid;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .reticle.tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+    .reticle.tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+    .reticle.bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+    .reticle.br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+    .stage-content {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      padding: 16px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stage-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stage-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: rgba(12, 15, 12, 0.72);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+    }
+
+    .stage-frame[data-phase="rest"] .stage-tag {
+      color: #9dd498;
+      border-color: rgba(104, 159, 99, 0.5);
+    }
+
+    .stage-frame[data-phase="complete"] .stage-tag {
+      color: #a9e5b4;
+      border-color: rgba(94, 168, 107, 0.55);
+    }
+
+    .stage-source-badge {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 4px 7px;
+      border-radius: 4px;
+      background: rgba(12, 15, 12, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stage-center {
+      margin: auto 0;
+      padding: 4px 0;
+      max-width: 54%;
+    }
+
+    .stage-frame.has-video .stage-center {
+      margin-top: auto;
+      margin-bottom: 4px;
+      max-width: 100%;
+    }
+
+    .exercise-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 5vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
+    }
+
+    .exercise-cues {
+      margin: 6px 0 0;
+      font-size: clamp(0.74rem, 2.5vw, 0.84rem);
+      line-height: 1.38;
+      color: #d6ddd3;
+      max-width: 34ch;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    .stage-frame.has-video .exercise-cues {
+      font-size: 0.78rem;
+      color: #e4e9e1;
+    }
+
+    .stage-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .cue-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cue-chip {
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #cbd4c7;
+      font-size: 0.66rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .next-label {
+      margin-left: auto;
+      white-space: nowrap;
+      color: var(--text-muted);
+    }
+
+    .next-label strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .stage-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      z-index: 4;
+    }
+
+    .stage-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 120ms linear;
+    }
+
+    .stage-frame[data-phase="rest"] .stage-progress-fill {
+      background: var(--rest);
+    }
+
+    /* Main Timer + Telemetry Card */
+    .timer-deck {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .telemetry-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .tele-cell {
+      padding: 7px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .tele-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--text-dim);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .tele-val {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Circular Countdown Timer */
+    .dial-wrap {
+      position: relative;
+      width: min(216px, 58vw);
+      height: min(216px, 58vw);
+      display: grid;
+      place-items: center;
+    }
+
+    .dial-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      overflow: visible;
+    }
+
+    .dial-track {
+      fill: none;
+      stroke: var(--surface-3);
+      stroke-width: 11;
+    }
+
+    .dial-ticks {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.14);
+      stroke-width: 2;
+      stroke-dasharray: 2 13.7;
+    }
+
+    .dial-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 11;
+      stroke-linecap: butt;
+      transition: stroke 200ms ease;
+    }
+
+    .dial-wrap[data-phase="rest"] .dial-progress {
+      stroke: var(--rest);
+    }
+
+    .dial-wrap[data-phase="complete"] .dial-progress {
+      stroke: var(--ok);
+    }
+
+    .dial-wrap[data-urgent="true"] .dial-progress {
+      stroke: var(--danger);
+    }
+
+    .dial-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .dial-phase {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .dial-wrap[data-phase="rest"] .dial-phase {
+      color: #9dd498;
+    }
+
+    .dial-wrap[data-phase="complete"] .dial-phase {
+      color: #a9e5b4;
+    }
+
+    .dial-wrap[data-urgent="true"] .dial-phase {
+      color: #ff9f98;
+    }
+
+    .dial-time {
+      font-family: var(--font-mono);
+      font-size: clamp(2.55rem, 11vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
+    .dial-sub {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Live Audio Queue Bar */
+    .audio-queue-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .audio-queue-bar.playing {
+      border-color: rgba(229, 160, 13, 0.45);
+      color: var(--text);
+    }
+
+    .audio-queue-bar.error {
+      border-color: rgba(224, 72, 62, 0.6);
+      background: var(--danger-soft);
+      color: #ffd0cc;
+    }
+
+    .aq-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .aq-status-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      height: 4px;
+      background: var(--text-dim);
+      border-radius: 1px;
+    }
+
+    .audio-queue-bar.playing .eq-bars span {
+      background: var(--accent);
+      animation: eqPulse 0.65s ease-in-out infinite alternate;
+    }
+
+    .audio-queue-bar.playing .eq-bars span:nth-child(2) { animation-delay: 0.16s; }
+    .audio-queue-bar.playing .eq-bars span:nth-child(3) { animation-delay: 0.32s; }
+
+    @keyframes eqPulse {
+      from { height: 3px; }
+      to { height: 12px; }
+    }
+
+    .aq-right {
+      flex-shrink: 0;
+      color: var(--text-dim);
+      font-size: 0.68rem;
+    }
+
+    /* Controls */
+    .controls {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      min-height: 52px;
+      padding: 12px 10px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background 140ms ease, border-color 140ms ease, transform 90ms ease;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.97);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .ctrl-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .ctrl-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .ctrl-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .ctrl-secondary:hover:not(:disabled) {
+      background: var(--surface-3);
+    }
+
+    /* Utility Tabs (Audio Files / Video Loops / Workout Plan) */
+    .drawer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .tab-btn {
+      padding: 11px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: color 140ms ease, border-color 140ms ease, background 140ms ease;
+    }
+
+    .drawer-tabs .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 14px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .panel-intro {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 140ms ease, transform 90ms ease;
+    }
+
+    .btn-sm:active {
+      transform: scale(0.97);
+    }
+
+    .btn-sm.accent {
+      background: var(--accent);
+      color: var(--accent-ink);
+      flex: 1 1 auto;
+    }
+
+    .btn-sm.ghost {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-sm.danger {
+      background: var(--danger-soft);
+      border: 1px solid rgba(224, 72, 62, 0.5);
+      color: #ffc5c0;
+    }
+
+    .picker-feedback {
+      display: none;
+      margin: 0 0 12px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .picker-feedback.visible {
+      display: block;
+    }
+
+    /* 12-file Audio Manifest List */
+    .manifest-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .manifest-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .manifest-item.is-missing {
+      border-color: rgba(224, 72, 62, 0.45);
+      background: rgba(224, 72, 62, 0.07);
+    }
+
+    .m-info {
+      min-width: 0;
+    }
+
+    .m-file {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .m-role {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .m-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      padding: 3px 7px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge.ok {
+      background: var(--ok-soft);
+      color: #a9e5b4;
+      border: 1px solid rgba(94, 168, 107, 0.4);
+    }
+
+    .badge.missing {
+      background: var(--danger-soft);
+      color: #ffb8b3;
+      border: 1px solid rgba(224, 72, 62, 0.45);
+    }
+
+    .badge.neutral {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .play-mini {
+      padding: 5px 8px;
+      border-radius: 4px;
+      background: var(--surface-3);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--text);
+      text-transform: uppercase;
+    }
+
+    .play-mini:active {
+      transform: scale(0.95);
+    }
+
+    /* Workout Queue List */
+    .plan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .plan-item {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+
+    .plan-item.current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .plan-item.done {
+      opacity: 0.55;
+    }
+
+    .plan-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .plan-idx {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      width: 24px;
+      flex-shrink: 0;
+    }
+
+    .plan-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .plan-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .plan-dur {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .plan-item.current .plan-dur {
+      color: var(--accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (min-width: 600px) {
+      body {
+        padding-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e5a00d" stroke-width="2.2" stroke-linecap="square">
+            <path d="M4 17l8-10 8 10" />
+            <path d="M7.5 17l4.5-5.5 4.5 5.5" />
+          </svg>
+        </div>
+        <div>
+          <div id="brandTitle" class="brand-title">إيقاع الحديد</div>
+          <div id="brandSub" class="brand-sub">كاليسثينكس عسكري // بدون إنترنت</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="langToggleBtn" class="lang-pill" type="button" aria-label="Switch language">EN</button>
+        <button id="audioStatusPill" class="audio-pill warn" type="button" aria-label="Open audio files panel">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="audioPillText">جاري الفحص...</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Difficulty Presets -->
+    <section class="presets" role="radiogroup" aria-label="Workout Difficulty Preset">
+      <button class="preset-btn" data-preset="beginner" type="button" role="radio" aria-checked="false">
+        <span class="p-name">Beginner</span>
+        <span class="p-meta">30s / 20s · 2 Rnd</span>
+      </button>
+      <button class="preset-btn active" data-preset="intermediate" type="button" role="radio" aria-checked="true">
+        <span class="p-name">Intermediate</span>
+        <span class="p-meta">45s / 15s · 3 Rnd</span>
+      </button>
+      <button class="preset-btn" data-preset="advanced" type="button" role="radio" aria-checked="false">
+        <span class="p-name">Advanced</span>
+        <span class="p-meta">50s / 10s · 4 Rnd</span>
+      </button>
+    </section>
+
+    <!-- Missing Audio File Alert Banner -->
+    <section id="missingBanner" class="missing-banner" role="alert" aria-live="assertive">
+      <div>
+        <strong id="missingBannerTitle">MISSING AUDIO FILE</strong>
+        <span id="missingBannerDetail">Load your 12 MP3 files once to save them offline on this device.</span>
+      </div>
+      <button id="missingBannerAction" class="missing-banner-btn" type="button">Load MP3s</button>
+    </section>
+
+    <!-- 16:9 Exercise Display (Optional Local MP4 Loop or Tactical Card) -->
+    <section id="stageFrame" class="stage-frame" data-phase="ready" aria-label="Current Exercise Display">
+      <div class="tactical-bg" aria-hidden="true"></div>
+      <canvas id="stageCanvas" class="stage-canvas" aria-hidden="true"></canvas>
+      <video id="stageVideo" class="stage-video" muted loop playsinline webkit-playsinline preload="auto"></video>
+      <div class="stage-scrim" aria-hidden="true"></div>
+      <span class="reticle tl" aria-hidden="true"></span>
+      <span class="reticle tr" aria-hidden="true"></span>
+      <span class="reticle bl" aria-hidden="true"></span>
+      <span class="reticle br" aria-hidden="true"></span>
+
+      <div class="stage-content">
+        <div class="stage-top-row">
+          <span id="stageTag" class="stage-tag">STANDBY // BRIEFING</span>
+          <span id="stageSourceBadge" class="stage-source-badge">TACTICAL CARD</span>
+        </div>
+
+        <div class="stage-center">
+          <h1 id="exerciseName" class="exercise-name">JUMPING JACKS</h1>
+          <p id="exerciseCues" class="exercise-cues">Crisp rhythm, full overhead arm extension, land softly on balls of feet.</p>
+        </div>
+
+        <div class="stage-bottom-row">
+          <div id="cueChips" class="cue-chips">
+            <span class="cue-chip">CARDIO</span>
+            <span class="cue-chip">WARM-UP</span>
+          </div>
+          <div id="nextLabel" class="next-label">NEXT: <strong>REST 15S</strong></div>
+        </div>
+      </div>
+
+      <div class="stage-progress-track" aria-hidden="true">
+        <div id="stageProgressFill" class="stage-progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Circular Countdown Timer & Controls -->
+    <section class="timer-deck" aria-label="Workout Timer and Controls">
+      <div class="telemetry-row">
+        <div class="tele-cell">
+          <div id="teleRoundLabel" class="tele-label">الجولة</div>
+          <div id="teleRound" class="tele-val ltr-num">1 / 3</div>
+        </div>
+        <div class="tele-cell">
+          <div id="teleStepLabel" class="tele-label">المرحلة</div>
+          <div id="teleStep" class="tele-val ltr-num">1 / 36</div>
+        </div>
+        <div class="tele-cell">
+          <div id="teleTotalLabel" class="tele-label">المتبقي</div>
+          <div id="teleTotal" class="tele-val ltr-num">18:45</div>
+        </div>
+      </div>
+
+      <div id="dialWrap" class="dial-wrap" data-phase="ready" data-urgent="false">
+        <svg class="dial-svg" viewBox="0 0 220 220" aria-hidden="true">
+          <circle class="dial-track" cx="110" cy="110" r="94" />
+          <circle class="dial-ticks" cx="110" cy="110" r="80" />
+          <circle id="dialProgress" class="dial-progress" cx="110" cy="110" r="94" />
+        </svg>
+        <div class="dial-center">
+          <div id="dialPhase" class="dial-phase">جاهز</div>
+          <div id="dialTime" class="dial-time ltr-num">00:45</div>
+          <div id="dialSub" class="dial-sub">اضغط ابدأ لتفعيل الصوت</div>
+        </div>
+      </div>
+
+      <div id="audioQueueBar" class="audio-queue-bar" aria-live="polite">
+        <div class="aq-left">
+          <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span id="aqStatusText" class="aq-status-text">طابور الصوت: في الانتظار</span>
+        </div>
+        <span id="aqQueueCount" class="aq-right ltr-num">Q:0</span>
+      </div>
+
+      <div class="controls">
+        <button id="resetBtn" class="ctrl-btn ctrl-secondary" type="button">إعادة</button>
+        <button id="startPauseBtn" class="ctrl-btn ctrl-primary" type="button">ابدأ</button>
+        <button id="skipBtn" class="ctrl-btn ctrl-secondary" type="button">تخطي</button>
+      </div>
+    </section>
+
+    <!-- Audio Manager / Video Loops / Plan Drawer -->
+    <section class="drawer-card" id="drawerCard">
+      <div class="drawer-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="audio" type="button" role="tab" aria-selected="true">Audio (12)</button>
+        <button class="tab-btn" data-tab="video" type="button" role="tab" aria-selected="false">MP4 Loops</button>
+        <button class="tab-btn" data-tab="plan" type="button" role="tab" aria-selected="false">Sequence</button>
+      </div>
+
+      <!-- Audio Tab -->
+      <div id="tab-audio" class="tab-panel active" role="tabpanel">
+        <p id="audioPanelIntro" class="panel-intro">
+          يشغّل فقط ملفاتك الـ 12 الحقيقية (MP3). يتحقق تلقائياً من مجلد <code>./audio/</code> على الاستضافات المجانية، أو اختر جميع الملفات مرة واحدة من هاتفك ليتم حفظها دائماً في IndexedDB.
+        </p>
+
+        <div class="action-row">
+          <button id="pickAudioBtn" class="btn-sm accent" type="button">تحميل ملفات MP3 (حفظ دائم)</button>
+          <button id="rescanAudioBtn" class="btn-sm ghost" type="button">فحص ./audio/</button>
+          <button id="clearAudioBtn" class="btn-sm danger" type="button">مسح المحفوظ</button>
+        </div>
+
+        <input id="audioFileInput" type="file" accept=".mp3,audio/mpeg,audio/*" multiple hidden />
+        <div id="audioPickerFeedback" class="picker-feedback" role="status"></div>
+
+        <div id="audioManifestList" class="manifest-list"></div>
+      </div>
+
+      <!-- Optional MP4 Loops Tab -->
+      <div id="tab-video" class="tab-panel" role="tabpanel">
+        <p id="videoPanelIntro" class="panel-intro">
+          مقاطع MP4 اختيارية بنسبة 16:9 لكل تمرين. تُحمَّل تلقائياً من <code>./video/</code> أو اخترها مرة واحدة من هاتفك لحفظها في IndexedDB. بدونها تظهر البطاقة التكتيكية تلقائياً.
+        </p>
+
+        <div class="action-row">
+          <button id="pickVideoBtn" class="btn-sm accent" type="button">تحميل مقاطع MP4 (حفظ دائم)</button>
+          <button id="rescanVideoBtn" class="btn-sm ghost" type="button">فحص ./video/</button>
+          <button id="clearVideoBtn" class="btn-sm danger" type="button">مسح MP4</button>
+        </div>
+
+        <input id="videoFileInput" type="file" accept=".mp4,video/mp4,video/*" multiple hidden />
+        <div id="videoPickerFeedback" class="picker-feedback" role="status"></div>
+
+        <div id="videoManifestList" class="manifest-list"></div>
+      </div>
+
+      <!-- Workout Sequence Tab -->
+      <div id="tab-plan" class="tab-panel" role="tabpanel">
+        <p class="panel-intro" id="planSummaryText">
+          Tap any step below to jump directly to that interval.
+        </p>
+        <div id="planList" class="plan-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =====================================================================
+         0. BILINGUAL LOCALIZATION (ARABIC DEFAULT + ENGLISH TOGGLE)
+         ===================================================================== */
+      const I18N = {
+        ar: {
+          pageTitle: "إيقاع الحديد // كاليسثينكس عسكري",
+          brandTitle: "إيقاع الحديد",
+          brandSub: "كاليسثينكس عسكري // بدون إنترنت",
+          langToggle: "EN",
+          scanning: "جاري الفحص...",
+          audioPill: (loaded, total) => `الصوت ${loaded}/${total}`,
+          tabAudio: (loaded, total) => `الصوت (${loaded}/${total})`,
+          tabVideo: "فيديو MP4",
+          tabPlan: "التسلسل",
+          roundLabel: "الجولة",
+          stepLabel: "المرحلة",
+          totalLabel: "المتبقي",
+          btnReset: "إعادة",
+          btnStart: "ابدأ",
+          btnPause: "إيقاف مؤقت",
+          btnResume: "متابعة",
+          btnRestart: "إعادة التمرين",
+          btnSkip: "تخطي",
+          btnLoadMp3: "تحميل MP3",
+          btnUnlock: "تفعيل الصوت",
+          btnTest: "تجربة",
+          pickAudioBtn: "تحميل ملفات MP3 (حفظ دائم)",
+          rescanAudioBtn: "فحص ./audio/",
+          clearAudioBtn: "مسح المحفوظ",
+          pickVideoBtn: "تحميل مقاطع MP4 (حفظ دائم)",
+          rescanVideoBtn: "فحص ./video/",
+          clearVideoBtn: "مسح MP4",
+          audioPanelIntro: "يشغّل فقط ملفاتك الـ 12 الحقيقية (MP3). يتحقق تلقائياً من مجلد <code>./audio/</code> على الاستضافات المجانية، أو اختر جميع الملفات مرة واحدة من هاتفك ليتم حفظها دائماً في IndexedDB.",
+          videoPanelIntro: "مقاطع MP4 اختيارية بنسبة 16:9 لكل تمرين. تُحمَّل تلقائياً من <code>./video/</code> أو اخترها مرة واحدة من هاتفك لحفظها في IndexedDB. بدونها تظهر البطاقة التكتيكية تلقائياً.",
+          phaseReady: "جاهز",
+          phaseIntro: "استعد",
+          phaseWork: "تمرين",
+          phaseRest: "راحة",
+          phaseStretch: "إطالة",
+          phasePaused: "متوقف مؤقتاً",
+          phaseComplete: "مكتمل",
+          dialTapStart: (presetLabel) => `${presetLabel} · اضغط ابدأ`,
+          dialFinished: (presetLabel) => `اكتمل مستوى ${presetLabel}`,
+          stageCardBadge: "عرض متحرك",
+          stageVideoBadge: "فيديو MP4",
+          stageDebriefBadge: "تقرير",
+          missionCompleteTag: "المهمة مكتملة",
+          workoutCompleteTitle: "اكتمل التمرين",
+          workoutCompleteCues: "أنهيت جميع الجولات وإطالة التبريد بنجاح. اشرب الماء وسجّل جلستك.",
+          doneChip: "مكتمل 100%",
+          statusClear: "الحالة: <strong>منجز</strong>",
+          nextPrefix: (title, sec) => `التالي: <strong>${title} (${sec}ث)</strong>`,
+          nextFinish: "التالي: <strong>النهاية</strong>",
+          restTitle: "راحة تكتيكية",
+          restFinalTitle: "استعد للإطالة",
+          restCode: (r, total) => `راحة // الجولة ${r}/${total}`,
+          restFinalCode: "استشفاء // المرحلة الأخيرة",
+          restCues: "أرخِ عضلاتك وتحكم بالتنفس: شهيق 4 ثوانٍ من الأنف وزفير بطيء.",
+          restTags: ["استشفاء", "تنفس"],
+          badgeSaved: "محفوظ",
+          badgeHosted: "./audio/",
+          badgeMissing: "مفقود",
+          badgeSavedMp4: "MP4 محفوظ",
+          badgeHostedMp4: "./video/",
+          badgeCardMode: "وضع البطاقة",
+          qPlaying: (f) => `جاري التشغيل: ${f}`,
+          qMissing: (f) => `ملف مفقود: ${f}`,
+          qNone: "الصوت: لا توجد ملفات MP3 محمّلة",
+          qPartial: (loaded, missing) => `الصوت: ${loaded}/12 جاهز (${missing} مفقود)`,
+          qReady: "طابور الصوت: جاهز (12/12 MP3)",
+          alertNoFilesTitle: "لا توجد ملفات MP3 محمّلة (0/12)",
+          alertNoFilesDetail: "لم يُعثر على ملفات في ./audio/ أو IndexedDB. اضغط تحميل MP3 مرة واحدة لحفظ ملفاتك الـ 12 دون إنترنت.",
+          alertLockedTitle: (f) => `الصوت مقفل: ${f}`,
+          alertLockedDetail: "اضغط ابدأ أو تجربة مرة واحدة لتفعيل تشغيل الصوت على الهاتف.",
+          alertErrorTitle: (f) => `خطأ في ملف الصوت: ${f}`,
+          alertErrorDetail: "تعذر فك تشفير الملف أو تحميله. أعد اختيار ملف MP3 هذا.",
+          alertMissingTitle: (f) => `ملف صوتي مفقود: ${f}`,
+          alertMissingDetail: "غير موجود في ./audio/ أو الذاكرة المحلية IndexedDB. اختر ملفاتك الـ 12 مرة واحدة.",
+          planSummary: (cfg, totalStr) => `${cfg.label}: ${cfg.rounds} جولات · ${cfg.workSec}ث تمرين / ${cfg.restSec}ث راحة + ${cfg.stretchSec}ث إطالة · الإجمالي ${totalStr}. اضغط أي مرحلة للانتقال إليها.`,
+          planRoundMeta: (r, total) => `الجولة ${r}/${total}`,
+          planRestMeta: "راحة",
+          fbSavedIdb: "تم الحفظ في IndexedDB للتمارين القادمة.",
+          fbSessionOnly: "تم التحميل لهذه الجلسة فقط (المتصفح منع IndexedDB).",
+          fbAudioMatched: (n, note) => `تمت مطابقة ${n} ملف(ات). ${note}`,
+          fbIgnored: (list) => `تم تجاهل ملفات غير معروفة: ${list}`,
+          fbScanning: "جاري فحص ./audio/ ...",
+          fbScanDone: (n) => `انتهى الفحص: ${n}/12 ملف صوتي جاهز.`,
+          fbAudioCleared: "تم مسح ملفات MP3 المحفوظة من IndexedDB وإعادة فحص ./audio/.",
+          fbVideoLoaded: (n, note) => `تم تحميل ${n} مقطع MP4. ${note}`,
+          fbVideoCleared: "تم مسح مقاطع MP4 المحفوظة.",
+          presetMeta: (work, rest, rounds) => `${work}ث / ${rest}ث · ${rounds} جولات`
+        },
+        en: {
+          pageTitle: "IRON CADENCE // Military Calisthenics",
+          brandTitle: "Iron Cadence",
+          brandSub: "Military Calisthenics // Offline",
+          langToggle: "عربي",
+          scanning: "SCANNING...",
+          audioPill: (loaded, total) => `AUDIO ${loaded}/${total}`,
+          tabAudio: (loaded, total) => `Audio (${loaded}/${total})`,
+          tabVideo: "MP4 Loops",
+          tabPlan: "Sequence",
+          roundLabel: "Round",
+          stepLabel: "Step",
+          totalLabel: "Total Left",
+          btnReset: "Reset",
+          btnStart: "Start",
+          btnPause: "Pause",
+          btnResume: "Resume",
+          btnRestart: "Restart",
+          btnSkip: "Skip",
+          btnLoadMp3: "Load MP3s",
+          btnUnlock: "Unlock",
+          btnTest: "Test",
+          pickAudioBtn: "Load Local MP3s (Save)",
+          rescanAudioBtn: "Scan ./audio/",
+          clearAudioBtn: "Clear Saved",
+          pickVideoBtn: "Load Local MP4s (Save)",
+          rescanVideoBtn: "Scan ./video/",
+          clearVideoBtn: "Clear MP4s",
+          audioPanelIntro: "Plays only your 12 real MP3 voice files. Auto-loads from <code>./audio/</code> on static hosts (Netlify Drop, GitHub Pages), or pick all 12 MP3s once from your phone to save them permanently in IndexedDB.",
+          videoPanelIntro: "Optional 16:9 local MP4 loops for each exercise. Auto-loads from <code>./video/</code> if hosted, or select local <code>.mp4</code> files once to save in IndexedDB. Without MP4s, the clean tactical card displays automatically.",
+          phaseReady: "READY",
+          phaseIntro: "GET READY",
+          phaseWork: "WORK",
+          phaseRest: "REST",
+          phaseStretch: "STRETCH",
+          phasePaused: "PAUSED",
+          phaseComplete: "COMPLETE",
+          dialTapStart: (presetLabel) => `${presetLabel.toUpperCase()} · TAP START`,
+          dialFinished: (presetLabel) => `${presetLabel.toUpperCase()} FINISHED`,
+          stageCardBadge: "LIVE DEMO",
+          stageVideoBadge: "MP4 LOOP",
+          stageDebriefBadge: "DEBRIEF",
+          missionCompleteTag: "MISSION COMPLETE",
+          workoutCompleteTitle: "WORKOUT COMPLETE",
+          workoutCompleteCues: "All rounds and cool-down stretch completed. Hydrate and log your session.",
+          doneChip: "100% DONE",
+          statusClear: "STATUS: <strong>CLEAR</strong>",
+          nextPrefix: (title, sec) => `NEXT: <strong>${title.toUpperCase()} (${sec}S)</strong>`,
+          nextFinish: "NEXT: <strong>FINISH</strong>",
+          restTitle: "Tactical Rest",
+          restFinalTitle: "Prepare For Stretch",
+          restCode: (r, total) => `REST // ROUND ${r}/${total}`,
+          restFinalCode: "RECOVERY // FINAL TRANSITION",
+          restCues: "Shake out tension, control breathing: inhale 4 seconds through nose, exhale slow.",
+          restTags: ["RECOVERY", "BREATHE"],
+          badgeSaved: "SAVED",
+          badgeHosted: "./audio/",
+          badgeMissing: "MISSING",
+          badgeSavedMp4: "SAVED MP4",
+          badgeHostedMp4: "./video/",
+          badgeCardMode: "CARD MODE",
+          qPlaying: (f) => `PLAYING: ${f}`,
+          qMissing: (f) => `MISSING: ${f}`,
+          qNone: "AUDIO: NO MP3 FILES LOADED",
+          qPartial: (loaded, missing) => `AUDIO: ${loaded}/12 LOADED (${missing} MISSING)`,
+          qReady: "AUDIO QUEUE: READY (12/12 MP3)",
+          alertNoFilesTitle: "NO MP3 FILES LOADED (0/12)",
+          alertNoFilesDetail: "No files detected in ./audio/ or IndexedDB. Tap Load MP3s once to save your 12 voice files offline.",
+          alertLockedTitle: (f) => `AUDIO LOCKED: ${f}`,
+          alertLockedDetail: "Tap Start or Play once to unlock mobile audio playback.",
+          alertErrorTitle: (f) => `AUDIO ERROR: ${f}`,
+          alertErrorDetail: "File could not decode or failed to load. Re-select this MP3.",
+          alertMissingTitle: (f) => `MISSING AUDIO: ${f}`,
+          alertMissingDetail: "Not found in ./audio/ or local IndexedDB storage. Select your 12 MP3s once.",
+          planSummary: (cfg, totalStr) => `${cfg.label}: ${cfg.rounds} rounds · ${cfg.workSec}s work / ${cfg.restSec}s rest + ${cfg.stretchSec}s stretch · Total ${totalStr}. Tap any step to jump.`,
+          planRoundMeta: (r, total) => `ROUND ${r}/${total}`,
+          planRestMeta: "REST",
+          fbSavedIdb: "Saved in IndexedDB for future mornings.",
+          fbSessionOnly: "Loaded for this session (IndexedDB storage blocked by browser privacy mode).",
+          fbAudioMatched: (n, note) => `Matched ${n} file(s). ${note}`,
+          fbIgnored: (list) => `Ignored unrecognized: ${list}`,
+          fbScanning: "Scanning ./audio/ ...",
+          fbScanDone: (n) => `Scan complete: ${n}/12 tracks ready.`,
+          fbAudioCleared: "Cleared locally saved MP3s from IndexedDB and re-checked ./audio/.",
+          fbVideoLoaded: (n, note) => `Loaded ${n} MP4 loop(s). ${note}`,
+          fbVideoCleared: "Cleared locally saved MP4 loops.",
+          presetMeta: (work, rest, rounds) => `${work}s / ${rest}s · ${rounds} Rnd`
+        }
+      };
+
+      function loadSavedLang() {
+        try {
+          const saved = localStorage.getItem("iron_cadence_lang");
+          if (saved === "ar" || saved === "en") return saved;
+        } catch (_) {}
+        return "ar";
+      }
+
+      let currentLang = loadSavedLang();
+      function t() { return I18N[currentLang]; }
+
+      /* =====================================================================
+         1. EXACT 12 MP3 MANIFEST & EXERCISE DEFINITIONS (NO TTS / NO FALLBACK)
+         ===================================================================== */
+      const AUDIO_MANIFEST = [
+        { file: "start_workout.mp3",    role: { ar: "أمر بدء التمرين", en: "Workout start command" } },
+        { file: "countdown_321.mp3",    role: { ar: "عدّ تنازلي 3-2-1 قبل الانتقال", en: "3-2-1 transition countdown" } },
+        { file: "rest_start.mp3",       role: { ar: "بداية فترة الراحة", en: "Rest interval begin" } },
+        { file: "halfway.mp3",          role: { ar: "تنبيه منتصف التمرين", en: "Midpoint work callout" } },
+        { file: "workout_complete.mp3", role: { ar: "نداء إتمام التمرين", en: "Mission complete callout" } },
+        { file: "ex_jumping_jacks.mp3", role: { ar: "تمرين: قفز الجاك", en: "Exercise: Jumping Jacks" } },
+        { file: "ex_pushups.mp3",       role: { ar: "تمرين: الضغط", en: "Exercise: Push-Ups" } },
+        { file: "ex_squats.mp3",        role: { ar: "تمرين: القرفصاء", en: "Exercise: Bodyweight Squats" } },
+        { file: "ex_plank.mp3",         role: { ar: "تمرين: البلانك على الساعدين", en: "Exercise: Forearm Plank" } },
+        { file: "ex_high_knees.mp3",    role: { ar: "تمرين: رفع الركبتين عالياً", en: "Exercise: High Knees" } },
+        { file: "ex_burpees.mp3",       role: { ar: "تمرين: البيربي", en: "Exercise: Burpees" } },
+        { file: "ex_stretch.mp3",       role: { ar: "تمرين: إطالة التبريد", en: "Exercise: Cool-Down Stretch" } }
+      ];
+
+      const REQUIRED_AUDIO_SET = new Set(AUDIO_MANIFEST.map(item => item.file));
+
+      const EXERCISES = [
+        {
+          id: "ex_jumping_jacks",
+          name: { ar: "قفز الجاك", en: "Jumping Jacks" },
+          audio: "ex_jumping_jacks.mp3",
+          video: "ex_jumping_jacks.mp4",
+          code: { ar: "تمرين 01 // إحماء", en: "EX-01 // WARM-UP" },
+          cues: {
+            ar: "إيقاع ثابت، مدّ الذراعين بالكامل للأعلى، والهبوط بخفة على مقدمة القدمين.",
+            en: "Crisp rhythm, full overhead extension, soft landings on balls of feet."
+          },
+          tags: { ar: ["كارديو", "الجسم كامل"], en: ["CARDIO", "FULL BODY"] }
+        },
+        {
+          id: "ex_pushups",
+          name: { ar: "تمارين الضغط", en: "Push-Ups" },
+          audio: "ex_pushups.mp3",
+          video: "ex_pushups.mp4",
+          code: { ar: "تمرين 02 // دفع علوي", en: "EX-02 // UPPER PUSH" },
+          cues: {
+            ar: "جسم مستقيم كاللوح، المرفقان بزاوية 45 درجة، والصدر يقترب من الأرض.",
+            en: "Rigid plank line, elbows tracked 45 degrees, chest hovers above deck."
+          },
+          tags: { ar: ["صدر", "ترايسبس", "بطن"], en: ["CHEST", "TRICEPS", "CORE"] }
+        },
+        {
+          id: "ex_squats",
+          name: { ar: "القرفصاء بوزن الجسم", en: "Bodyweight Squats" },
+          audio: "ex_squats.mp3",
+          video: "ex_squats.mp4",
+          code: { ar: "تمرين 03 // قوة سفلية", en: "EX-03 // LOWER DRIVE" },
+          cues: {
+            ar: "الكعبان ثابتان على الأرض، الركبتان بمحاذاة الأصابع، نزول كامل وصعود قوي.",
+            en: "Heels planted, knees track over toes, break parallel and drive tall."
+          },
+          tags: { ar: ["فخذين", "أرداف"], en: ["QUADS", "GLUTES"] }
+        },
+        {
+          id: "ex_plank",
+          name: { ar: "البلانك على الساعدين", en: "Forearm Plank" },
+          audio: "ex_plank.mp3",
+          video: "ex_plank.mp4",
+          code: { ar: "تمرين 04 // ثبات البطن", en: "EX-04 // CORE ISO" },
+          cues: {
+            ar: "المرفقان تحت الكتفين، شدّ البطن والأرداف بإحكام، وتنفس أنفي منتظم.",
+            en: "Elbows under shoulders, glutes locked, ribs braced, steady nasal breathing."
+          },
+          tags: { ar: ["بطن", "ثبات"], en: ["CORE", "STABILITY"] }
+        },
+        {
+          id: "ex_high_knees",
+          name: { ar: "رفع الركبتين عالياً", en: "High Knees" },
+          audio: "ex_high_knees.mp3",
+          video: "ex_high_knees.mp4",
+          code: { ar: "تمرين 05 // إيقاع سريع", en: "EX-05 // SPRINT CADENCE" },
+          cues: {
+            ar: "ارفع الركبتين فوق مستوى الحوض، حرّك الذراعين بقوة، وحافظ على استقامة الجذع.",
+            en: "Drive knees above hip height, pump arms aggressively, stay tall."
+          },
+          tags: { ar: ["سرعة", "لياقة"], en: ["SPEED", "CONDITIONING"] }
+        },
+        {
+          id: "ex_burpees",
+          name: { ar: "البيربي العسكري", en: "Burpees" },
+          audio: "ex_burpees.mp3",
+          video: "ex_burpees.mp4",
+          code: { ar: "تمرين 06 // تحمل قتالي", en: "EX-06 // FULL COMBAT" },
+          cues: {
+            ar: "نزول متزن، سحب القدمين بسرعة، وقفزة عمودية انفجارية في كل تكرار.",
+            en: "Drop controlled, snap hips forward, explosive vertical jump every rep."
+          },
+          tags: { ar: ["تحمل", "قوة انفجارية"], en: ["METCON", "POWER"] }
+        },
+        {
+          id: "ex_stretch",
+          name: { ar: "إطالة التبريد", en: "Cool-Down Stretch" },
+          audio: "ex_stretch.mp3",
+          video: "ex_stretch.mp4",
+          code: { ar: "تمرين 07 // استشفاء", en: "EX-07 // RECOVERY" },
+          cues: {
+            ar: "زفير عميق وبطيء، إطالة عضلات الورك والأوتار الخلفية والصدر والكتفين.",
+            en: "Slow deep exhales, lengthen hip flexors, hamstrings, chest, and shoulders."
+          },
+          tags: { ar: ["مرونة", "تبريد"], en: ["MOBILITY", "COOLDOWN"] }
+        }
+      ];
+
+      const CORE_EXERCISES = EXERCISES.slice(0, 6);
+      const STRETCH_EXERCISE = EXERCISES[6];
+
+      const PRESETS = {
+        beginner: {
+          key: "beginner",
+          label: { ar: "مبتدئ", en: "Beginner" },
+          rounds: 2,
+          workSec: 30,
+          restSec: 20,
+          stretchSec: 45
+        },
+        intermediate: {
+          key: "intermediate",
+          label: { ar: "متوسط", en: "Intermediate" },
+          rounds: 3,
+          workSec: 45,
+          restSec: 15,
+          stretchSec: 60
+        },
+        advanced: {
+          key: "advanced",
+          label: { ar: "متقدم", en: "Advanced" },
+          rounds: 4,
+          workSec: 50,
+          restSec: 10,
+          stretchSec: 60
+        }
+      };
+
+      /* =====================================================================
+         2. INDEXEDDB PERSISTENCE (AUDIO MP3s + OPTIONAL VIDEO MP4s)
+         ===================================================================== */
+      const DB_NAME = "IronCadenceMediaDB";
+      const DB_VERSION = 1;
+      const STORE_AUDIO = "audio_files";
+      const STORE_VIDEO = "video_files";
+
+      function openMediaDB() {
+        return new Promise((resolve, reject) => {
+          if (!("indexedDB" in window)) {
+            reject(new Error("IndexedDB unavailable in this browser"));
+            return;
+          }
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(STORE_AUDIO)) {
+              db.createObjectStore(STORE_AUDIO, { keyPath: "name" });
+            }
+            if (!db.objectStoreNames.contains(STORE_VIDEO)) {
+              db.createObjectStore(STORE_VIDEO, { keyPath: "name" });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error || new Error("Failed to open IndexedDB"));
+        });
+      }
+
+      async function dbPutMany(storeName, records) {
+        const db = await openMediaDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, "readwrite");
+          const store = tx.objectStore(storeName);
+          for (const rec of records) {
+            store.put(rec);
+          }
+          tx.oncomplete = () => { db.close(); resolve(); };
+          tx.onerror = () => { db.close(); reject(tx.error); };
+        });
+      }
+
+      async function dbGetAll(storeName) {
+        const db = await openMediaDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, "readonly");
+          const store = tx.objectStore(storeName);
+          const req = store.getAll();
+          req.onsuccess = () => { db.close(); resolve(req.result || []); };
+          req.onerror = () => { db.close(); reject(req.error); };
+        });
+      }
+
+      async function dbClear(storeName) {
+        const db = await openMediaDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, "readwrite");
+          tx.objectStore(storeName).clear();
+          tx.oncomplete = () => { db.close(); resolve(); };
+          tx.onerror = () => { db.close(); reject(tx.error); };
+        });
+      }
+
+      /* =====================================================================
+         3. SINGLE-QUEUE AUDIO CONTROLLER (USER-TAP UNLOCK, NO OVERLAP)
+         ===================================================================== */
+      // 44-byte silent WAV data URI used strictly to unlock iOS/Android HTMLAudioElement on user tap.
+      const SILENT_UNLOCK_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+
+      class SingleQueueAudioController {
+        constructor({ onStateChange, onMissingFile }) {
+          this.onStateChange = onStateChange;
+          this.onMissingFile = onMissingFile;
+
+          // Single reused HTMLAudioElement guarantees reliable playback after tap unlock on iOS Safari.
+          this.player = new Audio();
+          this.player.preload = "auto";
+          this.player.playsInline = true;
+
+          // Map<filename, { url: string, source: 'indexeddb' | 'hosted', isObjectUrl: boolean }>
+          this.tracks = new Map();
+          this.queue = []; // Array<{ file: string, onComplete?: Function }>
+          this.currentItem = null;
+          this.currentTrack = null;
+          this.isPlaying = false;
+          this.isPaused = false;
+          this.unlocked = false;
+          this.lastMissing = null;
+          this.watchdogTimer = null;
+          this.playGen = 0;
+
+          this.player.addEventListener("ended", () => this._handleTrackFinished());
+          this.player.addEventListener("error", () => this._handleTrackError());
+        }
+
+        setTrack(filename, url, source, isObjectUrl) {
+          const prev = this.tracks.get(filename);
+          if (prev && prev.isObjectUrl && prev.url !== url) {
+            URL.revokeObjectURL(prev.url);
+          }
+          this.tracks.set(filename, { url, source, isObjectUrl });
+          if (this.lastMissing === filename) {
+            this.lastMissing = null;
+          }
+        }
+
+        removeTrack(filename) {
+          const prev = this.tracks.get(filename);
+          if (prev && prev.isObjectUrl) {
+            URL.revokeObjectURL(prev.url);
+          }
+          this.tracks.delete(filename);
+        }
+
+        clearAllTracks() {
+          for (const [, info] of this.tracks.entries()) {
+            if (info.isObjectUrl) URL.revokeObjectURL(info.url);
+          }
+          this.tracks.clear();
+        }
+
+        getTrackInfo(filename) {
+          return this.tracks.get(filename) || null;
+        }
+
+        getLoadedCount() {
+          let count = 0;
+          for (const item of AUDIO_MANIFEST) {
+            if (this.tracks.has(item.file)) count++;
+          }
+          return count;
+        }
+
+        getMissingFiles() {
+          return AUDIO_MANIFEST.filter(item => !this.tracks.has(item.file)).map(item => item.file);
+        }
+
+        /**
+         * Must be called synchronously inside a user tap/click handler.
+         * Pass skipSilent=true if a real track will be played synchronously right after.
+         */
+        unlockOnGesture({ skipSilent = false } = {}) {
+          if (this.unlocked) return;
+          this.unlocked = true;
+          if (skipSilent || this.isPlaying) return;
+          const gen = ++this.playGen;
+          try {
+            this.player.muted = true;
+            this.player.src = SILENT_UNLOCK_WAV;
+            const p = this.player.play();
+            if (p && typeof p.then === "function") {
+              p.then(() => {
+                if (this.playGen !== gen) return;
+                this.player.pause();
+                this.player.currentTime = 0;
+                this.player.muted = false;
+              }).catch(() => {
+                if (this.playGen !== gen) return;
+                this.player.muted = false;
+              });
+            } else {
+              this.player.muted = false;
+            }
+          } catch (_) {
+            this.player.muted = false;
+          }
+        }
+
+        enqueue(filename, { interrupt = false, onComplete = null } = {}) {
+          if (interrupt) {
+            this.stopAndClear();
+          }
+
+          const track = this.tracks.get(filename);
+          if (!track) {
+            this.lastMissing = filename;
+            this.onMissingFile(filename, "not_loaded");
+            this._emitState();
+            if (typeof onComplete === "function") onComplete(false);
+            return false;
+          }
+
+          // Prevent duplicate back-to-back queuing of the same clip
+          const tailFile = this.queue.length ? this.queue[this.queue.length - 1].file : this.currentTrack;
+          if (tailFile === filename && (this.isPlaying || this.queue.length > 0)) {
+            if (typeof onComplete === "function") {
+              const target = this.queue.length ? this.queue[this.queue.length - 1] : this.currentItem;
+              if (target) {
+                const prevCb = target.onComplete;
+                target.onComplete = (ok) => {
+                  if (prevCb) prevCb(ok);
+                  onComplete(ok);
+                };
+              }
+            }
+            return true;
+          }
+
+          this.queue.push({ file: filename, onComplete });
+          this._emitState();
+
+          if (!this.isPlaying && !this.isPaused) {
+            this._playNext();
+          }
+          return true;
+        }
+
+        pausePlayback() {
+          this.isPaused = true;
+          if (this.isPlaying && !this.player.paused) {
+            this.player.pause();
+          }
+          this._clearWatchdog();
+          this._emitState();
+        }
+
+        resumePlayback() {
+          this.isPaused = false;
+          if (this.isPlaying && this.currentTrack && this.player.paused) {
+            this.player.muted = false;
+            const p = this.player.play();
+            if (p && typeof p.catch === "function") {
+              p.catch(() => this._handleTrackError());
+            }
+            this._armWatchdog();
+          } else if (!this.isPlaying && this.queue.length > 0) {
+            this._playNext();
+          }
+          this._emitState();
+        }
+
+        stopAndClear() {
+          this._clearWatchdog();
+          this.playGen++;
+          this.queue = [];
+          this.isPlaying = false;
+          this.isPaused = false;
+          this.currentItem = null;
+          this.currentTrack = null;
+          try {
+            this.player.pause();
+            this.player.currentTime = 0;
+          } catch (_) {}
+          this._emitState();
+        }
+
+        _playNext() {
+          this._clearWatchdog();
+          if (this.isPaused) return;
+          if (this.queue.length === 0) {
+            this.isPlaying = false;
+            this.currentItem = null;
+            this.currentTrack = null;
+            this._emitState();
+            return;
+          }
+
+          const nextItem = this.queue.shift();
+          const nextFile = nextItem.file;
+          const track = this.tracks.get(nextFile);
+          if (!track) {
+            this.lastMissing = nextFile;
+            this.onMissingFile(nextFile, "not_loaded");
+            if (typeof nextItem.onComplete === "function") nextItem.onComplete(false);
+            this._playNext();
+            return;
+          }
+
+          this.currentItem = nextItem;
+          this.currentTrack = nextFile;
+          this.isPlaying = true;
+          this.lastMissing = null;
+          const gen = ++this.playGen;
+          this._emitState();
+
+          try {
+            this.player.pause();
+            this.player.muted = false;
+            this.player.src = track.url;
+            this.player.currentTime = 0;
+            this._armWatchdog();
+            const playPromise = this.player.play();
+            if (playPromise && typeof playPromise.catch === "function") {
+              playPromise.catch((err) => {
+                if (this.playGen !== gen) return;
+                // If user interrupted playback via pause/skip, ignore AbortError
+                if (err && err.name === "AbortError") return;
+                this._handleTrackError(err);
+              });
+            }
+          } catch (err) {
+            if (this.playGen === gen) this._handleTrackError(err);
+          }
+        }
+
+        _handleTrackFinished() {
+          if (!this.isPlaying) return;
+          this._clearWatchdog();
+          const finishedItem = this.currentItem;
+          this.isPlaying = false;
+          this.currentItem = null;
+          this.currentTrack = null;
+          if (finishedItem && typeof finishedItem.onComplete === "function") {
+            finishedItem.onComplete(true);
+          }
+          if (!this.isPlaying && !this.isPaused) {
+            this._playNext();
+          }
+        }
+
+        _handleTrackError(err) {
+          if (!this.currentTrack) return;
+          const failedFile = this.currentTrack;
+          const failedItem = this.currentItem;
+          this._clearWatchdog();
+          this.isPlaying = false;
+          this.currentItem = null;
+          this.currentTrack = null;
+
+          // Distinguish blocked autoplay from genuinely missing/corrupt file
+          if (err && err.name === "NotAllowedError") {
+            this.lastMissing = failedFile;
+            this.onMissingFile(failedFile, "autoplay_blocked");
+          } else {
+            this.lastMissing = failedFile;
+            this.onMissingFile(failedFile, "load_error");
+          }
+          if (failedItem && typeof failedItem.onComplete === "function") {
+            failedItem.onComplete(false);
+          }
+          if (!this.isPlaying && !this.isPaused) {
+            this._playNext();
+          }
+        }
+
+        _armWatchdog() {
+          this._clearWatchdog();
+          // Safety net: no voice cue should block the queue forever if a browser drops 'ended'
+          this.watchdogTimer = setTimeout(() => {
+            if (this.isPlaying && !this.isPaused) {
+              this._handleTrackFinished();
+            }
+          }, 22000);
+        }
+
+        _clearWatchdog() {
+          if (this.watchdogTimer) {
+            clearTimeout(this.watchdogTimer);
+            this.watchdogTimer = null;
+          }
+        }
+
+        _emitState() {
+          this.onStateChange({
+            isPlaying: this.isPlaying,
+            isPaused: this.isPaused,
+            currentTrack: this.currentTrack,
+            queueLength: this.queue.length,
+            lastMissing: this.lastMissing,
+            loadedCount: this.getLoadedCount()
+          });
+        }
+      }
+
+      /* =====================================================================
+         4. STATIC HOST PROBE (./audio/ AND ./video/) + INDEXEDDB HYDRATION
+         ===================================================================== */
+      const videoTracks = new Map(); // Map<filename, { url, source, isObjectUrl }>
+
+      async function probeHostedMedia(relativePath, expectedPrefix) {
+        if (window.location.protocol === "file:") {
+          return await probeViaMediaElement(relativePath, expectedPrefix);
+        }
+        try {
+          let res = await fetch(relativePath, { method: "HEAD", cache: "no-cache" });
+          if (res.status === 405 || res.status === 501) {
+            res = await fetch(relativePath, { method: "GET", cache: "no-cache" });
+          }
+          if (!res.ok) return false;
+          const ct = (res.headers.get("content-type") || "").toLowerCase();
+          // Reject SPA/static 404 HTML fallback pages masquerading as 200 OK
+          if (ct.includes("text/html") || ct.includes("application/json")) return false;
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function probeViaMediaElement(relativePath, expectedPrefix) {
+        return new Promise((resolve) => {
+          const el = expectedPrefix === "video" ? document.createElement("video") : new Audio();
+          let settled = false;
+          const finish = (ok) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            el.removeAttribute("src");
+            try { el.load(); } catch (_) {}
+            resolve(ok);
+          };
+          const timer = setTimeout(() => finish(false), 1200);
+          el.preload = "metadata";
+          el.onloadedmetadata = () => finish(true);
+          el.onerror = () => finish(false);
+          el.src = relativePath;
+        });
+      }
+
+      async function hydrateAudioAssets({ rescanHosted = true } = {}) {
+        // 1. Restore saved Blobs from IndexedDB first (user local picks persist across mornings)
+        try {
+          const saved = await dbGetAll(STORE_AUDIO);
+          for (const rec of saved) {
+            if (rec && REQUIRED_AUDIO_SET.has(rec.name) && rec.blob) {
+              const url = URL.createObjectURL(rec.blob);
+              audioCtrl.setTrack(rec.name, url, "indexeddb", true);
+            }
+          }
+        } catch (err) {
+          console.warn("IndexedDB audio restore skipped:", err);
+        }
+
+        // 2. Auto-load any remaining tracks from ./audio/ (for Netlify Drop, GitHub Pages, local server)
+        if (rescanHosted) {
+          await Promise.all(
+            AUDIO_MANIFEST.map(async (item) => {
+              if (audioCtrl.getTrackInfo(item.file)) return;
+              const relUrl = `./audio/${item.file}`;
+              const exists = await probeHostedMedia(relUrl, "audio");
+              if (exists) {
+                audioCtrl.setTrack(item.file, relUrl, "hosted", false);
+              }
+            })
+          );
+        }
+
+        renderAudioManifest();
+        updateAudioBadges();
+        renderAudioQueueBar({
+          isPlaying: audioCtrl.isPlaying,
+          isPaused: audioCtrl.isPaused,
+          currentTrack: audioCtrl.currentTrack,
+          queueLength: audioCtrl.queue.length,
+          lastMissing: audioCtrl.lastMissing,
+          loadedCount: audioCtrl.getLoadedCount()
+        });
+        if (audioCtrl.getLoadedCount() === 0) {
+          els.missingBanner.classList.add("visible");
+          els.missingBannerTitle.textContent = t().alertNoFilesTitle;
+          els.missingBannerDetail.textContent = t().alertNoFilesDetail;
+          els.missingBannerAction.textContent = t().btnLoadMp3;
+          els.missingBannerAction.dataset.mode = "load";
+        }
+      }
+
+      async function hydrateVideoAssets({ rescanHosted = false } = {}) {
+        try {
+          const saved = await dbGetAll(STORE_VIDEO);
+          for (const rec of saved) {
+            if (rec && rec.name && rec.blob) {
+              const prev = videoTracks.get(rec.name);
+              if (prev && prev.isObjectUrl) URL.revokeObjectURL(prev.url);
+              videoTracks.set(rec.name, {
+                url: URL.createObjectURL(rec.blob),
+                source: "indexeddb",
+                isObjectUrl: true
+              });
+            }
+          }
+        } catch (err) {
+          console.warn("IndexedDB video restore skipped:", err);
+        }
+
+        // Optional static host ./video/ probe (on-demand to avoid unnecessary 404 traffic)
+        if (rescanHosted && window.location.protocol !== "file:") {
+          await Promise.all(
+            EXERCISES.map(async (ex) => {
+              if (videoTracks.has(ex.video)) return;
+              const relUrl = `./video/${ex.video}`;
+              const exists = await probeHostedMedia(relUrl, "video");
+              if (exists) {
+                videoTracks.set(ex.video, { url: relUrl, source: "hosted", isObjectUrl: false });
+              }
+            })
+          );
+        }
+
+        renderVideoManifest();
+        syncStageDisplay();
+      }
+
+      /* =====================================================================
+         5. WORKOUT SEQUENCE BUILDER & DRIFT-FREE TIMER ENGINE
+         ===================================================================== */
+      function buildSequence(presetKey) {
+        const cfg = PRESETS[presetKey] || PRESETS.intermediate;
+        const steps = [];
+
+        for (let r = 1; r <= cfg.rounds; r++) {
+          for (let i = 0; i < CORE_EXERCISES.length; i++) {
+            const ex = CORE_EXERCISES[i];
+            steps.push({
+              type: "work",
+              round: r,
+              totalRounds: cfg.rounds,
+              duration: cfg.workSec,
+              exercise: ex,
+              audio: ex.audio,
+              video: ex.video,
+              hasHalfway: cfg.workSec >= 20
+            });
+
+            const isVeryLastCore = r === cfg.rounds && i === CORE_EXERCISES.length - 1;
+            steps.push({
+              type: "rest",
+              isFinalRest: isVeryLastCore,
+              round: r,
+              totalRounds: cfg.rounds,
+              duration: cfg.restSec,
+              exercise: null,
+              audio: "rest_start.mp3",
+              video: null,
+              hasHalfway: false
+            });
+          }
+        }
+
+        steps.push({
+          type: "work",
+          isStretch: true,
+          round: cfg.rounds,
+          totalRounds: cfg.rounds,
+          duration: cfg.stretchSec,
+          exercise: STRETCH_EXERCISE,
+          audio: STRETCH_EXERCISE.audio,
+          video: STRETCH_EXERCISE.video,
+          hasHalfway: cfg.stretchSec >= 30
+        });
+
+        return steps;
+      }
+
+      function getStepDisplay(step) {
+        const lang = currentLang;
+        if (step.type === "rest") {
+          return {
+            title: step.isFinalRest ? t().restFinalTitle : t().restTitle,
+            code: step.isFinalRest ? t().restFinalCode : t().restCode(step.round, step.totalRounds),
+            cues: t().restCues,
+            tags: t().restTags
+          };
+        }
+        const ex = step.exercise;
+        const roundSuffix = step.isStretch
+          ? ""
+          : (lang === "ar" ? ` · ج${step.round}/${step.totalRounds}` : ` · R${step.round}/${step.totalRounds}`);
+        return {
+          title: ex.name[lang],
+          code: `${ex.code[lang]}${roundSuffix}`,
+          cues: ex.cues[lang],
+          tags: ex.tags[lang]
+        };
+      }
+
+      const state = {
+        presetKey: loadSavedPreset(),
+        steps: [],
+        stepIndex: 0,
+        status: "idle", // 'idle' | 'intro' | 'intro_paused' | 'running' | 'paused' | 'complete'
+        remainingMs: 0,
+        lastTickTs: 0,
+        rafId: null,
+        intervalId: null,
+        halfwayFired: false,
+        countdownFired: false,
+        activeVideoFile: null,
+        wakeLock: null
+      };
+
+      function loadSavedPreset() {
+        try {
+          const saved = localStorage.getItem("iron_cadence_preset");
+          if (saved && PRESETS[saved]) return saved;
+        } catch (_) {}
+        return "intermediate";
+      }
+
+      function savePreset(key) {
+        try {
+          localStorage.setItem("iron_cadence_preset", key);
+        } catch (_) {}
+      }
+
+      async function requestWakeLock() {
+        try {
+          if ("wakeLock" in navigator && !state.wakeLock) {
+            state.wakeLock = await navigator.wakeLock.request("screen");
+            state.wakeLock.addEventListener("release", () => { state.wakeLock = null; });
+          }
+        } catch (_) {}
+      }
+
+      function releaseWakeLock() {
+        if (state.wakeLock) {
+          try { state.wakeLock.release(); } catch (_) {}
+          state.wakeLock = null;
+        }
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && state.status === "running") {
+          requestWakeLock();
+        }
+      });
+
+      /* =====================================================================
+         6. DOM REFERENCES & RENDERING
+         ===================================================================== */
+      const els = {
+        brandTitle: document.getElementById("brandTitle"),
+        brandSub: document.getElementById("brandSub"),
+        langToggleBtn: document.getElementById("langToggleBtn"),
+        audioStatusPill: document.getElementById("audioStatusPill"),
+        audioPillText: document.getElementById("audioPillText"),
+        presetBtns: Array.from(document.querySelectorAll(".preset-btn")),
+        missingBanner: document.getElementById("missingBanner"),
+        missingBannerTitle: document.getElementById("missingBannerTitle"),
+        missingBannerDetail: document.getElementById("missingBannerDetail"),
+        missingBannerAction: document.getElementById("missingBannerAction"),
+
+        stageFrame: document.getElementById("stageFrame"),
+        stageCanvas: document.getElementById("stageCanvas"),
+        stageVideo: document.getElementById("stageVideo"),
+        stageTag: document.getElementById("stageTag"),
+        stageSourceBadge: document.getElementById("stageSourceBadge"),
+        exerciseName: document.getElementById("exerciseName"),
+        exerciseCues: document.getElementById("exerciseCues"),
+        cueChips: document.getElementById("cueChips"),
+        nextLabel: document.getElementById("nextLabel"),
+        stageProgressFill: document.getElementById("stageProgressFill"),
+
+        teleRoundLabel: document.getElementById("teleRoundLabel"),
+        teleStepLabel: document.getElementById("teleStepLabel"),
+        teleTotalLabel: document.getElementById("teleTotalLabel"),
+        teleRound: document.getElementById("teleRound"),
+        teleStep: document.getElementById("teleStep"),
+        teleTotal: document.getElementById("teleTotal"),
+
+        dialWrap: document.getElementById("dialWrap"),
+        dialProgress: document.getElementById("dialProgress"),
+        dialPhase: document.getElementById("dialPhase"),
+        dialTime: document.getElementById("dialTime"),
+        dialSub: document.getElementById("dialSub"),
+
+        audioQueueBar: document.getElementById("audioQueueBar"),
+        aqStatusText: document.getElementById("aqStatusText"),
+        aqQueueCount: document.getElementById("aqQueueCount"),
+
+        resetBtn: document.getElementById("resetBtn"),
+        startPauseBtn: document.getElementById("startPauseBtn"),
+        skipBtn: document.getElementById("skipBtn"),
+
+        tabBtns: Array.from(document.querySelectorAll(".tab-btn")),
+        tabPanels: {
+          audio: document.getElementById("tab-audio"),
+          video: document.getElementById("tab-video"),
+          plan: document.getElementById("tab-plan")
+        },
+
+        audioPanelIntro: document.getElementById("audioPanelIntro"),
+        videoPanelIntro: document.getElementById("videoPanelIntro"),
+        pickAudioBtn: document.getElementById("pickAudioBtn"),
+        rescanAudioBtn: document.getElementById("rescanAudioBtn"),
+        clearAudioBtn: document.getElementById("clearAudioBtn"),
+        audioFileInput: document.getElementById("audioFileInput"),
+        audioPickerFeedback: document.getElementById("audioPickerFeedback"),
+        audioManifestList: document.getElementById("audioManifestList"),
+
+        pickVideoBtn: document.getElementById("pickVideoBtn"),
+        rescanVideoBtn: document.getElementById("rescanVideoBtn"),
+        clearVideoBtn: document.getElementById("clearVideoBtn"),
+        videoFileInput: document.getElementById("videoFileInput"),
+        videoPickerFeedback: document.getElementById("videoPickerFeedback"),
+        videoManifestList: document.getElementById("videoManifestList"),
+
+        planSummaryText: document.getElementById("planSummaryText"),
+        planList: document.getElementById("planList")
+      };
+
+      const DIAL_RADIUS = 94;
+      const DIAL_CIRCUMFERENCE = 2 * Math.PI * DIAL_RADIUS;
+      els.dialProgress.style.strokeDasharray = `${DIAL_CIRCUMFERENCE}`;
+      els.dialProgress.style.strokeDashoffset = "0";
+
+      const audioCtrl = new SingleQueueAudioController({
+        onStateChange: (info) => renderAudioQueueBar(info),
+        onMissingFile: (filename, reason) => showMissingAlert(filename, reason)
+      });
+
+      function formatMMSS(totalSeconds) {
+        const clamped = Math.max(0, Math.ceil(totalSeconds));
+        const m = Math.floor(clamped / 60);
+        const s = clamped % 60;
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      function computeTotalRemainingSec() {
+        if (state.status === "complete") return 0;
+        let sec = state.remainingMs / 1000;
+        for (let i = state.stepIndex + 1; i < state.steps.length; i++) {
+          sec += state.steps[i].duration;
+        }
+        return sec;
+      }
+
+      function showMissingAlert(filename, reason) {
+        els.missingBanner.classList.add("visible");
+        if (reason === "autoplay_blocked") {
+          els.missingBannerTitle.textContent = t().alertLockedTitle(filename);
+          els.missingBannerDetail.textContent = t().alertLockedDetail;
+          els.missingBannerAction.textContent = t().btnUnlock;
+          els.missingBannerAction.dataset.mode = "unlock";
+        } else if (reason === "load_error") {
+          els.missingBannerTitle.textContent = t().alertErrorTitle(filename);
+          els.missingBannerDetail.textContent = t().alertErrorDetail;
+          els.missingBannerAction.textContent = t().btnLoadMp3;
+          els.missingBannerAction.dataset.mode = "load";
+        } else {
+          els.missingBannerTitle.textContent = t().alertMissingTitle(filename);
+          els.missingBannerDetail.textContent = t().alertMissingDetail;
+          els.missingBannerAction.textContent = t().btnLoadMp3;
+          els.missingBannerAction.dataset.mode = "load";
+        }
+        updateAudioBadges();
+      }
+
+      function hideMissingAlertIfClear() {
+        if (!audioCtrl.lastMissing && audioCtrl.getLoadedCount() === AUDIO_MANIFEST.length) {
+          els.missingBanner.classList.remove("visible");
+        }
+      }
+
+      function updateAudioBadges() {
+        const loaded = audioCtrl.getLoadedCount();
+        const total = AUDIO_MANIFEST.length;
+        els.audioPillText.textContent = t().audioPill(loaded, total);
+        els.audioStatusPill.classList.remove("ready", "warn", "missing");
+        if (loaded === total) {
+          els.audioStatusPill.classList.add("ready");
+          hideMissingAlertIfClear();
+        } else if (audioCtrl.lastMissing || loaded === 0) {
+          els.audioStatusPill.classList.add("missing");
+        } else {
+          els.audioStatusPill.classList.add("warn");
+        }
+
+        const audioTabBtn = els.tabBtns.find(b => b.dataset.tab === "audio");
+        if (audioTabBtn) audioTabBtn.textContent = t().tabAudio(loaded, total);
+      }
+
+      function renderAudioQueueBar(info) {
+        els.audioQueueBar.classList.remove("playing", "error");
+        els.aqQueueCount.textContent = `Q:${info.queueLength}`;
+
+        if (info.isPlaying && info.currentTrack) {
+          els.audioQueueBar.classList.add("playing");
+          els.aqStatusText.textContent = t().qPlaying(info.currentTrack);
+        } else if (info.lastMissing) {
+          els.audioQueueBar.classList.add("error");
+          els.aqStatusText.textContent = t().qMissing(info.lastMissing);
+        } else if (info.loadedCount === 0) {
+          els.aqStatusText.textContent = t().qNone;
+        } else if (info.loadedCount < AUDIO_MANIFEST.length) {
+          els.aqStatusText.textContent = t().qPartial(info.loadedCount, AUDIO_MANIFEST.length - info.loadedCount);
+        } else {
+          els.aqStatusText.textContent = t().qReady;
+        }
+      }
+
+      function renderAudioManifest() {
+        els.audioManifestList.innerHTML = "";
+        for (const item of AUDIO_MANIFEST) {
+          const info = audioCtrl.getTrackInfo(item.file);
+          const row = document.createElement("div");
+          row.className = `manifest-item${info ? "" : " is-missing"}`;
+
+          const badgeClass = info ? "ok" : "missing";
+          const badgeLabel = info ? (info.source === "indexeddb" ? t().badgeSaved : t().badgeHosted) : t().badgeMissing;
+
+          row.innerHTML = `
+            <div class="m-info">
+              <div class="m-file ltr-num">${item.file}</div>
+              <div class="m-role">${item.role[currentLang]}</div>
+            </div>
+            <div class="m-actions">
+              <span class="badge ${badgeClass}">${badgeLabel}</span>
+              <button class="play-mini" type="button" data-test-audio="${item.file}">${t().btnTest}</button>
+            </div>
+          `;
+          els.audioManifestList.appendChild(row);
+        }
+      }
+
+      function renderVideoManifest() {
+        els.videoManifestList.innerHTML = "";
+        for (const ex of EXERCISES) {
+          const info = videoTracks.get(ex.video);
+          const row = document.createElement("div");
+          row.className = "manifest-item";
+          const badgeClass = info ? "ok" : "neutral";
+          const badgeLabel = info ? (info.source === "indexeddb" ? t().badgeSavedMp4 : t().badgeHostedMp4) : t().badgeCardMode;
+
+          row.innerHTML = `
+            <div class="m-info">
+              <div class="m-file ltr-num">${ex.video}</div>
+              <div class="m-role">${ex.name[currentLang]}</div>
+            </div>
+            <div class="m-actions">
+              <span class="badge ${badgeClass}">${badgeLabel}</span>
+            </div>
+          `;
+          els.videoManifestList.appendChild(row);
+        }
+      }
+
+      function renderPlanList() {
+        const cfg = PRESETS[state.presetKey];
+        const totalSec = state.steps.reduce((acc, s) => acc + s.duration, 0);
+        els.planSummaryText.textContent = t().planSummary(
+          { ...cfg, label: cfg.label[currentLang] },
+          formatMMSS(totalSec)
+        );
+
+        els.planList.innerHTML = "";
+        state.steps.forEach((step, idx) => {
+          const disp = getStepDisplay(step);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "plan-item";
+          if (state.status !== "complete" && idx === state.stepIndex) btn.classList.add("current");
+          if (state.status === "complete" || idx < state.stepIndex) btn.classList.add("done");
+          btn.dataset.stepIndex = String(idx);
+          const metaLabel = step.type === "rest" ? t().planRestMeta : t().planRoundMeta(step.round, step.totalRounds);
+          btn.innerHTML = `
+            <div class="plan-left">
+              <span class="plan-idx ltr-num">${String(idx + 1).padStart(2, "0")}</span>
+              <div>
+                <div class="plan-title">${disp.title}</div>
+                <div class="plan-sub">${metaLabel} · <span class="ltr-num">${step.audio}</span></div>
+              </div>
+            </div>
+            <span class="plan-dur ltr-num">${formatMMSS(step.duration)}</span>
+          `;
+          els.planList.appendChild(btn);
+        });
+      }
+
+      function syncStageDisplay() {
+        if (state.status === "complete") {
+          els.stageFrame.dataset.phase = "complete";
+          els.stageFrame.classList.remove("has-video");
+          stopStageVideo();
+          els.stageTag.textContent = t().missionCompleteTag;
+          els.stageSourceBadge.textContent = t().stageDebriefBadge;
+          els.exerciseName.textContent = t().workoutCompleteTitle;
+          els.exerciseCues.textContent = t().workoutCompleteCues;
+          const presetLbl = PRESETS[state.presetKey].label[currentLang];
+          els.cueChips.innerHTML = `<span class="cue-chip">${presetLbl}</span><span class="cue-chip">${t().doneChip}</span>`;
+          els.nextLabel.innerHTML = t().statusClear;
+          els.stageProgressFill.style.width = "100%";
+          return;
+        }
+
+        const step = state.steps[state.stepIndex];
+        if (!step) return;
+
+        const disp = getStepDisplay(step);
+        const nextStep = state.steps[state.stepIndex + 1];
+        const nextDisp = nextStep ? getStepDisplay(nextStep) : null;
+
+        els.stageFrame.dataset.phase = (state.status === "idle" || state.status === "intro" || state.status === "intro_paused") ? "ready" : step.type;
+        els.stageTag.textContent = disp.code;
+        els.exerciseName.textContent = disp.title;
+        els.exerciseCues.textContent = disp.cues;
+        els.cueChips.innerHTML = disp.tags.map(tag => `<span class="cue-chip">${tag}</span>`).join("");
+        els.nextLabel.innerHTML = nextStep
+          ? t().nextPrefix(nextDisp.title, nextStep.duration)
+          : t().nextFinish;
+
+        // Video loop or Tactical Card
+        const vidInfo = step.video ? videoTracks.get(step.video) : null;
+        if (vidInfo) {
+          els.stageFrame.classList.add("has-video");
+          els.stageSourceBadge.textContent = t().stageVideoBadge;
+          if (state.activeVideoFile !== step.video) {
+            state.activeVideoFile = step.video;
+            els.stageVideo.src = vidInfo.url;
+            els.stageVideo.currentTime = 0;
+          }
+          if (state.status === "running") {
+            const vp = els.stageVideo.play();
+            if (vp && typeof vp.catch === "function") vp.catch(() => {});
+          } else {
+            els.stageVideo.pause();
+          }
+        } else {
+          els.stageFrame.classList.remove("has-video");
+          els.stageSourceBadge.textContent = t().stageCardBadge;
+          stopStageVideo();
+        }
+      }
+
+      function stopStageVideo() {
+        if (state.activeVideoFile !== null) {
+          els.stageVideo.pause();
+          els.stageVideo.removeAttribute("src");
+          try { els.stageVideo.load(); } catch (_) {}
+          state.activeVideoFile = null;
+        }
+      }
+
+      function renderTimerFrame() {
+        const step = state.steps[state.stepIndex];
+        const cfg = PRESETS[state.presetKey];
+        const presetLabel = cfg.label[currentLang];
+
+        if (state.status === "complete") {
+          els.teleRound.textContent = `${cfg.rounds} / ${cfg.rounds}`;
+          els.teleStep.textContent = `${state.steps.length} / ${state.steps.length}`;
+          els.teleTotal.textContent = "00:00";
+          els.dialWrap.dataset.phase = "complete";
+          els.dialWrap.dataset.urgent = "false";
+          els.dialPhase.textContent = t().phaseComplete;
+          els.dialTime.textContent = "00:00";
+          els.dialSub.textContent = t().dialFinished(presetLabel);
+          els.dialProgress.style.strokeDashoffset = "0";
+          els.startPauseBtn.textContent = t().btnRestart;
+          els.skipBtn.disabled = true;
+          return;
+        }
+
+        if (!step) return;
+
+        const disp = getStepDisplay(step);
+        const durationMs = step.duration * 1000;
+        const fracRemaining = Math.max(0, Math.min(1, state.remainingMs / durationMs));
+        const offset = DIAL_CIRCUMFERENCE * (1 - fracRemaining);
+        const secCeil = Math.ceil(state.remainingMs / 1000);
+        const isUrgent = state.status === "running" && secCeil <= 3 && secCeil > 0;
+
+        els.teleRound.textContent = `${step.round} / ${step.totalRounds}`;
+        els.teleStep.textContent = `${state.stepIndex + 1} / ${state.steps.length}`;
+        els.teleTotal.textContent = formatMMSS(computeTotalRemainingSec());
+
+        els.dialWrap.dataset.phase = (state.status === "idle" || state.status === "intro" || state.status === "intro_paused") ? "ready" : step.type;
+        els.dialWrap.dataset.urgent = isUrgent ? "true" : "false";
+        els.dialProgress.style.strokeDashoffset = `${offset}`;
+        els.stageProgressFill.style.width = `${((1 - fracRemaining) * 100).toFixed(2)}%`;
+
+        if (state.status === "idle") {
+          els.dialPhase.textContent = t().phaseReady;
+          els.dialSub.textContent = t().dialTapStart(presetLabel);
+          els.startPauseBtn.textContent = t().btnStart;
+        } else if (state.status === "intro") {
+          els.dialPhase.textContent = t().phaseIntro;
+          els.dialSub.textContent = disp.title;
+          els.startPauseBtn.textContent = t().btnPause;
+        } else if (state.status === "paused" || state.status === "intro_paused") {
+          els.dialPhase.textContent = t().phasePaused;
+          els.dialSub.textContent = disp.title;
+          els.startPauseBtn.textContent = t().btnResume;
+        } else {
+          els.dialPhase.textContent = step.type === "rest" ? t().phaseRest : (step.isStretch ? t().phaseStretch : t().phaseWork);
+          els.dialSub.textContent = disp.title;
+          els.startPauseBtn.textContent = t().btnPause;
+        }
+
+        els.dialTime.textContent = formatMMSS(state.remainingMs / 1000);
+        els.skipBtn.disabled = false;
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang === "en" ? "en" : "ar";
+        try { localStorage.setItem("iron_cadence_lang", currentLang); } catch (_) {}
+
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+        document.title = t().pageTitle;
+
+        els.brandTitle.textContent = t().brandTitle;
+        els.brandSub.textContent = t().brandSub;
+        els.langToggleBtn.textContent = t().langToggle;
+
+        els.presetBtns.forEach(btn => {
+          const cfg = PRESETS[btn.dataset.preset];
+          if (!cfg) return;
+          const nameEl = btn.querySelector(".p-name");
+          const metaEl = btn.querySelector(".p-meta");
+          if (nameEl) nameEl.textContent = cfg.label[currentLang];
+          if (metaEl) metaEl.textContent = t().presetMeta(cfg.workSec, cfg.restSec, cfg.rounds);
+        });
+
+        els.teleRoundLabel.textContent = t().roundLabel;
+        els.teleStepLabel.textContent = t().stepLabel;
+        els.teleTotalLabel.textContent = t().totalLabel;
+
+        els.resetBtn.textContent = t().btnReset;
+        els.skipBtn.textContent = t().btnSkip;
+
+        const videoTabBtn = els.tabBtns.find(b => b.dataset.tab === "video");
+        const planTabBtn = els.tabBtns.find(b => b.dataset.tab === "plan");
+        if (videoTabBtn) videoTabBtn.textContent = t().tabVideo;
+        if (planTabBtn) planTabBtn.textContent = t().tabPlan;
+
+        els.audioPanelIntro.innerHTML = t().audioPanelIntro;
+        els.videoPanelIntro.innerHTML = t().videoPanelIntro;
+        els.pickAudioBtn.textContent = t().pickAudioBtn;
+        els.rescanAudioBtn.textContent = t().rescanAudioBtn;
+        els.clearAudioBtn.textContent = t().clearAudioBtn;
+        els.pickVideoBtn.textContent = t().pickVideoBtn;
+        els.rescanVideoBtn.textContent = t().rescanVideoBtn;
+        els.clearVideoBtn.textContent = t().clearVideoBtn;
+
+        updateAudioBadges();
+        renderAudioManifest();
+        renderVideoManifest();
+        syncStageDisplay();
+        renderTimerFrame();
+        renderPlanList();
+        renderAudioQueueBar({
+          isPlaying: audioCtrl.isPlaying,
+          isPaused: audioCtrl.isPaused,
+          currentTrack: audioCtrl.currentTrack,
+          queueLength: audioCtrl.queue.length,
+          lastMissing: audioCtrl.lastMissing,
+          loadedCount: audioCtrl.getLoadedCount()
+        });
+      }
+
+      /* =====================================================================
+         7. WORKOUT LIFECYCLE & AUDIO CUE ORCHESTRATION
+         ===================================================================== */
+      function initPreset(presetKey) {
+        stopTimerLoop();
+        audioCtrl.stopAndClear();
+        releaseWakeLock();
+
+        state.presetKey = presetKey;
+        savePreset(presetKey);
+        state.steps = buildSequence(presetKey);
+        state.stepIndex = 0;
+        state.status = "idle";
+        state.remainingMs = state.steps[0].duration * 1000;
+        state.halfwayFired = false;
+        state.countdownFired = false;
+
+        els.presetBtns.forEach(btn => {
+          const active = btn.dataset.preset === presetKey;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-checked", active ? "true" : "false");
+        });
+
+        syncStageDisplay();
+        renderTimerFrame();
+        renderPlanList();
+      }
+
+      function beginActiveCountdown({ playStepAudio = true } = {}) {
+        const currentStep = state.steps[state.stepIndex];
+        if (!currentStep) return;
+        state.status = "running";
+        state.lastTickTs = Date.now();
+        if (playStepAudio) {
+          audioCtrl.enqueue(currentStep.audio);
+        }
+        requestWakeLock();
+        syncStageDisplay();
+        renderTimerFrame();
+        renderPlanList();
+        startTimerLoop();
+      }
+
+      function startWorkout() {
+        const willPlayImmediately = state.status === "idle" || state.status === "complete";
+        audioCtrl.unlockOnGesture({ skipSilent: willPlayImmediately && audioCtrl.getLoadedCount() > 0 });
+
+        if (state.status === "complete") {
+          initPreset(state.presetKey);
+        }
+
+        if (state.status === "idle") {
+          const firstStep = state.steps[state.stepIndex];
+          // On Step 0, hold the countdown timer at full duration while start_workout.mp3 plays,
+          // then start the countdown + first exercise audio the exact moment the intro finishes.
+          if (state.stepIndex === 0 && audioCtrl.getTrackInfo("start_workout.mp3")) {
+            state.status = "intro";
+            requestWakeLock();
+            syncStageDisplay();
+            renderTimerFrame();
+            renderPlanList();
+            audioCtrl.enqueue("start_workout.mp3", {
+              interrupt: true,
+              onComplete: () => {
+                if (state.status === "intro") {
+                  beginActiveCountdown({ playStepAudio: true });
+                }
+              }
+            });
+          } else {
+            if (state.stepIndex === 0) {
+              // Trigger missing-file warning for start_workout.mp3, then start immediately
+              audioCtrl.enqueue("start_workout.mp3", { interrupt: true });
+            } else {
+              audioCtrl.stopAndClear();
+            }
+            beginActiveCountdown({ playStepAudio: true });
+          }
+        } else if (state.status === "intro_paused") {
+          state.status = "intro";
+          audioCtrl.resumePlayback();
+          requestWakeLock();
+          syncStageDisplay();
+          renderTimerFrame();
+        } else if (state.status === "paused") {
+          state.status = "running";
+          state.lastTickTs = Date.now();
+          audioCtrl.resumePlayback();
+          requestWakeLock();
+          syncStageDisplay();
+          renderTimerFrame();
+          startTimerLoop();
+        }
+      }
+
+      function pauseWorkout() {
+        if (state.status === "intro") {
+          state.status = "intro_paused";
+          audioCtrl.pausePlayback();
+          releaseWakeLock();
+          syncStageDisplay();
+          renderTimerFrame();
+          return;
+        }
+        if (state.status !== "running") return;
+        stopTimerLoop();
+        state.status = "paused";
+        audioCtrl.pausePlayback();
+        releaseWakeLock();
+        syncStageDisplay();
+        renderTimerFrame();
+      }
+
+      function enterStep(index, { playAudio = true, interruptAudio = false } = {}) {
+        if (index >= state.steps.length) {
+          completeWorkout();
+          return;
+        }
+        state.stepIndex = index;
+        const step = state.steps[index];
+        state.remainingMs = step.duration * 1000;
+        state.halfwayFired = false;
+        state.countdownFired = false;
+        state.lastTickTs = Date.now();
+
+        if (playAudio) {
+          audioCtrl.enqueue(step.audio, { interrupt: interruptAudio });
+        }
+
+        syncStageDisplay();
+        renderTimerFrame();
+        renderPlanList();
+      }
+
+      function completeWorkout() {
+        stopTimerLoop();
+        state.status = "complete";
+        state.remainingMs = 0;
+        releaseWakeLock();
+        audioCtrl.enqueue("workout_complete.mp3");
+        syncStageDisplay();
+        renderTimerFrame();
+        renderPlanList();
+      }
+
+      function skipStep() {
+        audioCtrl.unlockOnGesture();
+        if (state.status === "complete") return;
+        // Skipping during the opening voice intro jumps straight into full Step 1 countdown
+        if (state.status === "intro" || state.status === "intro_paused") {
+          audioCtrl.stopAndClear();
+          beginActiveCountdown({ playStepAudio: true });
+          return;
+        }
+        const nextIdx = state.stepIndex + 1;
+        const isRunning = state.status === "running";
+        if (nextIdx >= state.steps.length) {
+          audioCtrl.stopAndClear();
+          completeWorkout();
+        } else {
+          enterStep(nextIdx, { playAudio: isRunning, interruptAudio: true });
+        }
+      }
+
+      function resetWorkout() {
+        initPreset(state.presetKey);
+      }
+
+      function advanceClock() {
+        if (state.status !== "running") return;
+        const now = Date.now();
+        const delta = Math.max(0, now - state.lastTickTs);
+        state.lastTickTs = now;
+        state.remainingMs -= delta;
+
+        const step = state.steps[state.stepIndex];
+        if (step) {
+          const halfMs = (step.duration * 1000) / 2;
+          if (step.hasHalfway && !state.halfwayFired && state.remainingMs <= halfMs && state.remainingMs > 3500) {
+            state.halfwayFired = true;
+            audioCtrl.enqueue("halfway.mp3");
+          }
+          if (!state.countdownFired && state.remainingMs <= 3150 && state.remainingMs > 200) {
+            state.countdownFired = true;
+            audioCtrl.enqueue("countdown_321.mp3");
+          }
+        }
+
+        if (state.remainingMs <= 0) {
+          enterStep(state.stepIndex + 1, { playAudio: true, interruptAudio: false });
+          return;
+        }
+        renderTimerFrame();
+      }
+
+      function startTimerLoop() {
+        stopTimerLoop();
+        const rafTick = () => {
+          if (state.status !== "running") return;
+          advanceClock();
+          if (state.status === "running") {
+            state.rafId = requestAnimationFrame(rafTick);
+          }
+        };
+        state.rafId = requestAnimationFrame(rafTick);
+        // Background-safe heartbeat when mobile tab is dimmed/backgrounded
+        state.intervalId = setInterval(() => {
+          if (state.status === "running") advanceClock();
+        }, 250);
+      }
+
+      function stopTimerLoop() {
+        if (state.rafId !== null) {
+          cancelAnimationFrame(state.rafId);
+          state.rafId = null;
+        }
+        if (state.intervalId !== null) {
+          clearInterval(state.intervalId);
+          state.intervalId = null;
+        }
+      }
+
+      /* =====================================================================
+         8. UI EVENTS & LOCAL FILE PICKERS (PERSISTED IN INDEXEDDB)
+         ===================================================================== */
+      function switchTab(tabKey) {
+        els.tabBtns.forEach(btn => {
+          const active = btn.dataset.tab === tabKey;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        Object.entries(els.tabPanels).forEach(([k, panel]) => {
+          panel.classList.toggle("active", k === tabKey);
+        });
+      }
+
+      function setFeedback(el, msg) {
+        if (!msg) {
+          el.classList.remove("visible");
+          el.textContent = "";
+          return;
+        }
+        el.textContent = msg;
+        el.classList.add("visible");
+      }
+
+      els.startPauseBtn.addEventListener("click", () => {
+        if (state.status === "running" || state.status === "intro") {
+          pauseWorkout();
+        } else {
+          startWorkout();
+        }
+      });
+
+      els.skipBtn.addEventListener("click", () => skipStep());
+      els.resetBtn.addEventListener("click", () => resetWorkout());
+
+      els.presetBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.preset;
+          if (key === state.presetKey && state.status === "idle") return;
+          initPreset(key);
+        });
+      });
+
+      els.tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      els.audioStatusPill.addEventListener("click", () => {
+        switchTab("audio");
+        document.getElementById("drawerCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      els.langToggleBtn.addEventListener("click", () => {
+        applyLanguage(currentLang === "ar" ? "en" : "ar");
+      });
+
+      els.missingBannerAction.addEventListener("click", () => {
+        audioCtrl.unlockOnGesture();
+        if (els.missingBannerAction.dataset.mode === "unlock") {
+          els.missingBanner.classList.remove("visible");
+          return;
+        }
+        switchTab("audio");
+        els.audioFileInput.click();
+      });
+
+      // Local Multi-File MP3 Picker -> URL.createObjectURL + IndexedDB save
+      els.pickAudioBtn.addEventListener("click", () => {
+        audioCtrl.unlockOnGesture();
+        els.audioFileInput.value = "";
+        els.audioFileInput.click();
+      });
+
+      els.audioFileInput.addEventListener("change", async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+
+        const recordsToSave = [];
+        const matched = [];
+        const ignored = [];
+
+        for (const file of files) {
+          const normalized = file.name.trim().toLowerCase();
+          if (REQUIRED_AUDIO_SET.has(normalized)) {
+            const url = URL.createObjectURL(file);
+            audioCtrl.setTrack(normalized, url, "indexeddb", true);
+            recordsToSave.push({
+              name: normalized,
+              blob: file,
+              size: file.size,
+              updatedAt: Date.now()
+            });
+            matched.push(normalized);
+          } else {
+            ignored.push(file.name);
+          }
+        }
+
+        let dbNote = t().fbSavedIdb;
+        if (recordsToSave.length > 0) {
+          try {
+            await dbPutMany(STORE_AUDIO, recordsToSave);
+          } catch (err) {
+            dbNote = t().fbSessionOnly;
+          }
+        }
+
+        renderAudioManifest();
+        updateAudioBadges();
+        renderAudioQueueBar({
+          isPlaying: audioCtrl.isPlaying,
+          isPaused: audioCtrl.isPaused,
+          currentTrack: audioCtrl.currentTrack,
+          queueLength: audioCtrl.queue.length,
+          lastMissing: audioCtrl.lastMissing,
+          loadedCount: audioCtrl.getLoadedCount()
+        });
+
+        const parts = [t().fbAudioMatched(matched.length, dbNote)];
+        if (ignored.length) {
+          parts.push(t().fbIgnored(ignored.join(", ")));
+        }
+        setFeedback(els.audioPickerFeedback, parts.join(" "));
+      });
+
+      els.rescanAudioBtn.addEventListener("click", async () => {
+        setFeedback(els.audioPickerFeedback, t().fbScanning);
+        await hydrateAudioAssets({ rescanHosted: true });
+        const loaded = audioCtrl.getLoadedCount();
+        setFeedback(els.audioPickerFeedback, t().fbScanDone(loaded));
+      });
+
+      els.clearAudioBtn.addEventListener("click", async () => {
+        audioCtrl.stopAndClear();
+        audioCtrl.clearAllTracks();
+        try {
+          await dbClear(STORE_AUDIO);
+        } catch (_) {}
+        await hydrateAudioAssets({ rescanHosted: true });
+        setFeedback(els.audioPickerFeedback, t().fbAudioCleared);
+      });
+
+      // Test individual MP3 track via the single-queue controller
+      els.audioManifestList.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-test-audio]");
+        if (!btn) return;
+        const filename = btn.dataset.testAudio;
+        audioCtrl.unlockOnGesture();
+        audioCtrl.enqueue(filename, { interrupt: true });
+      });
+
+      // Optional Local Multi-File MP4 Picker -> URL.createObjectURL + IndexedDB save
+      const EXPECTED_VIDEO_SET = new Set(EXERCISES.map(ex => ex.video));
+
+      els.pickVideoBtn.addEventListener("click", () => {
+        els.videoFileInput.value = "";
+        els.videoFileInput.click();
+      });
+
+      els.videoFileInput.addEventListener("change", async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+
+        const recordsToSave = [];
+        const matched = [];
+        const ignored = [];
+
+        for (const file of files) {
+          const normalized = file.name.trim().toLowerCase();
+          if (EXPECTED_VIDEO_SET.has(normalized)) {
+            const prev = videoTracks.get(normalized);
+            if (prev && prev.isObjectUrl) URL.revokeObjectURL(prev.url);
+            videoTracks.set(normalized, {
+              url: URL.createObjectURL(file),
+              source: "indexeddb",
+              isObjectUrl: true
+            });
+            recordsToSave.push({
+              name: normalized,
+              blob: file,
+              size: file.size,
+              updatedAt: Date.now()
+            });
+            matched.push(normalized);
+          } else {
+            ignored.push(file.name);
+          }
+        }
+
+        let dbNote = t().fbSavedIdb;
+        if (recordsToSave.length > 0) {
+          try {
+            await dbPutMany(STORE_VIDEO, recordsToSave);
+          } catch (_) {
+            dbNote = t().fbSessionOnly;
+          }
+        }
+
+        renderVideoManifest();
+        syncStageDisplay();
+        const parts = [t().fbVideoLoaded(matched.length, dbNote)];
+        if (ignored.length) parts.push(t().fbIgnored(ignored.join(", ")));
+        setFeedback(els.videoPickerFeedback, parts.join(" "));
+      });
+
+      els.rescanVideoBtn.addEventListener("click", async () => {
+        await hydrateVideoAssets({ rescanHosted: true });
+      });
+
+      els.clearVideoBtn.addEventListener("click", async () => {
+        stopStageVideo();
+        for (const [, info] of videoTracks.entries()) {
+          if (info.isObjectUrl) URL.revokeObjectURL(info.url);
+        }
+        videoTracks.clear();
+        try {
+          await dbClear(STORE_VIDEO);
+        } catch (_) {}
+        await hydrateVideoAssets();
+        setFeedback(els.videoPickerFeedback, t().fbVideoCleared);
+      });
+
+      // Tap any step in Sequence tab to jump
+      els.planList.addEventListener("click", (e) => {
+        const item = e.target.closest("[data-step-index]");
+        if (!item) return;
+        const idx = Number(item.dataset.stepIndex);
+        if (!Number.isFinite(idx)) return;
+        audioCtrl.unlockOnGesture();
+        const wasRunning = state.status === "running";
+        if (state.status === "complete") state.status = "paused";
+        enterStep(idx, { playAudio: wasRunning, interruptAudio: true });
+      });
+
+      // Keyboard shortcuts for desktop convenience
+      document.addEventListener("keydown", (e) => {
+        if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (state.status === "running" || state.status === "intro") pauseWorkout();
+          else startWorkout();
+        } else if (e.code === "ArrowRight") {
+          e.preventDefault();
+          skipStep();
+        } else if (e.key === "r" || e.key === "R") {
+          resetWorkout();
+        }
+      });
+
+      /* =====================================================================
+         8B. LIVE 60FPS TACTICAL BIOMECHANICAL EXERCISE ANIMATOR (OFFLINE)
+         ===================================================================== */
+      const ExerciseAnimator = (() => {
+        const canvas = els.stageCanvas;
+        const ctx = canvas.getContext("2d");
+        let animTime = 0;
+        let lastFrameTs = performance.now();
+
+        const lerp = (a, b, t) => a + (b - a) * t;
+        const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+        const smooth = (t) => t * t * (3 - 2 * t);
+
+        // Exact 2-bone inverse kinematics in local figure space (y <= 0 is above floor)
+        function solveIK(ax, ay, bx, by, l1, l2, bendSign) {
+          const dx = bx - ax;
+          const dy = by - ay;
+          const dist = clamp(Math.hypot(dx, dy), Math.abs(l1 - l2) + 0.001, l1 + l2 - 0.001);
+          const baseAngle = Math.atan2(dy, dx);
+          const cosA = clamp((l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist), -1, 1);
+          const angle = baseAngle + bendSign * Math.acos(cosA);
+          return { x: ax + Math.cos(angle) * l1, y: ay + Math.sin(angle) * l1 };
+        }
+
+        function drawCapsule(x1, y1, x2, y2, r1, r2, color) {
+          const dx = x2 - x1;
+          const dy = y2 - y1;
+          const len = Math.hypot(dx, dy);
+          if (len < 0.001) {
+            ctx.beginPath();
+            ctx.arc(x1, y1, r1, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+            return;
+          }
+          const nx = -dy / len;
+          const ny = dx / len;
+          ctx.beginPath();
+          ctx.moveTo(x1 + nx * r1, y1 + ny * r1);
+          ctx.lineTo(x2 + nx * r2, y2 + ny * r2);
+          ctx.lineTo(x2 - nx * r2, y2 - ny * r2);
+          ctx.lineTo(x1 - nx * r1, y1 - ny * r1);
+          ctx.closePath();
+          ctx.fillStyle = color;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(x1, y1, r1, 0, Math.PI * 2);
+          ctx.arc(x2, y2, r2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        function drawJointGlow(x, y, r, color) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function drawFigure(toScreen, pose, accentColor, isFrontView) {
+          const boneBack = "rgba(182, 194, 178, 0.50)";
+          const boneFront = "#eef1ea";
+          const torsoFill = "#dce3d9";
+          const S = toScreen.scale;
+
+          const p = (pt) => toScreen.map(pt.x, pt.y);
+
+          // Ground contact shadow
+          const shadowW = (pose.shadowW || 0.42) * S;
+          const shadowX = toScreen.map(pose.shadowX || 0, 0).x;
+          const shadowY = toScreen.map(0, 0).y + 2;
+          const shadowAlpha = clamp(pose.shadowAlpha ?? 0.42, 0.1, 0.55);
+          ctx.save();
+          ctx.beginPath();
+          ctx.ellipse(shadowX, shadowY, shadowW, 4.5, 0, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0, 0, 0, ${shadowAlpha})`;
+          ctx.fill();
+          ctx.restore();
+
+          const shL = p(pose.shL || pose.sh);
+          const shR = p(pose.shR || pose.sh);
+          const hipL = p(pose.hipL || pose.hip);
+          const hipR = p(pose.hipR || pose.hip);
+          const head = p(pose.head);
+
+          // Back limbs first (depth layering)
+          if (pose.legBack) {
+            const k = p(pose.legBack.knee);
+            const f = p(pose.legBack.foot);
+            drawCapsule(hipL.x, hipL.y, k.x, k.y, S * 0.048, S * 0.036, boneBack);
+            drawCapsule(k.x, k.y, f.x, f.y, S * 0.034, S * 0.024, boneBack);
+          }
+          if (pose.armBack) {
+            const e = p(pose.armBack.elbow);
+            const h = p(pose.armBack.hand);
+            drawCapsule(shL.x, shL.y, e.x, e.y, S * 0.036, S * 0.028, boneBack);
+            drawCapsule(e.x, e.y, h.x, h.y, S * 0.026, S * 0.020, boneBack);
+          }
+
+          // Torso
+          if (isFrontView) {
+            ctx.beginPath();
+            ctx.moveTo(shL.x, shL.y);
+            ctx.lineTo(shR.x, shR.y);
+            ctx.lineTo(hipR.x, hipR.y);
+            ctx.lineTo(hipL.x, hipL.y);
+            ctx.closePath();
+            ctx.fillStyle = torsoFill;
+            ctx.fill();
+            // Tapered waist highlight
+            drawCapsule((shL.x + shR.x) / 2, (shL.y + shR.y) / 2, (hipL.x + hipR.x) / 2, (hipL.y + hipR.y) / 2, S * 0.072, S * 0.056, torsoFill);
+          } else {
+            drawCapsule(shR.x, shR.y, hipR.x, hipR.y, S * 0.068, S * 0.056, torsoFill);
+          }
+
+          // Head
+          ctx.beginPath();
+          ctx.arc(head.x, head.y, S * 0.068, 0, Math.PI * 2);
+          ctx.fillStyle = boneFront;
+          ctx.fill();
+
+          // Front limbs
+          if (pose.legFront) {
+            const k = p(pose.legFront.knee);
+            const f = p(pose.legFront.foot);
+            drawCapsule(hipR.x, hipR.y, k.x, k.y, S * 0.050, S * 0.038, boneFront);
+            drawCapsule(k.x, k.y, f.x, f.y, S * 0.036, S * 0.025, boneFront);
+          }
+          if (pose.armFront) {
+            const e = p(pose.armFront.elbow);
+            const h = p(pose.armFront.hand);
+            drawCapsule(shR.x, shR.y, e.x, e.y, S * 0.038, S * 0.030, boneFront);
+            drawCapsule(e.x, e.y, h.x, h.y, S * 0.028, S * 0.021, boneFront);
+          }
+
+          // Active muscle-group telemetry accent dots
+          if (pose.highlights) {
+            for (const pt of pose.highlights) {
+              const hp = p(pt);
+              drawJointGlow(hp.x, hp.y, S * 0.044, accentColor.replace("1)", "0.26)"));
+              drawJointGlow(hp.x, hp.y, S * 0.018, accentColor);
+            }
+          }
+        }
+
+        function renderJumpingJacks(toScreen, t, accent) {
+          const cycle = (t * 1.45) % 1; // ~87 jacks/min energetic cadence
+          const open = Math.sin(cycle * Math.PI);
+          const hop = Math.sin(cycle * Math.PI * 2);
+          const lift = Math.max(0, Math.sin(cycle * Math.PI)) * 0.09;
+
+          const hipY = -0.45 - lift;
+          const shY = hipY - 0.32;
+          const shHalf = 0.095;
+          const hipHalf = 0.065;
+
+          const footSpread = lerp(0.065, 0.27, open);
+          const kneeSpread = lerp(0.065, 0.19, open);
+          const armAngle = lerp(Math.PI * 0.44, -Math.PI * 0.40, open);
+          const upperL = 0.165;
+          const foreL = 0.155;
+
+          const shL = { x: -shHalf, y: shY };
+          const shR = { x: shHalf, y: shY };
+          const eL = { x: shL.x - Math.cos(armAngle) * upperL, y: shL.y + Math.sin(armAngle) * upperL };
+          const eR = { x: shR.x + Math.cos(armAngle) * upperL, y: shR.y + Math.sin(armAngle) * upperL };
+          const handCurve = lerp(0.12, -0.32, open);
+          const hL = { x: eL.x - Math.cos(armAngle + handCurve) * foreL, y: eL.y + Math.sin(armAngle + handCurve) * foreL };
+          const hR = { x: eR.x + Math.cos(armAngle + handCurve) * foreL, y: eR.y + Math.sin(armAngle + handCurve) * foreL };
+
+          // Subtle motion arc trails for arms
+          const center = toScreen.map(0, shY);
+          ctx.save();
+          ctx.strokeStyle = "rgba(229, 160, 13, 0.18)";
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([4, 5]);
+          ctx.beginPath();
+          ctx.arc(center.x, center.y, toScreen.scale * 0.36, -Math.PI * 0.85, -Math.PI * 0.15);
+          ctx.stroke();
+          ctx.restore();
+
+          drawFigure(toScreen, {
+            shL, shR,
+            hipL: { x: -hipHalf, y: hipY },
+            hipR: { x: hipHalf, y: hipY },
+            head: { x: 0, y: shY - 0.11 },
+            legBack: { knee: { x: -kneeSpread, y: hipY + 0.22 }, foot: { x: -footSpread, y: -lift } },
+            legFront: { knee: { x: kneeSpread, y: hipY + 0.22 }, foot: { x: footSpread, y: -lift } },
+            armBack: { elbow: eL, hand: hL },
+            armFront: { elbow: eR, hand: hR },
+            highlights: [shL, shR, { x: 0, y: hipY }],
+            shadowW: lerp(0.22, 0.34, open) * (1 - lift * 2),
+            shadowAlpha: 0.42 - lift * 1.4
+          }, accent, true);
+        }
+
+        function renderPushups(toScreen, t, accent) {
+          const cycle = (t * 0.72) % 1;
+          const down = 0.5 - 0.5 * Math.cos(cycle * Math.PI * 2); // 0 = top, 1 = chest low
+          const toe = { x: -0.45, y: -0.02 };
+          const hand = { x: 0.31, y: -0.02 };
+          const bodyAngle = lerp(-0.36, -0.10, down); // angle from toe up to shoulder
+          const bodyLen = 0.74;
+
+          const sh = { x: toe.x + Math.cos(bodyAngle) * bodyLen, y: toe.y + Math.sin(bodyAngle) * bodyLen };
+          const hip = { x: toe.x + Math.cos(bodyAngle) * (bodyLen * 0.54), y: toe.y + Math.sin(bodyAngle) * (bodyLen * 0.54) };
+          const knee = { x: toe.x + Math.cos(bodyAngle) * (bodyLen * 0.27), y: toe.y + Math.sin(bodyAngle) * (bodyLen * 0.27) };
+          const head = { x: sh.x + Math.cos(bodyAngle) * 0.115, y: sh.y + Math.sin(bodyAngle) * 0.115 - 0.01 };
+
+          const elbow = solveIK(sh.x, sh.y, hand.x, hand.y, 0.18, 0.17, 1);
+
+          drawFigure(toScreen, {
+            sh, hip, head,
+            legBack: { knee: { x: knee.x - 0.015, y: knee.y - 0.01 }, foot: { x: toe.x - 0.02, y: toe.y } },
+            legFront: { knee, foot: toe },
+            armBack: { elbow: { x: elbow.x - 0.03, y: elbow.y - 0.01 }, hand: { x: hand.x - 0.03, y: hand.y } },
+            armFront: { elbow, hand },
+            highlights: [sh, elbow],
+            shadowX: -0.06,
+            shadowW: 0.46,
+            shadowAlpha: lerp(0.28, 0.48, down)
+          }, accent, false);
+        }
+
+        function renderSquats(toScreen, t, accent) {
+          const cycle = (t * 0.65) % 1;
+          const depth = 0.5 - 0.5 * Math.cos(cycle * Math.PI * 2); // 0 = standing, 1 = bottom parallel
+
+          const foot = { x: 0.03, y: -0.02 };
+          const hip = { x: lerp(0.0, -0.18, depth), y: lerp(-0.46, -0.25, depth) };
+          const lean = lerp(0.04, 0.24, depth);
+          const torsoLen = 0.33;
+          const sh = { x: hip.x + Math.sin(lean) * torsoLen, y: hip.y - Math.cos(lean) * torsoLen };
+          const head = { x: sh.x + Math.sin(lean * 0.7) * 0.11, y: sh.y - Math.cos(lean * 0.7) * 0.11 };
+
+          const knee = solveIK(hip.x, hip.y, foot.x, foot.y, 0.24, 0.24, -1);
+
+          // Arms swing forward for counterbalance at bottom of squat
+          const armRaise = lerp(0.18, 1.38, depth);
+          const elbow = { x: sh.x + Math.sin(armRaise) * 0.17, y: sh.y + Math.cos(armRaise) * 0.17 };
+          const hand = { x: elbow.x + Math.sin(armRaise + 0.15) * 0.16, y: elbow.y + Math.cos(armRaise + 0.15) * 0.16 };
+
+          drawFigure(toScreen, {
+            sh, hip, head,
+            legBack: { knee: { x: knee.x - 0.025, y: knee.y }, foot: { x: foot.x - 0.035, y: foot.y } },
+            legFront: { knee, foot },
+            armBack: { elbow: { x: elbow.x - 0.02, y: elbow.y + 0.01 }, hand: { x: hand.x - 0.02, y: hand.y + 0.01 } },
+            armFront: { elbow, hand },
+            highlights: [hip, knee],
+            shadowX: lerp(0.01, -0.04, depth),
+            shadowW: lerp(0.20, 0.30, depth),
+            shadowAlpha: 0.42
+          }, accent, false);
+        }
+
+        function renderPlank(toScreen, t, accent) {
+          const breath = Math.sin(t * 2.4) * 0.008;
+          const toe = { x: -0.46, y: -0.02 };
+          const elbow = { x: 0.24, y: -0.03 };
+          const hand = { x: 0.40, y: -0.02 };
+          const sh = { x: 0.24, y: -0.20 + breath };
+          const hip = { x: -0.10, y: -0.16 + breath * 1.4 };
+          const knee = { x: -0.29, y: -0.09 + breath * 0.6 };
+          const head = { x: sh.x + 0.115, y: sh.y - 0.015 };
+
+          // Core isometric tension pulse ring around midsection
+          const mid = toScreen.map(hip.x + 0.07, hip.y);
+          const pulseR = toScreen.scale * (0.09 + 0.03 * (0.5 + 0.5 * Math.sin(t * 3.2)));
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(mid.x, mid.y, pulseR, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(229, 160, 13, 0.38)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+
+          drawFigure(toScreen, {
+            sh, hip, head,
+            legBack: { knee: { x: knee.x - 0.015, y: knee.y }, foot: { x: toe.x - 0.02, y: toe.y } },
+            legFront: { knee, foot: toe },
+            armBack: { elbow: { x: elbow.x - 0.02, y: elbow.y }, hand: { x: hand.x - 0.02, y: hand.y } },
+            armFront: { elbow, hand },
+            highlights: [{ x: hip.x + 0.07, y: hip.y }, sh],
+            shadowX: -0.05,
+            shadowW: 0.48,
+            shadowAlpha: 0.44
+          }, accent, false);
+        }
+
+        function renderHighKnees(toScreen, t, accent) {
+          const ph = t * 4.4 * Math.PI; // rapid sprint cadence
+          const s = Math.sin(ph);
+          const bounce = Math.abs(Math.cos(ph)) * 0.045;
+
+          const hip = { x: -0.02, y: -0.45 - bounce };
+          const sh = { x: 0.03, y: hip.y - 0.32 };
+          const head = { x: sh.x + 0.02, y: sh.y - 0.11 };
+
+          // Front & back legs alternate driving knee above hip height
+          const legPose = (phaseVal) => {
+            const drive = clamp(phaseVal, 0, 1);
+            const plant = clamp(-phaseVal, 0, 1);
+            const knee = {
+              x: hip.x + lerp(-0.05, 0.24, drive) - plant * 0.06,
+              y: hip.y + lerp(0.22, -0.04, drive)
+            };
+            const foot = {
+              x: knee.x + lerp(-0.04, -0.03, drive) - plant * 0.12,
+              y: lerp(-0.02, hip.y + 0.17, drive) - plant * 0.03
+            };
+            return { knee, foot };
+          };
+
+          const armPose = (phaseVal) => {
+            const swing = phaseVal;
+            const elbow = { x: sh.x + swing * 0.14 - 0.02, y: sh.y + 0.14 - Math.abs(swing) * 0.04 };
+            const hand = { x: elbow.x + 0.12 + swing * 0.06, y: elbow.y - 0.05 - swing * 0.09 };
+            return { elbow, hand };
+          };
+
+          const legFront = legPose(s);
+          const legBack = legPose(-s);
+          // Opposite arm pumps with lifted knee
+          const armFront = armPose(-s);
+          const armBack = armPose(s);
+
+          drawFigure(toScreen, {
+            sh, hip, head,
+            legBack, legFront, armBack, armFront,
+            highlights: [s > 0 ? legFront.knee : legBack.knee],
+            shadowX: 0,
+            shadowW: 0.22,
+            shadowAlpha: 0.42 - bounce * 2
+          }, accent, false);
+        }
+
+        function renderBurpees(toScreen, t, accent) {
+          // 4-phase seamless burpee (~2.6s per rep):
+          // 0.00-0.22: drop into crouch & plant hands
+          // 0.22-0.55: kick back into plank + chest drop + push back up
+          // 0.55-0.74: snap feet forward into crouch
+          // 0.74-1.00: explosive vertical jump + arms overhead + land
+          const c = (t * 0.39) % 1;
+          let sh, hip, head, foot, hand, knee, elbow;
+          let shadowW = 0.26, shadowX = 0, shadowAlpha = 0.42;
+
+          if (c < 0.22) {
+            const u = smooth(c / 0.22);
+            foot = { x: 0.0, y: -0.02 };
+            hip = { x: lerp(0.0, -0.16, u), y: lerp(-0.46, -0.20, u) };
+            sh = { x: lerp(0.01, 0.12, u), y: lerp(-0.78, -0.34, u) };
+            head = { x: sh.x + lerp(0.01, 0.09, u), y: sh.y - lerp(0.11, 0.06, u) };
+            hand = { x: lerp(0.04, 0.22, u), y: lerp(-0.46, -0.02, u) };
+            knee = solveIK(hip.x, hip.y, foot.x, foot.y, 0.24, 0.24, -1);
+            elbow = solveIK(sh.x, sh.y, hand.x, hand.y, 0.18, 0.17, 1);
+            shadowW = lerp(0.20, 0.32, u);
+          } else if (c < 0.55) {
+            const u = (c - 0.22) / 0.33;
+            const kick = smooth(clamp(u / 0.32, 0, 1));
+            const dip = u > 0.32 ? Math.sin(((u - 0.32) / 0.68) * Math.PI) : 0;
+            foot = { x: lerp(0.0, -0.45, kick), y: -0.02 };
+            hand = { x: lerp(0.22, 0.31, kick), y: -0.02 };
+            const bodyAngle = lerp(-0.34, -0.11, dip);
+            sh = { x: lerp(0.12, foot.x + Math.cos(bodyAngle) * 0.74, kick), y: lerp(-0.34, foot.y + Math.sin(bodyAngle) * 0.74, kick) };
+            hip = { x: lerp(-0.16, foot.x + Math.cos(bodyAngle) * 0.40, kick), y: lerp(-0.20, foot.y + Math.sin(bodyAngle) * 0.40, kick) };
+            head = { x: sh.x + 0.11, y: sh.y - 0.02 };
+            knee = solveIK(hip.x, hip.y, foot.x, foot.y, 0.24, 0.24, -1);
+            elbow = solveIK(sh.x, sh.y, hand.x, hand.y, 0.18, 0.17, 1);
+            shadowW = lerp(0.32, 0.46, kick);
+            shadowX = lerp(0, -0.06, kick);
+          } else if (c < 0.74) {
+            const u = smooth((c - 0.55) / 0.19);
+            foot = { x: lerp(-0.45, 0.0, u), y: -0.02 };
+            hand = { x: lerp(0.31, 0.22, u), y: -0.02 };
+            hip = { x: lerp(-0.08, -0.16, u), y: lerp(-0.19, -0.20, u) };
+            sh = { x: lerp(0.25, 0.12, u), y: lerp(-0.27, -0.34, u) };
+            head = { x: sh.x + 0.09, y: sh.y - 0.06 };
+            knee = solveIK(hip.x, hip.y, foot.x, foot.y, 0.24, 0.24, -1);
+            elbow = solveIK(sh.x, sh.y, hand.x, hand.y, 0.18, 0.17, 1);
+            shadowW = lerp(0.46, 0.30, u);
+          } else {
+            const u = (c - 0.74) / 0.26;
+            const rise = smooth(clamp(u / 0.35, 0, 1));
+            const jumpArc = Math.sin(u * Math.PI);
+            const lift = jumpArc * 0.22;
+            foot = { x: 0.0, y: -0.02 - lift };
+            hip = { x: lerp(-0.16, 0.0, rise), y: lerp(-0.20, -0.46, rise) - lift };
+            sh = { x: lerp(0.12, 0.0, rise), y: lerp(-0.34, -0.78, rise) - lift };
+            head = { x: sh.x, y: sh.y - 0.11 };
+            knee = solveIK(hip.x, hip.y, foot.x, foot.y, 0.24, 0.24, -1);
+            const armUp = smooth(clamp(u / 0.45, 0, 1));
+            elbow = { x: sh.x + lerp(0.10, 0.02, armUp), y: sh.y + lerp(0.14, -0.17, armUp) };
+            hand = { x: elbow.x + lerp(0.06, 0.01, armUp), y: elbow.y + lerp(0.12, -0.16, armUp) };
+            shadowW = 0.22 * (1 - lift * 1.4);
+            shadowAlpha = 0.42 - lift * 1.2;
+          }
+
+          drawFigure(toScreen, {
+            sh, hip, head,
+            legBack: { knee: { x: knee.x - 0.02, y: knee.y }, foot: { x: foot.x - 0.025, y: foot.y } },
+            legFront: { knee, foot },
+            armBack: { elbow: { x: elbow.x - 0.02, y: elbow.y }, hand: { x: hand.x - 0.02, y: hand.y } },
+            armFront: { elbow, hand },
+            highlights: [sh, hip],
+            shadowW, shadowX, shadowAlpha
+          }, accent, false);
+        }
+
+        function renderStretch(toScreen, t, accent) {
+          const sway = 0.5 - 0.5 * Math.cos(t * 1.1); // calm slow breathing stretch
+          const footFront = { x: 0.22, y: -0.02 };
+          const footBack = { x: -0.34, y: -0.02 };
+          const hip = { x: lerp(-0.04, 0.05, sway), y: lerp(-0.32, -0.26, sway) };
+          const arch = lerp(-0.06, -0.22, sway);
+          const sh = { x: hip.x + Math.sin(arch) * 0.33, y: hip.y - Math.cos(arch) * 0.33 };
+          const head = { x: sh.x + Math.sin(arch) * 0.11, y: sh.y - Math.cos(arch) * 0.11 };
+
+          const kneeFront = solveIK(hip.x, hip.y, footFront.x, footFront.y, 0.25, 0.25, -1);
+          const kneeBack = { x: lerp(-0.18, -0.14, sway), y: -0.06 };
+
+          const armReach = lerp(-0.15, -0.45, sway);
+          const elbow = { x: sh.x + Math.sin(armReach) * 0.17, y: sh.y - Math.cos(armReach) * 0.17 };
+          const hand = { x: elbow.x + Math.sin(armReach - 0.15) * 0.16, y: elbow.y - Math.cos(armReach - 0.15) * 0.16 };
+
+          drawFigure(toScreen, {
+            sh, hip, head,
+            legBack: { knee: kneeBack, foot: footBack },
+            legFront: { knee: kneeFront, foot: footFront },
+            armBack: { elbow: { x: elbow.x - 0.025, y: elbow.y + 0.01 }, hand: { x: hand.x - 0.025, y: hand.y + 0.01 } },
+            armFront: { elbow, hand },
+            highlights: [sh, hip],
+            shadowX: -0.05,
+            shadowW: 0.36,
+            shadowAlpha: 0.38
+          }, accent, false);
+        }
+
+        function renderRest(toScreen, t) {
+          // Calm 4s inhale / 4s exhale tactical breathing ring + relaxed standing posture
+          const breath = 0.5 - 0.5 * Math.cos((t / 4) * Math.PI);
+          const center = toScreen.map(0, -0.46);
+          const rBase = toScreen.scale * 0.22;
+          const rNow = rBase + toScreen.scale * 0.14 * breath;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(center.x, center.y, rNow, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(104, 159, 99, 0.10)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(104, 159, 99, 0.55)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(center.x, center.y, rBase * 0.65 + toScreen.scale * 0.08 * breath, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(157, 212, 152, 0.35)";
+          ctx.setLineDash([4, 4]);
+          ctx.stroke();
+          ctx.restore();
+
+          const rise = breath * 0.018;
+          const shY = -0.76 - rise;
+          const hipY = -0.45;
+          drawFigure(toScreen, {
+            shL: { x: -0.09, y: shY },
+            shR: { x: 0.09, y: shY },
+            hipL: { x: -0.06, y: hipY },
+            hipR: { x: 0.06, y: hipY },
+            head: { x: 0, y: shY - 0.11 },
+            legBack: { knee: { x: -0.07, y: -0.23 }, foot: { x: -0.08, y: -0.02 } },
+            legFront: { knee: { x: 0.07, y: -0.23 }, foot: { x: 0.08, y: -0.02 } },
+            armBack: { elbow: { x: -0.15, y: shY + 0.16 }, hand: { x: -0.10, y: hipY + 0.02 } },
+            armFront: { elbow: { x: 0.15, y: shY + 0.16 }, hand: { x: 0.10, y: hipY + 0.02 } },
+            highlights: [{ x: 0, y: shY + 0.10 }],
+            shadowW: 0.22,
+            shadowAlpha: 0.36
+          }, "rgba(104, 159, 99, 1)", true);
+        }
+
+        function renderComplete(toScreen, t) {
+          const pulse = 0.5 + 0.5 * Math.sin(t * 2.5);
+          const c = toScreen.map(0, -0.46);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, toScreen.scale * (0.28 + 0.04 * pulse), 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(94, 168, 107, 0.55)";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(c.x - 16, c.y + 2);
+          ctx.lineTo(c.x - 4, c.y + 14);
+          ctx.lineTo(c.x + 18, c.y - 12);
+          ctx.strokeStyle = "#a9e5b4";
+          ctx.lineWidth = 4;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function drawFrame(now) {
+          const dt = Math.min(0.05, Math.max(0, (now - lastFrameTs) / 1000));
+          lastFrameTs = now;
+
+          // Advance animation: full tempo when active, gentle preview when ready/intro, frozen when paused
+          const isPaused = state.status === "paused" || state.status === "intro_paused";
+          if (!isPaused) {
+            const speed = state.status === "running" ? 1.0 : 0.72;
+            animTime += dt * speed;
+          }
+
+          if (!els.stageFrame.classList.contains("has-video")) {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const W = canvas.clientWidth;
+            const H = canvas.clientHeight;
+            if (W > 0 && H > 0) {
+              const targetW = Math.round(W * dpr);
+              const targetH = Math.round(H * dpr);
+              if (canvas.width !== targetW || canvas.height !== targetH) {
+                canvas.width = targetW;
+                canvas.height = targetH;
+              }
+
+              ctx.save();
+              ctx.scale(dpr, dpr);
+              ctx.clearRect(0, 0, W, H);
+
+              const isRtl = currentLang === "ar";
+              const cx = isRtl ? W * 0.25 : W * 0.75;
+              const groundY = H * 0.80;
+              const scale = Math.min(H * 0.56, W * 0.34);
+
+              // Subtle tactical spotlight behind athlete
+              const isRestOrDone = state.status === "complete" || (state.steps[state.stepIndex]?.type === "rest");
+              const glowRgb = isRestOrDone ? "104, 159, 99" : "229, 160, 13";
+              const grad = ctx.createRadialGradient(cx, groundY - scale * 0.45, 4, cx, groundY - scale * 0.45, scale * 0.92);
+              grad.addColorStop(0, `rgba(${glowRgb}, 0.16)`);
+              grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+              ctx.fillStyle = grad;
+              ctx.fillRect(0, 0, W, H);
+
+              // Tactical ground baseline + scale ticks
+              ctx.strokeStyle = "rgba(238, 241, 234, 0.16)";
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(cx - scale * 0.62, groundY + 1);
+              ctx.lineTo(cx + scale * 0.62, groundY + 1);
+              ctx.stroke();
+
+              for (let k = -2; k <= 2; k++) {
+                const tx = cx + k * scale * 0.24;
+                ctx.beginPath();
+                ctx.moveTo(tx, groundY - 2);
+                ctx.lineTo(tx, groundY + 4);
+                ctx.stroke();
+              }
+
+              const toScreen = {
+                scale,
+                map: (x, y) => ({ x: cx + x * scale, y: groundY + y * scale })
+              };
+
+              const accent = "rgba(229, 160, 13, 1)";
+              if (state.status === "complete") {
+                renderComplete(toScreen, animTime);
+              } else {
+                const step = state.steps[state.stepIndex];
+                if (!step || step.type === "rest") {
+                  renderRest(toScreen, animTime);
+                } else {
+                  switch (step.exercise?.id) {
+                    case "ex_jumping_jacks": renderJumpingJacks(toScreen, animTime, accent); break;
+                    case "ex_pushups":       renderPushups(toScreen, animTime, accent); break;
+                    case "ex_squats":        renderSquats(toScreen, animTime, accent); break;
+                    case "ex_plank":         renderPlank(toScreen, animTime, accent); break;
+                    case "ex_high_knees":    renderHighKnees(toScreen, animTime, accent); break;
+                    case "ex_burpees":       renderBurpees(toScreen, animTime, accent); break;
+                    case "ex_stretch":       renderStretch(toScreen, animTime, "rgba(104, 159, 99, 1)"); break;
+                    default:                 renderJumpingJacks(toScreen, animTime, accent); break;
+                  }
+                }
+              }
+
+              ctx.restore();
+            }
+          }
+
+          requestAnimationFrame(drawFrame);
+        }
+
+        function start() {
+          requestAnimationFrame(drawFrame);
+        }
+
+        return { start };
+      })();
+
+      /* =====================================================================
+         9. BOOTSTRAP
+         ===================================================================== */
+      initPreset(state.presetKey);
+      applyLanguage(currentLang);
+      ExerciseAnimator.start();
+      hydrateAudioAssets({ rescanHosted: true });
+      hydrateVideoAssets();
+    })();
+  </script>
+</body>
+</html>
