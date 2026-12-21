@@ -1,12 +1,16 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0d100d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>إيقاع الحديد // كاليسثينكس عسكري</title>
+  <meta name="apple-mobile-web-app-title" content="Iron Cadence" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
+  <title>IRON CADENCE // Military Calisthenics</title>
   <style>
     :root {
       --bg: #0c0f0c;
@@ -1205,16 +1209,16 @@
           </svg>
         </div>
         <div>
-          <div id="brandTitle" class="brand-title">إيقاع الحديد</div>
-          <div id="brandSub" class="brand-sub">كاليسثينكس عسكري // بدون إنترنت</div>
+          <div id="brandTitle" class="brand-title">Iron Cadence</div>
+          <div id="brandSub" class="brand-sub">Military Calisthenics // Offline</div>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <button id="langToggleBtn" class="lang-pill" type="button" aria-label="Switch language">EN</button>
+        <button id="langToggleBtn" class="lang-pill" type="button" aria-label="Switch language">عربي</button>
         <button id="audioStatusPill" class="audio-pill warn" type="button" aria-label="Open audio files panel">
           <span class="dot" aria-hidden="true"></span>
-          <span id="audioPillText">جاري الفحص...</span>
+          <span id="audioPillText">SCANNING...</span>
         </button>
       </div>
     </header>
@@ -1284,16 +1288,16 @@
     <section class="timer-deck" aria-label="Workout Timer and Controls">
       <div class="telemetry-row">
         <div class="tele-cell">
-          <div id="teleRoundLabel" class="tele-label">الجولة</div>
+          <div id="teleRoundLabel" class="tele-label">Round</div>
           <div id="teleRound" class="tele-val ltr-num">1 / 3</div>
         </div>
         <div class="tele-cell">
-          <div id="teleStepLabel" class="tele-label">المرحلة</div>
-          <div id="teleStep" class="tele-val ltr-num">1 / 36</div>
+          <div id="teleStepLabel" class="tele-label">Step</div>
+          <div id="teleStep" class="tele-val ltr-num">1 / 37</div>
         </div>
         <div class="tele-cell">
-          <div id="teleTotalLabel" class="tele-label">المتبقي</div>
-          <div id="teleTotal" class="tele-val ltr-num">18:45</div>
+          <div id="teleTotalLabel" class="tele-label">Total Left</div>
+          <div id="teleTotal" class="tele-val ltr-num">19:00</div>
         </div>
       </div>
 
@@ -1304,24 +1308,24 @@
           <circle id="dialProgress" class="dial-progress" cx="110" cy="110" r="94" />
         </svg>
         <div class="dial-center">
-          <div id="dialPhase" class="dial-phase">جاهز</div>
+          <div id="dialPhase" class="dial-phase">READY</div>
           <div id="dialTime" class="dial-time ltr-num">00:45</div>
-          <div id="dialSub" class="dial-sub">اضغط ابدأ لتفعيل الصوت</div>
+          <div id="dialSub" class="dial-sub">INTERMEDIATE · TAP START</div>
         </div>
       </div>
 
       <div id="audioQueueBar" class="audio-queue-bar" aria-live="polite">
         <div class="aq-left">
           <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span id="aqStatusText" class="aq-status-text">طابور الصوت: في الانتظار</span>
+          <span id="aqStatusText" class="aq-status-text">AUDIO QUEUE: STANDBY</span>
         </div>
         <span id="aqQueueCount" class="aq-right ltr-num">Q:0</span>
       </div>
 
       <div class="controls">
-        <button id="resetBtn" class="ctrl-btn ctrl-secondary" type="button">إعادة</button>
-        <button id="startPauseBtn" class="ctrl-btn ctrl-primary" type="button">ابدأ</button>
-        <button id="skipBtn" class="ctrl-btn ctrl-secondary" type="button">تخطي</button>
+        <button id="resetBtn" class="ctrl-btn ctrl-secondary" type="button">Reset</button>
+        <button id="startPauseBtn" class="ctrl-btn ctrl-primary" type="button">Start</button>
+        <button id="skipBtn" class="ctrl-btn ctrl-secondary" type="button">Skip</button>
       </div>
     </section>
 
@@ -1567,10 +1571,10 @@
 
       function loadSavedLang() {
         try {
-          const saved = localStorage.getItem("iron_cadence_lang");
+          const saved = localStorage.getItem("iron_cadence_lang_v2");
           if (saved === "ar" || saved === "en") return saved;
         } catch (_) {}
-        return "ar";
+        return "en";
       }
 
       let currentLang = loadSavedLang();
@@ -2695,8 +2699,8 @@
       }
 
       function applyLanguage(lang) {
-        currentLang = lang === "en" ? "en" : "ar";
-        try { localStorage.setItem("iron_cadence_lang", currentLang); } catch (_) {}
+        currentLang = lang === "ar" ? "ar" : "en";
+        try { localStorage.setItem("iron_cadence_lang_v2", currentLang); } catch (_) {}
 
         document.documentElement.lang = currentLang;
         document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
