@@ -189,7 +189,9 @@
     html[dir="rtl"] .plan-sub,
     html[dir="rtl"] .picker-feedback,
     html[dir="rtl"] .missing-banner strong,
-    html[dir="rtl"] .missing-banner-btn {
+    html[dir="rtl"] .missing-banner-btn,
+    html[dir="rtl"] .gender-tag,
+    html[dir="rtl"] .streak-chip {
       font-family: var(--font-sans);
       letter-spacing: 0;
       text-transform: none;
@@ -912,7 +914,7 @@
 
     .drawer-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       border-bottom: 1px solid var(--border);
       background: var(--surface-2);
     }
@@ -1187,6 +1189,437 @@
       color: var(--accent);
     }
 
+    /* Active Profile Strip & Profile Dashboard */
+    .profile-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .ps-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .ps-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-3);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .ps-avatar.female {
+      border-color: rgba(104, 159, 99, 0.7);
+      color: #a9e5b4;
+    }
+
+    .ps-meta {
+      min-width: 0;
+    }
+
+    .ps-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ps-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ps-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .streak-chip {
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 160, 13, 0.35);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .ps-btn {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .ps-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .profile-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .profile-chip {
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .profile-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .profile-chip.new-chip {
+      border-style: dashed;
+      color: var(--accent);
+    }
+
+    .gender-tag {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .section-box {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .section-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .kpi-card {
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .kpi-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-val.accent { color: var(--accent); }
+    .kpi-val.ok { color: #a9e5b4; }
+
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .day-cell {
+      padding: 6px 2px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.64rem;
+      color: var(--text-dim);
+    }
+
+    .day-cell.trained {
+      background: var(--ok-soft);
+      border-color: rgba(94, 168, 107, 0.55);
+      color: #a9e5b4;
+      font-weight: 700;
+    }
+
+    .day-cell.today {
+      border-color: var(--accent);
+    }
+
+    .day-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin: 4px auto 0;
+      background: var(--border-strong);
+    }
+
+    .day-cell.trained .day-dot {
+      background: var(--ok);
+    }
+
+    /* Form Controls (WCAG AA contrast, labels above inputs) */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.84rem;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+
+    .gender-toggle {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .gender-opt {
+      min-height: 38px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .gender-opt.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .body-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .body-stat {
+      padding: 8px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .body-stat .bs-label {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+    }
+
+    .body-stat .bs-val {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .body-stat .bs-sub {
+      font-size: 0.64rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .chart-box {
+      width: 100%;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 112px;
+      display: block;
+      direction: ltr;
+    }
+
+    .chart-empty {
+      text-align: center;
+      padding: 18px 8px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .log-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .log-main {
+      min-width: 0;
+    }
+
+    .log-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .log-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .del-mini {
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: var(--danger-soft);
+      border: 1px solid rgba(224, 72, 62, 0.4);
+      color: #ffc5c0;
+      font-size: 0.68rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .women-tip-banner {
+      display: none;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--rest-soft);
+      border: 1px solid rgba(104, 159, 99, 0.45);
+      color: #cbe7c8;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .women-tip-banner.visible {
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (min-width: 480px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1227,6 +1660,21 @@
         </button>
       </div>
     </header>
+
+    <!-- Active Profile Bar -->
+    <section id="profileStrip" class="profile-strip" aria-label="Active User Profile">
+      <div class="ps-left">
+        <div id="psAvatar" class="ps-avatar">--</div>
+        <div class="ps-meta">
+          <div id="psName" class="ps-name">No Profile Yet</div>
+          <div id="psSub" class="ps-sub">Create a Men or Women profile to save workouts & body progress</div>
+        </div>
+      </div>
+      <div class="ps-right">
+        <span id="psStreak" class="streak-chip ltr-num hidden">0d</span>
+        <button id="psSwitchBtn" class="ps-btn" type="button">Profile</button>
+      </div>
+    </section>
 
     <!-- Difficulty Presets -->
     <section class="presets" role="radiogroup" aria-label="Workout Difficulty Preset">
@@ -1334,16 +1782,197 @@
       </div>
     </section>
 
-    <!-- Audio Manager / Video Loops / Plan Drawer -->
+    <!-- Profile / Sequence / Audio / Video Loops Drawer -->
     <section class="drawer-card" id="drawerCard">
       <div class="drawer-tabs" role="tablist">
-        <button class="tab-btn active" data-tab="audio" type="button" role="tab" aria-selected="true">Audio (12)</button>
-        <button class="tab-btn" data-tab="video" type="button" role="tab" aria-selected="false">MP4 Loops</button>
+        <button class="tab-btn active" data-tab="profile" type="button" role="tab" aria-selected="true">Profile</button>
         <button class="tab-btn" data-tab="plan" type="button" role="tab" aria-selected="false">Sequence</button>
+        <button class="tab-btn" data-tab="audio" type="button" role="tab" aria-selected="false">Audio (12)</button>
+        <button class="tab-btn" data-tab="video" type="button" role="tab" aria-selected="false">MP4</button>
+      </div>
+
+      <!-- Profile & Body Progress Tab -->
+      <div id="tab-profile" class="tab-panel active" role="tabpanel">
+        <div id="profileSwitcher" class="profile-switcher"></div>
+        <div id="profileFeedback" class="picker-feedback" role="status"></div>
+
+        <!-- Create / Edit Profile Form -->
+        <div id="profileFormBox" class="section-box hidden">
+          <div class="section-head">
+            <h2 id="profileFormTitle" class="section-title">Create Profile</h2>
+          </div>
+          <form id="profileForm">
+            <input type="hidden" id="pfId" />
+            <div class="form-grid">
+              <div class="field full">
+                <label id="lblPfGender">Profile Type</label>
+                <div class="gender-toggle" role="radiogroup">
+                  <button id="pfGenderMale" class="gender-opt active" type="button" data-gender="male">Men</button>
+                  <button id="pfGenderFemale" class="gender-opt" type="button" data-gender="female">Women</button>
+                </div>
+              </div>
+              <div class="field full">
+                <label id="lblPfName" for="pfName">Name</label>
+                <input id="pfName" type="text" maxlength="32" required />
+              </div>
+              <div class="field">
+                <label id="lblPfAge" for="pfAge">Age (yrs)</label>
+                <input id="pfAge" type="number" min="12" max="99" step="1" />
+              </div>
+              <div class="field">
+                <label id="lblPfHeight" for="pfHeight">Height (cm)</label>
+                <input id="pfHeight" type="number" min="100" max="240" step="0.5" />
+              </div>
+              <div class="field">
+                <label id="lblPfWeight" for="pfWeight">Current Weight (kg)</label>
+                <input id="pfWeight" type="number" min="30" max="250" step="0.1" />
+              </div>
+              <div class="field">
+                <label id="lblPfGoalWeight" for="pfGoalWeight">Goal Weight (kg)</label>
+                <input id="pfGoalWeight" type="number" min="30" max="250" step="0.1" />
+              </div>
+              <div class="field">
+                <label id="lblPfGoal" for="pfGoal">Primary Goal</label>
+                <select id="pfGoal">
+                  <option value="fat_loss">Fat Loss</option>
+                  <option value="strength">Strength &amp; Muscle</option>
+                  <option value="tone">Tone &amp; Sculpt</option>
+                  <option value="fitness">General Fitness</option>
+                </select>
+              </div>
+              <div class="field">
+                <label id="lblPfWeekly" for="pfWeekly">Weekly Target</label>
+                <select id="pfWeekly">
+                  <option value="3">3 days / week</option>
+                  <option value="4" selected>4 days / week</option>
+                  <option value="5">5 days / week</option>
+                  <option value="6">6 days / week</option>
+                </select>
+              </div>
+            </div>
+            <div class="action-row" style="margin-bottom:0;">
+              <button id="pfSaveBtn" class="btn-sm accent" type="submit">Save Profile</button>
+              <button id="pfCancelBtn" class="btn-sm ghost" type="button">Cancel</button>
+              <button id="pfDeleteBtn" class="btn-sm danger hidden" type="button">Delete</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Active Profile Dashboard -->
+        <div id="profileDashboard" class="hidden">
+          <div id="womenTipBanner" class="women-tip-banner"></div>
+
+          <!-- Activity Overview -->
+          <div class="section-box">
+            <div class="section-head">
+              <h2 id="activityTitle" class="section-title">Activity Overview</h2>
+              <button id="editActiveProfileBtn" class="play-mini" type="button">Edit Info</button>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div id="kpiStreakLbl" class="kpi-label">Streak</div>
+                <div id="kpiStreakVal" class="kpi-val accent ltr-num">0d</div>
+              </div>
+              <div class="kpi-card">
+                <div id="kpiWeekLbl" class="kpi-label">This Week</div>
+                <div id="kpiWeekVal" class="kpi-val ok ltr-num">0 / 4</div>
+              </div>
+              <div class="kpi-card">
+                <div id="kpiMinLbl" class="kpi-label">Total Mins</div>
+                <div id="kpiMinVal" class="kpi-val ltr-num">0</div>
+              </div>
+              <div class="kpi-card">
+                <div id="kpiKcalLbl" class="kpi-label">Est. Kcal</div>
+                <div id="kpiKcalVal" class="kpi-val ltr-num">0</div>
+              </div>
+            </div>
+            <div id="weekStrip" class="week-strip"></div>
+          </div>
+
+          <!-- Body Progress Monitor -->
+          <div class="section-box">
+            <div class="section-head">
+              <h2 id="bodyTitle" class="section-title">Body Progress</h2>
+              <button id="toggleBodyFormBtn" class="play-mini" type="button">+ Check-In</button>
+            </div>
+
+            <div class="body-summary-grid">
+              <div class="body-stat">
+                <div id="bsBmiLbl" class="bs-label">BMI</div>
+                <div id="bsBmiVal" class="bs-val ltr-num">--</div>
+                <div id="bsBmiCat" class="bs-sub">--</div>
+              </div>
+              <div class="body-stat">
+                <div id="bsWeightLbl" class="bs-label">Weight</div>
+                <div id="bsWeightVal" class="bs-val ltr-num">--</div>
+                <div id="bsWeightDelta" class="bs-sub ltr-num">--</div>
+              </div>
+              <div class="body-stat">
+                <div id="bsWaistLbl" class="bs-label">Waist</div>
+                <div id="bsWaistVal" class="bs-val ltr-num">--</div>
+                <div id="bsWaistDelta" class="bs-sub ltr-num">--</div>
+              </div>
+            </div>
+
+            <div id="weightChartBox" class="chart-box"></div>
+
+            <!-- Body Check-In Form -->
+            <form id="bodyForm" class="hidden" style="margin-bottom:10px;">
+              <div class="form-grid">
+                <div class="field">
+                  <label id="lblBfDate" for="bfDate">Date</label>
+                  <input id="bfDate" type="date" required />
+                </div>
+                <div class="field">
+                  <label id="lblBfWeight" for="bfWeight">Weight (kg)</label>
+                  <input id="bfWeight" type="number" min="30" max="250" step="0.1" required />
+                </div>
+                <div class="field">
+                  <label id="lblBfWaist" for="bfWaist">Waist (cm)</label>
+                  <input id="bfWaist" type="number" min="40" max="200" step="0.5" />
+                </div>
+                <div class="field">
+                  <label id="lblBfMeasureA" for="bfMeasureA">Chest (cm)</label>
+                  <input id="bfMeasureA" type="number" min="40" max="200" step="0.5" />
+                </div>
+                <div class="field">
+                  <label id="lblBfMeasureB" for="bfMeasureB">Arms (cm)</label>
+                  <input id="bfMeasureB" type="number" min="15" max="120" step="0.5" />
+                </div>
+                <div class="field">
+                  <label id="lblBfNote" for="bfNote">Note</label>
+                  <input id="bfNote" type="text" maxlength="60" />
+                </div>
+              </div>
+              <div class="action-row" style="margin-bottom:0;">
+                <button id="bfSaveBtn" class="btn-sm accent" type="submit">Save Check-In</button>
+                <button id="bfCancelBtn" class="btn-sm ghost" type="button">Cancel</button>
+              </div>
+            </form>
+
+            <div id="bodyLogList" class="log-list"></div>
+          </div>
+
+          <!-- Workout Activity Log -->
+          <div class="section-box">
+            <div class="section-head">
+              <h2 id="historyTitle" class="section-title">Workout History</h2>
+              <button id="logPartialBtn" class="play-mini hidden" type="button">Log Session</button>
+            </div>
+            <div id="workoutLogList" class="log-list"></div>
+          </div>
+
+          <!-- Backup / Restore -->
+          <div class="action-row" style="margin-bottom:0;">
+            <button id="exportDataBtn" class="btn-sm ghost" type="button" style="flex:1;">Export Backup</button>
+            <button id="importDataBtn" class="btn-sm ghost" type="button" style="flex:1;">Import Backup</button>
+            <input id="importDataInput" type="file" accept=".json,application/json" hidden />
+          </div>
+        </div>
       </div>
 
       <!-- Audio Tab -->
-      <div id="tab-audio" class="tab-panel active" role="tabpanel">
+      <div id="tab-audio" class="tab-panel" role="tabpanel">
         <p id="audioPanelIntro" class="panel-intro">
           يشغّل فقط ملفاتك الـ 12 الحقيقية (MP3). يتحقق تلقائياً من مجلد <code>./audio/</code> على الاستضافات المجانية، أو اختر جميع الملفات مرة واحدة من هاتفك ليتم حفظها دائماً في IndexedDB.
         </p>
@@ -1482,7 +2111,78 @@
           fbAudioCleared: "تم مسح ملفات MP3 المحفوظة من IndexedDB وإعادة فحص ./audio/.",
           fbVideoLoaded: (n, note) => `تم تحميل ${n} مقطع MP4. ${note}`,
           fbVideoCleared: "تم مسح مقاطع MP4 المحفوظة.",
-          presetMeta: (work, rest, rounds) => `${work}ث / ${rest}ث · ${rounds} جولات`
+          presetMeta: (work, rest, rounds) => `${work}ث / ${rest}ث · ${rounds} جولات`,
+          tabProfile: "الملف",
+          psEmptyName: "لا يوجد ملف شخصي بعد",
+          psEmptySub: "أنشئ ملفاً (رجال أو نساء) لحفظ نشاطك وتطورات جسمك",
+          psBtn: "الملفات",
+          newProfileChip: "+ ملف جديد",
+          createProfileTitle: "إنشاء ملف شخصي",
+          editProfileTitle: "تعديل الملف الشخصي",
+          lblGender: "نوع الملف",
+          genderMale: "رجال",
+          genderFemale: "نساء",
+          genderTagM: "رجال",
+          genderTagF: "نساء",
+          lblName: "الاسم",
+          lblAge: "العمر (سنة)",
+          lblHeight: "الطول (سم)",
+          lblWeight: "الوزن الحالي (كجم)",
+          lblGoalWeight: "الوزن المستهدف (كجم)",
+          lblGoal: "الهدف الرئيسي",
+          lblWeekly: "الهدف الأسبوعي",
+          goals: {
+            fat_loss: "حرق الدهون والتنشيف",
+            strength: "بناء القوة والعضلات",
+            tone: "شدّ وتناسق الجسم",
+            fitness: "لياقة عامة"
+          },
+          weeklyOpt: (n) => `${n} أيام / أسبوع`,
+          btnSaveProfile: "حفظ الملف",
+          btnCancel: "إلغاء",
+          btnDelete: "حذف",
+          btnEditInfo: "تعديل البيانات",
+          activityTitle: "ملخص النشاط",
+          kpiStreak: "الاستمرارية",
+          kpiWeek: "هذا الأسبوع",
+          kpiMins: "إجمالي الدقائق",
+          kpiKcal: "سعرات تقديرية",
+          daysShort: ["أحد", "اثن", "ثلا", "أرب", "خمي", "جمع", "سبت"],
+          streakUnit: (n) => `${n} يوم`,
+          bodyTitle: "متابعة تطورات الجسم",
+          btnCheckIn: "+ قياس جديد",
+          bsBmi: "مؤشر BMI",
+          bsWeight: "الوزن",
+          bsWaist: "الخصر",
+          bmiCats: { under: "نحيف", healthy: "مثالي", over: "وزن زائد", obese: "سمنة" },
+          goalRemaining: (d) => `متبقي للهدف ${d} كجم`,
+          lblDate: "التاريخ",
+          lblWaist: "الخصر (سم)",
+          lblChest: "الصدر (سم)",
+          lblArms: "الذراعين (سم)",
+          lblHips: "الأرداف (سم)",
+          lblThighs: "الفخذين (سم)",
+          lblNote: "ملاحظة (اختياري)",
+          btnSaveCheckIn: "حفظ القياس",
+          chartEmpty: "أضف قياسين للوزن أو أكثر لظهور منحنى تطور جسمك.",
+          chartGoal: (w) => `الهدف ${w} كجم`,
+          historyTitle: "سجل التمارين",
+          btnLogSession: "حفظ الجلسة الحالية",
+          noWorkoutsYet: "لم تُسجَّل تمارين بعد. أكمل تمريناً ليُحفظ هنا تلقائياً.",
+          noBodyLogsYet: "لا توجد قياسات جسم بعد. اضغط «+ قياس جديد» للبدء.",
+          btnExport: "تصدير نسخة احتياطية",
+          btnImport: "استيراد نسخة",
+          womenTip: "ملف النساء مفعّل: تم ضبط حساب السعرات وقياسات الجسم (الخصر، الأرداف، الفخذين). في تمارين الضغط والبيربي يمكنك التنفيذ على الركبتين أو بوتيرة متزنة مع الحفاظ على شدّ البطن.",
+          fbProfileSaved: (name) => `تم حفظ الملف الشخصي «${name}».`,
+          fbProfileDeleted: "تم حذف الملف الشخصي.",
+          fbBodySaved: "تم حفظ قياس الجسم بنجاح.",
+          fbWorkoutLogged: (mins, kcal) => `تم تسجيل التمرين تلقائياً (${mins} د · ~${kcal} سعرة).`,
+          fbExported: "تم تنزيل النسخة الاحتياطية (JSON).",
+          fbImported: (p, w, b) => `تم الاستيراد: ${p} ملفات، ${w} تمارين، ${b} قياسات جسم.`,
+          fbImportErr: "ملف النسخة الاحتياطية غير صالح.",
+          confirmDeleteProfile: (name) => `هل تريد حذف الملف «${name}» وجميع سجلاته نهائياً؟`,
+          completedLabel: "مكتمل",
+          partialLabel: "جزئي"
         },
         en: {
           pageTitle: "IRON CADENCE // Military Calisthenics",
@@ -1570,7 +2270,78 @@
           fbAudioCleared: "Cleared locally saved MP3s from IndexedDB and re-checked ./audio/.",
           fbVideoLoaded: (n, note) => `Loaded ${n} MP4 loop(s). ${note}`,
           fbVideoCleared: "Cleared locally saved MP4 loops.",
-          presetMeta: (work, rest, rounds) => `${work}s / ${rest}s · ${rounds} Rnd`
+          presetMeta: (work, rest, rounds) => `${work}s / ${rest}s · ${rounds} Rnd`,
+          tabProfile: "Profile",
+          psEmptyName: "No Profile Yet",
+          psEmptySub: "Create a Men or Women profile to track workouts & body progress",
+          psBtn: "Profiles",
+          newProfileChip: "+ New Profile",
+          createProfileTitle: "Create Profile",
+          editProfileTitle: "Edit Profile",
+          lblGender: "Profile Type",
+          genderMale: "Men",
+          genderFemale: "Women",
+          genderTagM: "MEN",
+          genderTagF: "WOMEN",
+          lblName: "Name",
+          lblAge: "Age (yrs)",
+          lblHeight: "Height (cm)",
+          lblWeight: "Current Weight (kg)",
+          lblGoalWeight: "Goal Weight (kg)",
+          lblGoal: "Primary Goal",
+          lblWeekly: "Weekly Target",
+          goals: {
+            fat_loss: "Fat Loss & Cut",
+            strength: "Strength & Muscle",
+            tone: "Tone & Sculpt",
+            fitness: "General Fitness"
+          },
+          weeklyOpt: (n) => `${n} days / week`,
+          btnSaveProfile: "Save Profile",
+          btnCancel: "Cancel",
+          btnDelete: "Delete",
+          btnEditInfo: "Edit Info",
+          activityTitle: "Activity Overview",
+          kpiStreak: "Streak",
+          kpiWeek: "This Week",
+          kpiMins: "Total Mins",
+          kpiKcal: "Est. Kcal",
+          daysShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+          streakUnit: (n) => `${n}d`,
+          bodyTitle: "Body Progress",
+          btnCheckIn: "+ Check-In",
+          bsBmi: "BMI",
+          bsWeight: "Weight",
+          bsWaist: "Waist",
+          bmiCats: { under: "Underweight", healthy: "Healthy", over: "Overweight", obese: "Obese" },
+          goalRemaining: (d) => `${d} kg to goal`,
+          lblDate: "Date",
+          lblWaist: "Waist (cm)",
+          lblChest: "Chest (cm)",
+          lblArms: "Arms (cm)",
+          lblHips: "Hips (cm)",
+          lblThighs: "Thighs (cm)",
+          lblNote: "Note (optional)",
+          btnSaveCheckIn: "Save Check-In",
+          chartEmpty: "Log 2+ weight check-ins to see your body progress curve.",
+          chartGoal: (w) => `Goal ${w} kg`,
+          historyTitle: "Workout History",
+          btnLogSession: "Log Current Session",
+          noWorkoutsYet: "No workouts logged yet. Complete a session and it saves here automatically.",
+          noBodyLogsYet: "No body check-ins yet. Tap + Check-In to start tracking.",
+          btnExport: "Export Backup",
+          btnImport: "Import Backup",
+          womenTip: "Women's Profile Active: Calorie estimation and body tracking (Waist, Hips, Thighs) are tailored for you. Modify push-ups or burpees to incline/knees anytime while keeping core braced.",
+          fbProfileSaved: (name) => `Saved profile "${name}".`,
+          fbProfileDeleted: "Profile deleted.",
+          fbBodySaved: "Body check-in saved.",
+          fbWorkoutLogged: (mins, kcal) => `Session logged automatically (${mins} min · ~${kcal} kcal).`,
+          fbExported: "Backup downloaded (.json).",
+          fbImported: (p, w, b) => `Imported ${p} profile(s), ${w} workout(s), ${b} body check-in(s).`,
+          fbImportErr: "Invalid backup JSON file.",
+          confirmDeleteProfile: (name) => `Permanently delete profile "${name}" and all its logs?`,
+          completedLabel: "Completed",
+          partialLabel: "Partial"
         }
       };
 
@@ -1723,12 +2494,15 @@
       };
 
       /* =====================================================================
-         2. INDEXEDDB PERSISTENCE (AUDIO MP3s + OPTIONAL VIDEO MP4s)
+         2. INDEXEDDB PERSISTENCE (AUDIO, VIDEO, PROFILES, WORKOUT & BODY LOGS)
          ===================================================================== */
       const DB_NAME = "IronCadenceMediaDB";
-      const DB_VERSION = 1;
+      const DB_VERSION = 2;
       const STORE_AUDIO = "audio_files";
       const STORE_VIDEO = "video_files";
+      const STORE_PROFILES = "profiles";
+      const STORE_WORKOUT_LOGS = "workout_logs";
+      const STORE_BODY_LOGS = "body_logs";
 
       function openMediaDB() {
         return new Promise((resolve, reject) => {
@@ -1745,9 +2519,32 @@
             if (!db.objectStoreNames.contains(STORE_VIDEO)) {
               db.createObjectStore(STORE_VIDEO, { keyPath: "name" });
             }
+            if (!db.objectStoreNames.contains(STORE_PROFILES)) {
+              db.createObjectStore(STORE_PROFILES, { keyPath: "id" });
+            }
+            if (!db.objectStoreNames.contains(STORE_WORKOUT_LOGS)) {
+              db.createObjectStore(STORE_WORKOUT_LOGS, { keyPath: "id" });
+            }
+            if (!db.objectStoreNames.contains(STORE_BODY_LOGS)) {
+              db.createObjectStore(STORE_BODY_LOGS, { keyPath: "id" });
+            }
           };
           req.onsuccess = () => resolve(req.result);
           req.onerror = () => reject(req.error || new Error("Failed to open IndexedDB"));
+        });
+      }
+
+      async function dbPutOne(storeName, record) {
+        return dbPutMany(storeName, [record]);
+      }
+
+      async function dbDeleteOne(storeName, key) {
+        const db = await openMediaDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, "readwrite");
+          tx.objectStore(storeName).delete(key);
+          tx.oncomplete = () => { db.close(); resolve(); };
+          tx.onerror = () => { db.close(); reject(tx.error); };
         });
       }
 
@@ -2292,6 +3089,8 @@
         stepIndex: 0,
         status: "idle", // 'idle' | 'intro' | 'intro_paused' | 'running' | 'paused' | 'complete'
         remainingMs: 0,
+        activeWorkMs: 0,
+        sessionLogged: false,
         lastTickTs: 0,
         rafId: null,
         intervalId: null,
@@ -2386,10 +3185,95 @@
 
         tabBtns: Array.from(document.querySelectorAll(".tab-btn")),
         tabPanels: {
+          profile: document.getElementById("tab-profile"),
           audio: document.getElementById("tab-audio"),
           video: document.getElementById("tab-video"),
           plan: document.getElementById("tab-plan")
         },
+
+        psAvatar: document.getElementById("psAvatar"),
+        psName: document.getElementById("psName"),
+        psSub: document.getElementById("psSub"),
+        psStreak: document.getElementById("psStreak"),
+        psSwitchBtn: document.getElementById("psSwitchBtn"),
+
+        profileSwitcher: document.getElementById("profileSwitcher"),
+        profileFeedback: document.getElementById("profileFeedback"),
+        profileFormBox: document.getElementById("profileFormBox"),
+        profileFormTitle: document.getElementById("profileFormTitle"),
+        profileForm: document.getElementById("profileForm"),
+        pfId: document.getElementById("pfId"),
+        lblPfGender: document.getElementById("lblPfGender"),
+        pfGenderMale: document.getElementById("pfGenderMale"),
+        pfGenderFemale: document.getElementById("pfGenderFemale"),
+        lblPfName: document.getElementById("lblPfName"),
+        pfName: document.getElementById("pfName"),
+        lblPfAge: document.getElementById("lblPfAge"),
+        pfAge: document.getElementById("pfAge"),
+        lblPfHeight: document.getElementById("lblPfHeight"),
+        pfHeight: document.getElementById("pfHeight"),
+        lblPfWeight: document.getElementById("lblPfWeight"),
+        pfWeight: document.getElementById("pfWeight"),
+        lblPfGoalWeight: document.getElementById("lblPfGoalWeight"),
+        pfGoalWeight: document.getElementById("pfGoalWeight"),
+        lblPfGoal: document.getElementById("lblPfGoal"),
+        pfGoal: document.getElementById("pfGoal"),
+        lblPfWeekly: document.getElementById("lblPfWeekly"),
+        pfWeekly: document.getElementById("pfWeekly"),
+        pfSaveBtn: document.getElementById("pfSaveBtn"),
+        pfCancelBtn: document.getElementById("pfCancelBtn"),
+        pfDeleteBtn: document.getElementById("pfDeleteBtn"),
+
+        profileDashboard: document.getElementById("profileDashboard"),
+        womenTipBanner: document.getElementById("womenTipBanner"),
+        activityTitle: document.getElementById("activityTitle"),
+        editActiveProfileBtn: document.getElementById("editActiveProfileBtn"),
+        kpiStreakLbl: document.getElementById("kpiStreakLbl"),
+        kpiStreakVal: document.getElementById("kpiStreakVal"),
+        kpiWeekLbl: document.getElementById("kpiWeekLbl"),
+        kpiWeekVal: document.getElementById("kpiWeekVal"),
+        kpiMinLbl: document.getElementById("kpiMinLbl"),
+        kpiMinVal: document.getElementById("kpiMinVal"),
+        kpiKcalLbl: document.getElementById("kpiKcalLbl"),
+        kpiKcalVal: document.getElementById("kpiKcalVal"),
+        weekStrip: document.getElementById("weekStrip"),
+
+        bodyTitle: document.getElementById("bodyTitle"),
+        toggleBodyFormBtn: document.getElementById("toggleBodyFormBtn"),
+        bsBmiLbl: document.getElementById("bsBmiLbl"),
+        bsBmiVal: document.getElementById("bsBmiVal"),
+        bsBmiCat: document.getElementById("bsBmiCat"),
+        bsWeightLbl: document.getElementById("bsWeightLbl"),
+        bsWeightVal: document.getElementById("bsWeightVal"),
+        bsWeightDelta: document.getElementById("bsWeightDelta"),
+        bsWaistLbl: document.getElementById("bsWaistLbl"),
+        bsWaistVal: document.getElementById("bsWaistVal"),
+        bsWaistDelta: document.getElementById("bsWaistDelta"),
+        weightChartBox: document.getElementById("weightChartBox"),
+
+        bodyForm: document.getElementById("bodyForm"),
+        lblBfDate: document.getElementById("lblBfDate"),
+        bfDate: document.getElementById("bfDate"),
+        lblBfWeight: document.getElementById("lblBfWeight"),
+        bfWeight: document.getElementById("bfWeight"),
+        lblBfWaist: document.getElementById("lblBfWaist"),
+        bfWaist: document.getElementById("bfWaist"),
+        lblBfMeasureA: document.getElementById("lblBfMeasureA"),
+        bfMeasureA: document.getElementById("bfMeasureA"),
+        lblBfMeasureB: document.getElementById("lblBfMeasureB"),
+        bfMeasureB: document.getElementById("bfMeasureB"),
+        lblBfNote: document.getElementById("lblBfNote"),
+        bfNote: document.getElementById("bfNote"),
+        bfSaveBtn: document.getElementById("bfSaveBtn"),
+        bfCancelBtn: document.getElementById("bfCancelBtn"),
+        bodyLogList: document.getElementById("bodyLogList"),
+
+        historyTitle: document.getElementById("historyTitle"),
+        logPartialBtn: document.getElementById("logPartialBtn"),
+        workoutLogList: document.getElementById("workoutLogList"),
+        exportDataBtn: document.getElementById("exportDataBtn"),
+        importDataBtn: document.getElementById("importDataBtn"),
+        importDataInput: document.getElementById("importDataInput"),
 
         audioPanelIntro: document.getElementById("audioPanelIntro"),
         videoPanelIntro: document.getElementById("videoPanelIntro"),
@@ -2731,8 +3615,10 @@
         els.resetBtn.textContent = t().btnReset;
         els.skipBtn.textContent = t().btnSkip;
 
+        const profileTabBtn = els.tabBtns.find(b => b.dataset.tab === "profile");
         const videoTabBtn = els.tabBtns.find(b => b.dataset.tab === "video");
         const planTabBtn = els.tabBtns.find(b => b.dataset.tab === "plan");
+        if (profileTabBtn) profileTabBtn.textContent = t().tabProfile;
         if (videoTabBtn) videoTabBtn.textContent = t().tabVideo;
         if (planTabBtn) planTabBtn.textContent = t().tabPlan;
 
@@ -2744,6 +3630,8 @@
         els.pickVideoBtn.textContent = t().pickVideoBtn;
         els.rescanVideoBtn.textContent = t().rescanVideoBtn;
         els.clearVideoBtn.textContent = t().clearVideoBtn;
+
+        if (typeof ProfileManager !== "undefined") ProfileManager.applyLabels();
 
         updateAudioBadges();
         renderAudioManifest();
@@ -2775,6 +3663,8 @@
         state.stepIndex = 0;
         state.status = "idle";
         state.remainingMs = state.steps[0].duration * 1000;
+        state.activeWorkMs = 0;
+        state.sessionLogged = false;
         state.halfwayFired = false;
         state.countdownFired = false;
 
@@ -2787,6 +3677,7 @@
         syncStageDisplay();
         renderTimerFrame();
         renderPlanList();
+        if (typeof ProfileManager !== "undefined") ProfileManager.updatePartialLogButton();
       }
 
       function beginActiveCountdown({ playStepAudio = true } = {}) {
@@ -2872,6 +3763,7 @@
         releaseWakeLock();
         syncStageDisplay();
         renderTimerFrame();
+        if (typeof ProfileManager !== "undefined") ProfileManager.updatePartialLogButton();
       }
 
       function enterStep(index, { playAudio = true, interruptAudio = false } = {}) {
@@ -2901,6 +3793,10 @@
         state.remainingMs = 0;
         releaseWakeLock();
         audioCtrl.enqueue("workout_complete.mp3");
+        if (typeof ProfileManager !== "undefined" && !state.sessionLogged) {
+          state.sessionLogged = true;
+          ProfileManager.recordWorkoutSession({ completed: true });
+        }
         syncStageDisplay();
         renderTimerFrame();
         renderPlanList();
@@ -2935,6 +3831,7 @@
         const delta = Math.max(0, now - state.lastTickTs);
         state.lastTickTs = now;
         state.remainingMs -= delta;
+        state.activeWorkMs += delta;
 
         const step = state.steps[state.stepIndex];
         if (step) {
@@ -3832,11 +4729,754 @@
       })();
 
       /* =====================================================================
+         8C. PROFILES (MEN & WOMEN), ACTIVITY LOGS & BODY PROGRESS TRACKER
+         ===================================================================== */
+      const ProfileManager = (() => {
+        const ACTIVE_PROFILE_KEY = "iron_cadence_active_profile";
+        let profiles = [];
+        let workoutLogs = [];
+        let bodyLogs = [];
+        let activeProfileId = null;
+        let selectedFormGender = "male";
+
+        function esc(str) {
+          return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function uid(prefix) {
+          return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+        }
+
+        function todayISO() {
+          const d = new Date();
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        }
+
+        function getActiveProfile() {
+          return profiles.find(p => p.id === activeProfileId) || null;
+        }
+
+        function setActiveProfile(id) {
+          activeProfileId = id || null;
+          try {
+            if (activeProfileId) localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId);
+            else localStorage.removeItem(ACTIVE_PROFILE_KEY);
+          } catch (_) {}
+          renderAll();
+        }
+
+        function setFormGender(gender) {
+          selectedFormGender = gender === "female" ? "female" : "male";
+          els.pfGenderMale.classList.toggle("active", selectedFormGender === "male");
+          els.pfGenderFemale.classList.toggle("active", selectedFormGender === "female");
+        }
+
+        function showFeedback(msg) {
+          setFeedback(els.profileFeedback, msg);
+        }
+
+        function getProfileWorkouts(pid) {
+          return workoutLogs
+            .filter(w => w.profileId === pid)
+            .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        }
+
+        function getProfileBodyLogs(pid) {
+          return bodyLogs
+            .filter(b => b.profileId === pid)
+            .sort((a, b) => (a.date || "").localeCompare(b.date || "") || (a.createdAt || 0) - (b.createdAt || 0));
+        }
+
+        function computeStreak(logs) {
+          if (!logs.length) return 0;
+          const dateSet = new Set(logs.map(l => l.date));
+          const now = new Date();
+          let cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          const fmt = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+          if (!dateSet.has(fmt(cursor))) {
+            cursor.setDate(cursor.getDate() - 1);
+            if (!dateSet.has(fmt(cursor))) return 0;
+          }
+          let streak = 0;
+          while (dateSet.has(fmt(cursor))) {
+            streak++;
+            cursor.setDate(cursor.getDate() - 1);
+          }
+          return streak;
+        }
+
+        function computeWeekCount(logs) {
+          const now = new Date();
+          const cutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
+          const cutoffStr = `${cutoff.getFullYear()}-${String(cutoff.getMonth() + 1).padStart(2, "0")}-${String(cutoff.getDate()).padStart(2, "0")}`;
+          return logs.filter(l => (l.date || "") >= cutoffStr).length;
+        }
+
+        function estimateCalories(durationSec, presetKey, profile) {
+          const metMap = { beginner: 6.2, intermediate: 7.8, advanced: 9.2 };
+          const met = metMap[presetKey] || 7.5;
+          const weight = Number(profile?.currentWeight || profile?.startWeight || (profile?.gender === "female" ? 62 : 76));
+          const genderFactor = profile?.gender === "female" ? 0.92 : 1.0;
+          return Math.max(1, Math.round(met * weight * (durationSec / 3600) * genderFactor));
+        }
+
+        function getLatestWeight(profile, bLogs) {
+          for (let i = bLogs.length - 1; i >= 0; i--) {
+            if (Number(bLogs[i].weight) > 0) return Number(bLogs[i].weight);
+          }
+          return Number(profile?.startWeight) || null;
+        }
+
+        function openProfileForm(editProfile = null) {
+          els.profileFormBox.classList.remove("hidden");
+          els.bodyForm.classList.add("hidden");
+          if (editProfile) {
+            els.profileFormTitle.textContent = t().editProfileTitle;
+            els.pfId.value = editProfile.id;
+            els.pfName.value = editProfile.name || "";
+            setFormGender(editProfile.gender || "male");
+            els.pfAge.value = editProfile.age ?? "";
+            els.pfHeight.value = editProfile.heightCm ?? "";
+            els.pfWeight.value = editProfile.currentWeight ?? editProfile.startWeight ?? "";
+            els.pfGoalWeight.value = editProfile.goalWeight ?? "";
+            els.pfGoal.value = editProfile.goal || "fitness";
+            els.pfWeekly.value = String(editProfile.weeklyTarget || 4);
+            els.pfDeleteBtn.classList.remove("hidden");
+          } else {
+            els.profileFormTitle.textContent = t().createProfileTitle;
+            els.pfId.value = "";
+            els.pfName.value = "";
+            setFormGender("male");
+            els.pfAge.value = "";
+            els.pfHeight.value = "";
+            els.pfWeight.value = "";
+            els.pfGoalWeight.value = "";
+            els.pfGoal.value = "fat_loss";
+            els.pfWeekly.value = "4";
+            els.pfDeleteBtn.classList.add("hidden");
+          }
+          els.pfName.focus();
+        }
+
+        function closeProfileForm() {
+          els.profileFormBox.classList.add("hidden");
+        }
+
+        function applyLabels() {
+          els.psSwitchBtn.textContent = t().psBtn;
+          els.lblPfGender.textContent = t().lblGender;
+          els.pfGenderMale.textContent = t().genderMale;
+          els.pfGenderFemale.textContent = t().genderFemale;
+          els.lblPfName.textContent = t().lblName;
+          els.lblPfAge.textContent = t().lblAge;
+          els.lblPfHeight.textContent = t().lblHeight;
+          els.lblPfWeight.textContent = t().lblWeight;
+          els.lblPfGoalWeight.textContent = t().lblGoalWeight;
+          els.lblPfGoal.textContent = t().lblGoal;
+          els.lblPfWeekly.textContent = t().lblWeekly;
+          els.pfSaveBtn.textContent = t().btnSaveProfile;
+          els.pfCancelBtn.textContent = t().btnCancel;
+          els.pfDeleteBtn.textContent = t().btnDelete;
+
+          // Localize select options
+          Array.from(els.pfGoal.options).forEach(opt => {
+            if (t().goals[opt.value]) opt.textContent = t().goals[opt.value];
+          });
+          Array.from(els.pfWeekly.options).forEach(opt => {
+            opt.textContent = t().weeklyOpt(opt.value);
+          });
+
+          els.activityTitle.textContent = t().activityTitle;
+          els.editActiveProfileBtn.textContent = t().btnEditInfo;
+          els.kpiStreakLbl.textContent = t().kpiStreak;
+          els.kpiWeekLbl.textContent = t().kpiWeek;
+          els.kpiMinLbl.textContent = t().kpiMins;
+          els.kpiKcalLbl.textContent = t().kpiKcal;
+
+          els.bodyTitle.textContent = t().bodyTitle;
+          els.toggleBodyFormBtn.textContent = t().btnCheckIn;
+          els.bsBmiLbl.textContent = t().bsBmi;
+          els.bsWeightLbl.textContent = t().bsWeight;
+          els.bsWaistLbl.textContent = t().bsWaist;
+
+          els.lblBfDate.textContent = t().lblDate;
+          els.lblBfWeight.textContent = t().lblWeight;
+          els.lblBfWaist.textContent = t().lblWaist;
+          els.lblBfNote.textContent = t().lblNote;
+          els.bfSaveBtn.textContent = t().btnSaveCheckIn;
+          els.bfCancelBtn.textContent = t().btnCancel;
+
+          els.historyTitle.textContent = t().historyTitle;
+          els.logPartialBtn.textContent = t().btnLogSession;
+          els.exportDataBtn.textContent = t().btnExport;
+          els.importDataBtn.textContent = t().btnImport;
+          setFeedback(els.profileFeedback, "");
+
+          renderAll();
+        }
+
+        function renderWeightChart(profile, bLogs) {
+          const pts = bLogs.filter(b => Number(b.weight) > 0);
+          if (pts.length < 2) {
+            els.weightChartBox.innerHTML = `<div class="chart-empty">${esc(t().chartEmpty)}</div>`;
+            return;
+          }
+
+          const W = 480;
+          const H = 112;
+          const padL = 38;
+          const padR = 14;
+          const padT = 14;
+          const padB = 22;
+          const weights = pts.map(p => Number(p.weight));
+          const goalW = Number(profile.goalWeight) > 0 ? Number(profile.goalWeight) : null;
+          const allVals = goalW ? [...weights, goalW] : weights;
+          let minV = Math.min(...allVals);
+          let maxV = Math.max(...allVals);
+          if (maxV - minV < 1) { minV -= 0.5; maxV += 0.5; }
+          const span = maxV - minV;
+
+          const xAt = (i) => padL + (i / (pts.length - 1)) * (W - padL - padR);
+          const yAt = (v) => padT + (1 - (v - minV) / span) * (H - padT - padB);
+
+          const polyPts = pts.map((p, i) => `${xAt(i).toFixed(1)},${yAt(Number(p.weight)).toFixed(1)}`).join(" ");
+          const areaPts = `${xAt(0).toFixed(1)},${H - padB} ${polyPts} ${xAt(pts.length - 1).toFixed(1)},${H - padB}`;
+
+          let goalLine = "";
+          if (goalW) {
+            const gy = yAt(goalW).toFixed(1);
+            goalLine = `
+              <line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#689f63" stroke-width="1.2" stroke-dasharray="4 4" />
+              <text x="${W - padR}" y="${Number(gy) - 4}" text-anchor="end" fill="#9dd498" font-size="10" font-family="monospace">${esc(t().chartGoal(goalW))}</text>
+            `;
+          }
+
+          const dots = pts.map((p, i) => {
+            const cx = xAt(i).toFixed(1);
+            const cy = yAt(Number(p.weight)).toFixed(1);
+            return `<circle cx="${cx}" cy="${cy}" r="3.6" fill="#e5a00d" stroke="#0c0f0c" stroke-width="1.5" />`;
+          }).join("");
+
+          const firstDate = pts[0].date.slice(5);
+          const lastDate = pts[pts.length - 1].date.slice(5);
+
+          els.weightChartBox.innerHTML = `
+            <svg class="chart-svg" dir="ltr" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Weight progress chart">
+              <defs>
+                <linearGradient id="wtGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e5a00d" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#e5a00d" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="rgba(255,255,255,0.08)" />
+              <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="rgba(255,255,255,0.12)" />
+              <text x="${padL - 5}" y="${padT + 4}" text-anchor="end" fill="#9aa596" font-size="10" font-family="monospace">${maxV.toFixed(1)}</text>
+              <text x="${padL - 5}" y="${H - padB + 3}" text-anchor="end" fill="#9aa596" font-size="10" font-family="monospace">${minV.toFixed(1)}</text>
+              ${goalLine}
+              <polygon points="${areaPts}" fill="url(#wtGrad)" />
+              <polyline points="${polyPts}" fill="none" stroke="#e5a00d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+              ${dots}
+              <text x="${padL}" y="${H - 5}" text-anchor="start" fill="#6c7769" font-size="10" font-family="monospace">${esc(firstDate)}</text>
+              <text x="${W - padR}" y="${H - 5}" text-anchor="end" fill="#9aa596" font-size="10" font-family="monospace">${esc(lastDate)}</text>
+            </svg>
+          `;
+        }
+
+        function renderAll() {
+          const active = getActiveProfile();
+
+          // 1. Top Strip
+          if (!active) {
+            els.psAvatar.textContent = "--";
+            els.psAvatar.classList.remove("female");
+            els.psName.textContent = t().psEmptyName;
+            els.psSub.textContent = t().psEmptySub;
+            els.psStreak.classList.add("hidden");
+          } else {
+            const initials = (active.name || "?").trim().slice(0, 2).toUpperCase();
+            const pWorkouts = getProfileWorkouts(active.id);
+            const streak = computeStreak(pWorkouts);
+            const gLabel = active.gender === "female" ? t().genderFemale : t().genderMale;
+            const goalLabel = t().goals[active.goal] || t().goals.fitness;
+            els.psAvatar.textContent = initials;
+            els.psAvatar.classList.toggle("female", active.gender === "female");
+            els.psName.textContent = active.name;
+            els.psSub.textContent = `${gLabel} · ${goalLabel}`;
+            els.psStreak.textContent = t().streakUnit(streak);
+            els.psStreak.classList.remove("hidden");
+          }
+
+          // 2. Profile Switcher Chips
+          els.profileSwitcher.innerHTML = "";
+          for (const p of profiles) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `profile-chip${p.id === activeProfileId ? " active" : ""}`;
+            btn.dataset.selectProfile = p.id;
+            const gTag = p.gender === "female" ? t().genderTagF : t().genderTagM;
+            btn.innerHTML = `<span>${esc(p.name)}</span><span class="gender-tag">${esc(gTag)}</span>`;
+            els.profileSwitcher.appendChild(btn);
+          }
+          const addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "profile-chip new-chip";
+          addBtn.dataset.newProfile = "1";
+          addBtn.textContent = t().newProfileChip;
+          els.profileSwitcher.appendChild(addBtn);
+
+          // 3. Dashboard or Auto-open Creation Form
+          if (!active) {
+            els.profileDashboard.classList.add("hidden");
+            els.profileFormBox.classList.remove("hidden");
+            els.profileFormTitle.textContent = t().createProfileTitle;
+            els.pfCancelBtn.classList.add("hidden");
+            return;
+          }
+
+          els.pfCancelBtn.classList.remove("hidden");
+          els.profileDashboard.classList.remove("hidden");
+
+          // Women-specific helpful guidance banner & tailored measurements
+          const isFemale = active.gender === "female";
+          els.womenTipBanner.textContent = t().womenTip;
+          els.womenTipBanner.classList.toggle("visible", isFemale);
+          els.lblBfMeasureA.textContent = isFemale ? t().lblHips : t().lblChest;
+          els.lblBfMeasureB.textContent = isFemale ? t().lblThighs : t().lblArms;
+
+          // Activity KPIs
+          const wLogs = getProfileWorkouts(active.id);
+          const streak = computeStreak(wLogs);
+          const weekDone = computeWeekCount(wLogs);
+          const totalMins = Math.round(wLogs.reduce((acc, w) => acc + (w.durationSec || 0), 0) / 60);
+          const totalKcal = wLogs.reduce((acc, w) => acc + (w.kcal || 0), 0);
+
+          els.kpiStreakVal.textContent = t().streakUnit(streak);
+          els.kpiWeekVal.textContent = `${weekDone} / ${active.weeklyTarget || 4}`;
+          els.kpiMinVal.textContent = String(totalMins);
+          els.kpiKcalVal.textContent = String(totalKcal);
+
+          // 7-Day Activity Strip
+          const trainedDates = new Set(wLogs.map(w => w.date));
+          const now = new Date();
+          els.weekStrip.innerHTML = "";
+          for (let offset = 6; offset >= 0; offset--) {
+            const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset);
+            const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+            const cell = document.createElement("div");
+            cell.className = `day-cell${trainedDates.has(iso) ? " trained" : ""}${offset === 0 ? " today" : ""}`;
+            cell.innerHTML = `<div>${esc(t().daysShort[d.getDay()])}</div><div class="day-dot"></div>`;
+            els.weekStrip.appendChild(cell);
+          }
+
+          // Body Progress Summary
+          const bLogs = getProfileBodyLogs(active.id);
+          const curW = getLatestWeight(active, bLogs);
+          const firstW = bLogs.find(b => Number(b.weight) > 0)?.weight ?? active.startWeight ?? null;
+          const heightCm = Number(active.heightCm) || null;
+
+          if (curW && heightCm) {
+            const hm = heightCm / 100;
+            const bmi = curW / (hm * hm);
+            let cat = t().bmiCats.healthy;
+            if (bmi < 18.5) cat = t().bmiCats.under;
+            else if (bmi >= 30) cat = t().bmiCats.obese;
+            else if (bmi >= 25) cat = t().bmiCats.over;
+            els.bsBmiVal.textContent = bmi.toFixed(1);
+            els.bsBmiCat.textContent = cat;
+          } else {
+            els.bsBmiVal.textContent = "--";
+            els.bsBmiCat.textContent = "--";
+          }
+
+          if (curW) {
+            els.bsWeightVal.textContent = `${curW.toFixed(1)} kg`;
+            if (firstW && bLogs.length >= 2) {
+              const delta = curW - Number(firstW);
+              els.bsWeightDelta.textContent = `${delta > 0 ? "+" : ""}${delta.toFixed(1)} kg`;
+            } else if (Number(active.goalWeight) > 0) {
+              const rem = Math.abs(curW - Number(active.goalWeight)).toFixed(1);
+              els.bsWeightDelta.textContent = t().goalRemaining(rem);
+            } else {
+              els.bsWeightDelta.textContent = "--";
+            }
+          } else {
+            els.bsWeightVal.textContent = "--";
+            els.bsWeightDelta.textContent = "--";
+          }
+
+          const waistEntries = bLogs.filter(b => Number(b.waist) > 0);
+          if (waistEntries.length) {
+            const curWaist = Number(waistEntries[waistEntries.length - 1].waist);
+            const firstWaist = Number(waistEntries[0].waist);
+            els.bsWaistVal.textContent = `${curWaist.toFixed(1)} cm`;
+            if (waistEntries.length >= 2) {
+              const dw = curWaist - firstWaist;
+              els.bsWaistDelta.textContent = `${dw > 0 ? "+" : ""}${dw.toFixed(1)} cm`;
+            } else {
+              els.bsWaistDelta.textContent = "--";
+            }
+          } else {
+            els.bsWaistVal.textContent = "--";
+            els.bsWaistDelta.textContent = "--";
+          }
+
+          renderWeightChart(active, bLogs);
+
+          // Body Check-In History List (newest first)
+          els.bodyLogList.innerHTML = "";
+          if (!bLogs.length) {
+            els.bodyLogList.innerHTML = `<div class="chart-empty">${esc(t().noBodyLogsYet)}</div>`;
+          } else {
+            const labelA = isFemale ? t().lblHips.split(" ")[0] : t().lblChest.split(" ")[0];
+            const labelB = isFemale ? t().lblThighs.split(" ")[0] : t().lblArms.split(" ")[0];
+            [...bLogs].reverse().slice(0, 20).forEach(entry => {
+              const bits = [];
+              if (entry.weight) bits.push(`${Number(entry.weight).toFixed(1)} kg`);
+              if (entry.waist) bits.push(`${t().bsWaist}: ${entry.waist} cm`);
+              if (entry.measureA) bits.push(`${labelA}: ${entry.measureA} cm`);
+              if (entry.measureB) bits.push(`${labelB}: ${entry.measureB} cm`);
+              const row = document.createElement("div");
+              row.className = "log-row";
+              row.innerHTML = `
+                <div class="log-main">
+                  <div class="log-title"><span class="ltr-num">${esc(entry.date)}</span> · ${esc(bits.join(" · "))}</div>
+                  ${entry.note ? `<div class="log-sub">${esc(entry.note)}</div>` : ""}
+                </div>
+                <button class="del-mini" type="button" data-del-body="${esc(entry.id)}">×</button>
+              `;
+              els.bodyLogList.appendChild(row);
+            });
+          }
+
+          // Workout History List
+          els.workoutLogList.innerHTML = "";
+          if (!wLogs.length) {
+            els.workoutLogList.innerHTML = `<div class="chart-empty">${esc(t().noWorkoutsYet)}</div>`;
+          } else {
+            wLogs.slice(0, 30).forEach(entry => {
+              const presetLbl = PRESETS[entry.preset]?.label?.[currentLang] || entry.preset;
+              const statusTag = entry.completed ? t().completedLabel : t().partialLabel;
+              const row = document.createElement("div");
+              row.className = "log-row";
+              row.innerHTML = `
+                <div class="log-main">
+                  <div class="log-title">${esc(presetLbl)} · ${esc(statusTag)}</div>
+                  <div class="log-sub"><span class="ltr-num">${esc(entry.date)}</span> · <span class="ltr-num">${formatMMSS(entry.durationSec || 0)}</span> · <span class="ltr-num">~${entry.kcal || 0} kcal</span></div>
+                </div>
+                <button class="del-mini" type="button" data-del-workout="${esc(entry.id)}">×</button>
+              `;
+              els.workoutLogList.appendChild(row);
+            });
+          }
+
+          updatePartialLogButton();
+        }
+
+        function updatePartialLogButton() {
+          const active = getActiveProfile();
+          const canLog = Boolean(active && state.status === "paused" && state.activeWorkMs >= 30000 && !state.sessionLogged);
+          els.logPartialBtn.classList.toggle("hidden", !canLog);
+        }
+
+        async function recordWorkoutSession({ completed = true } = {}) {
+          const active = getActiveProfile();
+          if (!active) return;
+          const totalPlannedSec = state.steps.reduce((acc, s) => acc + s.duration, 0);
+          const durationSec = Math.max(10, Math.round(state.activeWorkMs / 1000) || (completed ? totalPlannedSec : 0));
+          const kcal = estimateCalories(durationSec, state.presetKey, active);
+          const rec = {
+            id: uid("wk"),
+            profileId: active.id,
+            date: todayISO(),
+            timestamp: Date.now(),
+            preset: state.presetKey,
+            durationSec,
+            completed: Boolean(completed),
+            kcal
+          };
+          workoutLogs.push(rec);
+          try { await dbPutOne(STORE_WORKOUT_LOGS, rec); } catch (_) {}
+          showFeedback(t().fbWorkoutLogged(Math.max(1, Math.round(durationSec / 60)), kcal));
+          renderAll();
+        }
+
+        async function hydrate() {
+          try {
+            profiles = await dbGetAll(STORE_PROFILES);
+            workoutLogs = await dbGetAll(STORE_WORKOUT_LOGS);
+            bodyLogs = await dbGetAll(STORE_BODY_LOGS);
+          } catch (err) {
+            console.warn("IndexedDB profiles load skipped:", err);
+          }
+          try {
+            const savedId = localStorage.getItem(ACTIVE_PROFILE_KEY);
+            if (savedId && profiles.some(p => p.id === savedId)) {
+              activeProfileId = savedId;
+            } else if (profiles.length) {
+              activeProfileId = profiles[0].id;
+            }
+          } catch (_) {
+            if (profiles.length) activeProfileId = profiles[0].id;
+          }
+          applyLabels();
+        }
+
+        // Event Bindings
+        els.psSwitchBtn.addEventListener("click", () => {
+          switchTab("profile");
+          document.getElementById("drawerCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+
+        els.pfGenderMale.addEventListener("click", () => setFormGender("male"));
+        els.pfGenderFemale.addEventListener("click", () => setFormGender("female"));
+
+        els.profileSwitcher.addEventListener("click", (e) => {
+          const sel = e.target.closest("[data-select-profile]");
+          if (sel) {
+            closeProfileForm();
+            setActiveProfile(sel.dataset.selectProfile);
+            return;
+          }
+          if (e.target.closest("[data-new-profile]")) {
+            openProfileForm(null);
+          }
+        });
+
+        els.editActiveProfileBtn.addEventListener("click", () => {
+          const active = getActiveProfile();
+          if (active) openProfileForm(active);
+        });
+
+        els.pfCancelBtn.addEventListener("click", () => closeProfileForm());
+
+        els.profileForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const name = els.pfName.value.trim();
+          if (!name) return;
+
+          const existingId = els.pfId.value.trim();
+          const existing = profiles.find(p => p.id === existingId);
+          const weightNum = els.pfWeight.value ? Number(els.pfWeight.value) : null;
+          const profileRec = {
+            id: existing ? existing.id : uid("prof"),
+            name,
+            gender: selectedFormGender,
+            age: els.pfAge.value ? Number(els.pfAge.value) : null,
+            heightCm: els.pfHeight.value ? Number(els.pfHeight.value) : null,
+            startWeight: existing ? (existing.startWeight ?? weightNum) : weightNum,
+            currentWeight: weightNum,
+            goalWeight: els.pfGoalWeight.value ? Number(els.pfGoalWeight.value) : null,
+            goal: els.pfGoal.value,
+            weeklyTarget: Number(els.pfWeekly.value) || 4,
+            createdAt: existing ? existing.createdAt : Date.now(),
+            updatedAt: Date.now()
+          };
+
+          if (existing) {
+            profiles = profiles.map(p => p.id === existing.id ? profileRec : p);
+          } else {
+            profiles.push(profileRec);
+            // Auto-create initial Day 1 body check-in if weight was entered
+            if (weightNum) {
+              const initBody = {
+                id: uid("bd"),
+                profileId: profileRec.id,
+                date: todayISO(),
+                weight: weightNum,
+                waist: null,
+                measureA: null,
+                measureB: null,
+                note: currentLang === "ar" ? "الوزن الابتدائي" : "Starting weight",
+                createdAt: Date.now()
+              };
+              bodyLogs.push(initBody);
+              try { await dbPutOne(STORE_BODY_LOGS, initBody); } catch (_) {}
+            }
+          }
+
+          try { await dbPutOne(STORE_PROFILES, profileRec); } catch (_) {}
+          closeProfileForm();
+          setActiveProfile(profileRec.id);
+          showFeedback(t().fbProfileSaved(profileRec.name));
+        });
+
+        els.pfDeleteBtn.addEventListener("click", async () => {
+          const id = els.pfId.value.trim();
+          const target = profiles.find(p => p.id === id);
+          if (!target) return;
+          if (!window.confirm(t().confirmDeleteProfile(target.name))) return;
+
+          profiles = profiles.filter(p => p.id !== id);
+          const delWorkouts = workoutLogs.filter(w => w.profileId === id);
+          const delBodies = bodyLogs.filter(b => b.profileId === id);
+          workoutLogs = workoutLogs.filter(w => w.profileId !== id);
+          bodyLogs = bodyLogs.filter(b => b.profileId !== id);
+
+          try {
+            await dbDeleteOne(STORE_PROFILES, id);
+            for (const w of delWorkouts) await dbDeleteOne(STORE_WORKOUT_LOGS, w.id);
+            for (const b of delBodies) await dbDeleteOne(STORE_BODY_LOGS, b.id);
+          } catch (_) {}
+
+          closeProfileForm();
+          setActiveProfile(profiles.length ? profiles[0].id : null);
+          showFeedback(t().fbProfileDeleted);
+        });
+
+        els.toggleBodyFormBtn.addEventListener("click", () => {
+          const active = getActiveProfile();
+          if (!active) return;
+          const opening = els.bodyForm.classList.contains("hidden");
+          els.bodyForm.classList.toggle("hidden");
+          if (opening) {
+            els.bfDate.value = todayISO();
+            const latestW = getLatestWeight(active, getProfileBodyLogs(active.id));
+            els.bfWeight.value = latestW ? String(latestW) : "";
+            els.bfWaist.value = "";
+            els.bfMeasureA.value = "";
+            els.bfMeasureB.value = "";
+            els.bfNote.value = "";
+          }
+        });
+
+        els.bfCancelBtn.addEventListener("click", () => {
+          els.bodyForm.classList.add("hidden");
+        });
+
+        els.bodyForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const active = getActiveProfile();
+          if (!active) return;
+          const weightVal = Number(els.bfWeight.value);
+          if (!weightVal) return;
+
+          const rec = {
+            id: uid("bd"),
+            profileId: active.id,
+            date: els.bfDate.value || todayISO(),
+            weight: weightVal,
+            waist: els.bfWaist.value ? Number(els.bfWaist.value) : null,
+            measureA: els.bfMeasureA.value ? Number(els.bfMeasureA.value) : null,
+            measureB: els.bfMeasureB.value ? Number(els.bfMeasureB.value) : null,
+            note: els.bfNote.value.trim(),
+            createdAt: Date.now()
+          };
+
+          bodyLogs.push(rec);
+          active.currentWeight = weightVal;
+          active.updatedAt = Date.now();
+          try {
+            await dbPutOne(STORE_BODY_LOGS, rec);
+            await dbPutOne(STORE_PROFILES, active);
+          } catch (_) {}
+
+          els.bodyForm.classList.add("hidden");
+          renderAll();
+          showFeedback(t().fbBodySaved);
+        });
+
+        els.bodyLogList.addEventListener("click", async (e) => {
+          const btn = e.target.closest("[data-del-body]");
+          if (!btn) return;
+          const id = btn.dataset.delBody;
+          bodyLogs = bodyLogs.filter(b => b.id !== id);
+          try { await dbDeleteOne(STORE_BODY_LOGS, id); } catch (_) {}
+          renderAll();
+        });
+
+        els.workoutLogList.addEventListener("click", async (e) => {
+          const btn = e.target.closest("[data-del-workout]");
+          if (!btn) return;
+          const id = btn.dataset.delWorkout;
+          workoutLogs = workoutLogs.filter(w => w.id !== id);
+          try { await dbDeleteOne(STORE_WORKOUT_LOGS, id); } catch (_) {}
+          renderAll();
+        });
+
+        els.logPartialBtn.addEventListener("click", () => {
+          if (state.sessionLogged) return;
+          state.sessionLogged = true;
+          recordWorkoutSession({ completed: false });
+        });
+
+        // Backup Export / Import (JSON)
+        els.exportDataBtn.addEventListener("click", () => {
+          const payload = {
+            app: "Iron Cadence",
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            profiles,
+            workoutLogs,
+            bodyLogs
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `iron-cadence-backup-${todayISO()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showFeedback(t().fbExported);
+        });
+
+        els.importDataBtn.addEventListener("click", () => {
+          els.importDataInput.value = "";
+          els.importDataInput.click();
+        });
+
+        els.importDataInput.addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            const data = JSON.parse(await file.text());
+            if (!Array.isArray(data.profiles)) throw new Error("Invalid schema");
+            const pMap = new Map(profiles.map(p => [p.id, p]));
+            const wMap = new Map(workoutLogs.map(w => [w.id, w]));
+            const bMap = new Map(bodyLogs.map(b => [b.id, b]));
+            for (const p of data.profiles) if (p?.id) pMap.set(p.id, p);
+            for (const w of (data.workoutLogs || [])) if (w?.id) wMap.set(w.id, w);
+            for (const b of (data.bodyLogs || [])) if (b?.id) bMap.set(b.id, b);
+
+            profiles = Array.from(pMap.values());
+            workoutLogs = Array.from(wMap.values());
+            bodyLogs = Array.from(bMap.values());
+
+            try {
+              if (profiles.length) await dbPutMany(STORE_PROFILES, profiles);
+              if (workoutLogs.length) await dbPutMany(STORE_WORKOUT_LOGS, workoutLogs);
+              if (bodyLogs.length) await dbPutMany(STORE_BODY_LOGS, bodyLogs);
+            } catch (_) {}
+
+            if (!activeProfileId && profiles.length) activeProfileId = profiles[0].id;
+            setActiveProfile(activeProfileId);
+            showFeedback(t().fbImported(data.profiles.length, (data.workoutLogs || []).length, (data.bodyLogs || []).length));
+          } catch (_) {
+            showFeedback(t().fbImportErr);
+          }
+        });
+
+        return {
+          hydrate,
+          applyLabels,
+          renderAll,
+          recordWorkoutSession,
+          updatePartialLogButton
+        };
+      })();
+
+      /* =====================================================================
          9. BOOTSTRAP
          ===================================================================== */
       initPreset(state.presetKey);
       applyLanguage(currentLang);
       ExerciseAnimator.start();
+      ProfileManager.hydrate();
       hydrateAudioAssets({ rescanHosted: true });
       hydrateVideoAssets();
     })();
