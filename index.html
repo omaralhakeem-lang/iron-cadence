@@ -455,8 +455,9 @@
     .stage-scrim {
       position: absolute;
       inset: 0;
+      z-index: 2;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(8, 10, 8, 0.45) 0%, rgba(8, 10, 8, 0.08) 40%, rgba(8, 10, 8, 0.84) 100%);
+      background: linear-gradient(180deg, rgba(8, 10, 8, 0.42) 0%, rgba(8, 10, 8, 0.06) 38%, rgba(8, 10, 8, 0.86) 100%);
       opacity: 0;
       transition: opacity 180ms ease;
     }
@@ -914,7 +915,7 @@
 
     .drawer-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       border-bottom: 1px solid var(--border);
       background: var(--surface-2);
     }
@@ -1620,6 +1621,238 @@
       }
     }
 
+    .coach-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px 4px 5px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: border-color 140ms ease, transform 100ms ease;
+    }
+
+    html[dir="rtl"] .coach-pill {
+      padding: 4px 5px 4px 9px;
+    }
+
+    .coach-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .coach-pill:active {
+      transform: scale(0.97);
+    }
+
+    .coach-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-3);
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: border-color 140ms ease, color 140ms ease, transform 100ms ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .icon-btn .alert-dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--danger);
+      display: none;
+    }
+
+    .icon-btn.has-alert .alert-dot {
+      display: block;
+    }
+
+    /* Stage Photorealistic AI Coach Backdrop */
+    .stage-coach-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      z-index: 0;
+      opacity: 0.24;
+      filter: saturate(0.88) contrast(1.06);
+      transition: opacity 260ms ease, filter 260ms ease;
+    }
+
+    .stage-frame[data-phase="ready"] .stage-coach-img,
+    .stage-frame[data-phase="complete"] .stage-coach-img {
+      opacity: 0.72;
+      filter: saturate(1) contrast(1.04);
+    }
+
+    .stage-frame.has-video .stage-coach-img {
+      opacity: 0;
+    }
+
+    .stage-photo-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(10, 13, 10, 0.88) 0%, rgba(10, 13, 10, 0.52) 48%, rgba(10, 13, 10, 0.18) 100%);
+    }
+
+    html[dir="rtl"] .stage-photo-scrim {
+      background: linear-gradient(270deg, rgba(10, 13, 10, 0.88) 0%, rgba(10, 13, 10, 0.52) 48%, rgba(10, 13, 10, 0.18) 100%);
+    }
+
+    .stage-frame[data-phase="ready"] .stage-canvas,
+    .stage-frame[data-phase="complete"] .stage-canvas {
+      opacity: 0;
+    }
+
+    /* Subtle Active Voice Indicator in Timer Deck (replaces noisy debug queue bar) */
+    .voice-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      min-height: 26px;
+    }
+
+    .voice-live-pill.speaking {
+      border-color: rgba(229, 160, 13, 0.55);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .voice-live-pill.speaking .eq-bars span {
+      background: var(--accent);
+      animation: eqPulse 0.65s ease-in-out infinite alternate;
+    }
+
+    .voice-live-pill.speaking .eq-bars span:nth-child(2) { animation-delay: 0.16s; }
+    .voice-live-pill.speaking .eq-bars span:nth-child(3) { animation-delay: 0.32s; }
+
+    /* Settings Modal (Hides Technical MP3/MP4 Setup Cleanly) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(5, 7, 5, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 15px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .modal-close {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .modal-tabs .tab-btn {
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .modal-tabs .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .modal-body {
+      padding: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1653,10 +1886,17 @@
       </div>
 
       <div class="topbar-actions">
+        <button id="coachToggleBtn" class="coach-pill" type="button" aria-label="Switch AI Coach">
+          <img id="coachThumb" class="coach-thumb" src="./coaches/coach_male.jpg" alt="" />
+          <span id="coachPillText">Coach M</span>
+        </button>
         <button id="langToggleBtn" class="lang-pill" type="button" aria-label="Switch language">عربي</button>
-        <button id="audioStatusPill" class="audio-pill warn" type="button" aria-label="Open audio files panel">
-          <span class="dot" aria-hidden="true"></span>
-          <span id="audioPillText">SCANNING...</span>
+        <button id="settingsBtn" class="icon-btn" type="button" aria-label="Audio and Coach Settings" title="Settings">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span class="alert-dot" aria-hidden="true"></span>
         </button>
       </div>
     </header>
@@ -1701,11 +1941,13 @@
       <button id="missingBannerAction" class="missing-banner-btn" type="button">Load MP3s</button>
     </section>
 
-    <!-- 16:9 Exercise Display (Optional Local MP4 Loop or Tactical Card) -->
+    <!-- 16:9 Exercise Display (AI Coach Portrait / Veo MP4 Loop / Live Animator) -->
     <section id="stageFrame" class="stage-frame" data-phase="ready" aria-label="Current Exercise Display">
       <div class="tactical-bg" aria-hidden="true"></div>
+      <img id="stageCoachImg" class="stage-coach-img" src="./coaches/coach_male.jpg" alt="" />
+      <div class="stage-photo-scrim" aria-hidden="true"></div>
       <canvas id="stageCanvas" class="stage-canvas" aria-hidden="true"></canvas>
-      <video id="stageVideo" class="stage-video" muted loop playsinline webkit-playsinline preload="auto"></video>
+      <video id="stageVideo" class="stage-video" poster="./coaches/coach_male.jpg" muted loop playsinline webkit-playsinline preload="auto"></video>
       <div class="stage-scrim" aria-hidden="true"></div>
       <span class="reticle tl" aria-hidden="true"></span>
       <span class="reticle tr" aria-hidden="true"></span>
@@ -1767,12 +2009,9 @@
         </div>
       </div>
 
-      <div id="audioQueueBar" class="audio-queue-bar" aria-live="polite">
-        <div class="aq-left">
-          <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span id="aqStatusText" class="aq-status-text">AUDIO QUEUE: STANDBY</span>
-        </div>
-        <span id="aqQueueCount" class="aq-right ltr-num">Q:0</span>
+      <div id="voiceLivePill" class="voice-live-pill" aria-live="polite">
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span id="voiceLiveText">Voice Coach Ready</span>
       </div>
 
       <div class="controls">
@@ -1782,13 +2021,11 @@
       </div>
     </section>
 
-    <!-- Profile / Sequence / Audio / Video Loops Drawer -->
+    <!-- Clean Consumer Drawer (Profile + Workout Plan Only) -->
     <section class="drawer-card" id="drawerCard">
       <div class="drawer-tabs" role="tablist">
         <button class="tab-btn active" data-tab="profile" type="button" role="tab" aria-selected="true">Profile</button>
-        <button class="tab-btn" data-tab="plan" type="button" role="tab" aria-selected="false">Sequence</button>
-        <button class="tab-btn" data-tab="audio" type="button" role="tab" aria-selected="false">Audio (12)</button>
-        <button class="tab-btn" data-tab="video" type="button" role="tab" aria-selected="false">MP4</button>
+        <button class="tab-btn" data-tab="plan" type="button" role="tab" aria-selected="false">Workout</button>
       </div>
 
       <!-- Profile & Body Progress Tab -->
@@ -1971,42 +2208,6 @@
         </div>
       </div>
 
-      <!-- Audio Tab -->
-      <div id="tab-audio" class="tab-panel" role="tabpanel">
-        <p id="audioPanelIntro" class="panel-intro">
-          يشغّل فقط ملفاتك الـ 12 الحقيقية (MP3). يتحقق تلقائياً من مجلد <code>./audio/</code> على الاستضافات المجانية، أو اختر جميع الملفات مرة واحدة من هاتفك ليتم حفظها دائماً في IndexedDB.
-        </p>
-
-        <div class="action-row">
-          <button id="pickAudioBtn" class="btn-sm accent" type="button">تحميل ملفات MP3 (حفظ دائم)</button>
-          <button id="rescanAudioBtn" class="btn-sm ghost" type="button">فحص ./audio/</button>
-          <button id="clearAudioBtn" class="btn-sm danger" type="button">مسح المحفوظ</button>
-        </div>
-
-        <input id="audioFileInput" type="file" accept=".mp3,audio/mpeg,audio/*" multiple hidden />
-        <div id="audioPickerFeedback" class="picker-feedback" role="status"></div>
-
-        <div id="audioManifestList" class="manifest-list"></div>
-      </div>
-
-      <!-- Optional MP4 Loops Tab -->
-      <div id="tab-video" class="tab-panel" role="tabpanel">
-        <p id="videoPanelIntro" class="panel-intro">
-          مقاطع MP4 اختيارية بنسبة 16:9 لكل تمرين. تُحمَّل تلقائياً من <code>./video/</code> أو اخترها مرة واحدة من هاتفك لحفظها في IndexedDB. بدونها تظهر البطاقة التكتيكية تلقائياً.
-        </p>
-
-        <div class="action-row">
-          <button id="pickVideoBtn" class="btn-sm accent" type="button">تحميل مقاطع MP4 (حفظ دائم)</button>
-          <button id="rescanVideoBtn" class="btn-sm ghost" type="button">فحص ./video/</button>
-          <button id="clearVideoBtn" class="btn-sm danger" type="button">مسح MP4</button>
-        </div>
-
-        <input id="videoFileInput" type="file" accept=".mp4,video/mp4,video/*" multiple hidden />
-        <div id="videoPickerFeedback" class="picker-feedback" role="status"></div>
-
-        <div id="videoManifestList" class="manifest-list"></div>
-      </div>
-
       <!-- Workout Sequence Tab -->
       <div id="tab-plan" class="tab-panel" role="tabpanel">
         <p class="panel-intro" id="planSummaryText">
@@ -2016,6 +2217,70 @@
       </div>
     </section>
   </main>
+
+  <!-- Hidden Settings Modal (Voice MP3 Manager & AI Coach MP4 Loops) -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="settingsModalTitle" class="modal-title">Audio &amp; AI Coach Settings</h2>
+        <button id="closeSettingsBtn" class="modal-close" type="button">Close</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button class="tab-btn active" data-settings-tab="audio" type="button" role="tab" aria-selected="true">Voice Audio (12)</button>
+        <button class="tab-btn" data-settings-tab="video" type="button" role="tab" aria-selected="false">AI Coach Videos</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Settings: Audio Panel -->
+        <div id="stab-audio" class="tab-panel active" style="padding:0;" role="tabpanel">
+          <div id="audioQueueBar" class="audio-queue-bar" style="margin-bottom:10px;" aria-live="polite">
+            <div class="aq-left">
+              <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span id="aqStatusText" class="aq-status-text">AUDIO QUEUE: STANDBY</span>
+            </div>
+            <span id="aqQueueCount" class="aq-right ltr-num">Q:0</span>
+          </div>
+
+          <p id="audioPanelIntro" class="panel-intro">
+            Plays only your 12 real MP3 voice files. Auto-loads from <code>./audio/</code> or select them once to save in IndexedDB.
+          </p>
+
+          <div class="action-row">
+            <button id="pickAudioBtn" class="btn-sm accent" type="button">Load Local MP3s (Save)</button>
+            <button id="rescanAudioBtn" class="btn-sm ghost" type="button">Scan ./audio/</button>
+            <button id="clearAudioBtn" class="btn-sm danger" type="button">Clear Saved</button>
+          </div>
+
+          <input id="audioFileInput" type="file" accept=".mp3,audio/mpeg,audio/*" multiple hidden />
+          <div id="audioPickerFeedback" class="picker-feedback" role="status"></div>
+          <div id="audioManifestList" class="manifest-list"></div>
+        </div>
+
+        <!-- Settings: AI Coach Video Loops Panel -->
+        <div id="stab-video" class="tab-panel" style="padding:0;" role="tabpanel">
+          <p id="videoPanelIntro" class="panel-intro">
+            Attach real 16:9 AI Coach MP4 loops (e.g., generated with Gemini Pro / Veo 3) for Male &amp; Female coaches—including exercises plus breathing, drinking water, and towel-wipe rest clips.
+          </p>
+
+          <div class="gender-toggle" style="margin-bottom:10px;">
+            <button id="vidCoachMaleBtn" class="gender-opt active" type="button" data-vid-coach="male">Male Coach Videos</button>
+            <button id="vidCoachFemaleBtn" class="gender-opt" type="button" data-vid-coach="female">Female Coach Videos</button>
+          </div>
+
+          <div class="action-row">
+            <button id="pickVideoBtn" class="btn-sm accent" type="button">Load Coach MP4s (Save)</button>
+            <button id="rescanVideoBtn" class="btn-sm ghost" type="button">Scan ./video/</button>
+            <button id="clearVideoBtn" class="btn-sm danger" type="button">Clear MP4s</button>
+          </div>
+
+          <input id="videoFileInput" type="file" accept=".mp4,video/mp4,video/*" multiple hidden />
+          <div id="videoPickerFeedback" class="picker-feedback" role="status"></div>
+          <div id="videoManifestList" class="manifest-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     (() => {
@@ -2033,8 +2298,23 @@
           scanning: "جاري الفحص...",
           audioPill: (loaded, total) => `الصوت ${loaded}/${total}`,
           tabAudio: (loaded, total) => `الصوت (${loaded}/${total})`,
-          tabVideo: "فيديو MP4",
-          tabPlan: "التسلسل",
+          tabVideo: "فيديو المدرب AI",
+          tabPlan: "التمارين",
+          coachMalePill: "المدرب",
+          coachFemalePill: "المدربة",
+          settingsTitle: "إعدادات الصوت ومدرب الذكاء الاصطناعي",
+          btnClose: "إغلاق",
+          vidCoachMale: "فيديوهات المدرب (رجل)",
+          vidCoachFemale: "فيديوهات المدربة (امرأة)",
+          voiceReady: "المدرب الصوتي جاهز",
+          voiceSpeaking: "المدرب يتحدث...",
+          voiceMissing: "ملفات الصوت ناقصة — اضغط ⚙",
+          restWaterTitle: "استراحة — اشرب ماء",
+          restTowelTitle: "استراحة — جفف العرق",
+          restWaterCues: "ارتشف رشفة ماء سريعة، أرخِ كتفيك، وتنفس بعمق قبل الجولة التالية.",
+          restTowelCues: "جفف عرقك بالمنشفة، استعد ذهنياً واضبط تنفسك للتمرين القادم.",
+          restWaterTags: ["ترطيب", "استشفاء"],
+          restTowelTags: ["منشفة", "استشفاء"],
           roundLabel: "الجولة",
           stepLabel: "المرحلة",
           totalLabel: "المتبقي",
@@ -2065,7 +2345,7 @@
           dialTapStart: (presetLabel) => `${presetLabel} · اضغط ابدأ`,
           dialFinished: (presetLabel) => `اكتمل مستوى ${presetLabel}`,
           stageCardBadge: "عرض متحرك",
-          stageVideoBadge: "فيديو MP4",
+          stageVideoBadge: "مدرب AI",
           stageDebriefBadge: "تقرير",
           missionCompleteTag: "المهمة مكتملة",
           workoutCompleteTitle: "اكتمل التمرين",
@@ -2191,9 +2471,24 @@
           langToggle: "عربي",
           scanning: "SCANNING...",
           audioPill: (loaded, total) => `AUDIO ${loaded}/${total}`,
-          tabAudio: (loaded, total) => `Audio (${loaded}/${total})`,
-          tabVideo: "MP4 Loops",
-          tabPlan: "Sequence",
+          tabAudio: (loaded, total) => `Voice Audio (${loaded}/${total})`,
+          tabVideo: "AI Coach Videos",
+          tabPlan: "Workout",
+          coachMalePill: "Coach M",
+          coachFemalePill: "Coach F",
+          settingsTitle: "Audio & AI Coach Settings",
+          btnClose: "Close",
+          vidCoachMale: "Male Coach Videos",
+          vidCoachFemale: "Female Coach Videos",
+          voiceReady: "Voice Coach Ready",
+          voiceSpeaking: "Coach Speaking...",
+          voiceMissing: "Missing Audio — Tap Settings",
+          restWaterTitle: "Rest — Hydrate",
+          restTowelTitle: "Rest — Towel Break",
+          restWaterCues: "Take a quick sip of water, drop your shoulders, and breathe steady before the next set.",
+          restTowelCues: "Wipe sweat with your towel, shake out tension, and lock in for the next exercise.",
+          restWaterTags: ["HYDRATE", "RECOVERY"],
+          restTowelTags: ["TOWEL", "RECOVERY"],
           roundLabel: "Round",
           stepLabel: "Step",
           totalLabel: "Total Left",
@@ -2224,7 +2519,7 @@
           dialTapStart: (presetLabel) => `${presetLabel.toUpperCase()} · TAP START`,
           dialFinished: (presetLabel) => `${presetLabel.toUpperCase()} FINISHED`,
           stageCardBadge: "LIVE DEMO",
-          stageVideoBadge: "MP4 LOOP",
+          stageVideoBadge: "AI COACH",
           stageDebriefBadge: "DEBRIEF",
           missionCompleteTag: "MISSION COMPLETE",
           workoutCompleteTitle: "WORKOUT COMPLETE",
@@ -2465,6 +2760,14 @@
 
       const CORE_EXERCISES = EXERCISES.slice(0, 6);
       const STRETCH_EXERCISE = EXERCISES[6];
+
+      const COACH_VIDEO_SLOTS = [
+        ...EXERCISES.map(ex => ({ file: ex.video, label: ex.name })),
+        { file: "rest_breathe.mp4", label: { ar: "استراحة: تنفس واستشفاء", en: "Rest: Tactical Breathing" } },
+        { file: "rest_water.mp4",   label: { ar: "استراحة: شرب الماء", en: "Rest: Drinking Water" } },
+        { file: "rest_towel.mp4",   label: { ar: "استراحة: تجفيف العرق بالمنشفة", en: "Rest: Wiping Sweat (Towel)" } }
+      ];
+      const EXPECTED_VIDEO_SET = new Set(COACH_VIDEO_SLOTS.map(v => v.file));
 
       const PRESETS = {
         beginner: {
@@ -2974,7 +3277,7 @@
         }
       }
 
-      async function hydrateVideoAssets({ rescanHosted = false } = {}) {
+      async function hydrateVideoAssets({ rescanHosted = true, coach = null, bothCoaches = false } = {}) {
         try {
           const saved = await dbGetAll(STORE_VIDEO);
           for (const rec of saved) {
@@ -2992,22 +3295,40 @@
           console.warn("IndexedDB video restore skipped:", err);
         }
 
-        // Optional static host ./video/ probe (on-demand to avoid unnecessary 404 traffic)
         if (rescanHosted && window.location.protocol !== "file:") {
-          await Promise.all(
-            EXERCISES.map(async (ex) => {
-              if (videoTracks.has(ex.video)) return;
-              const relUrl = `./video/${ex.video}`;
-              const exists = await probeHostedMedia(relUrl, "video");
-              if (exists) {
-                videoTracks.set(ex.video, { url: relUrl, source: "hosted", isObjectUrl: false });
-              }
-            })
-          );
+          const primaryCoach = coach || state.coachGender || "male";
+          const secondaryCoach = primaryCoach === "male" ? "female" : "male";
+          const coachList = bothCoaches ? [primaryCoach, secondaryCoach] : [primaryCoach];
+
+          for (const c of coachList) {
+            await Promise.all(
+              COACH_VIDEO_SLOTS.map(async (slot) => {
+                const key = `${c}/${slot.file}`;
+                if (videoTracks.has(key)) return;
+                const relUrl = `./video/${c}/${slot.file}`;
+                const exists = await probeHostedMedia(relUrl, "video");
+                if (exists) {
+                  videoTracks.set(key, { url: relUrl, source: "hosted", isObjectUrl: false });
+                }
+              })
+            );
+            renderVideoManifest();
+            syncStageDisplay();
+          }
+          return;
         }
 
         renderVideoManifest();
         syncStageDisplay();
+      }
+
+      function resolveCoachVideo(filename) {
+        if (!filename) return null;
+        return (
+          videoTracks.get(`${state.coachGender}/${filename}`) ||
+          videoTracks.get(filename) ||
+          null
+        );
       }
 
       /* =====================================================================
@@ -3032,15 +3353,23 @@
             });
 
             const isVeryLastCore = r === cfg.rounds && i === CORE_EXERCISES.length - 1;
+            const restActions = ["breathe", "water", "towel"];
+            const restAction = isVeryLastCore ? "water" : restActions[(r * 6 + i) % restActions.length];
+            const restVideoMap = {
+              breathe: "rest_breathe.mp4",
+              water: "rest_water.mp4",
+              towel: "rest_towel.mp4"
+            };
             steps.push({
               type: "rest",
               isFinalRest: isVeryLastCore,
+              restAction,
               round: r,
               totalRounds: cfg.rounds,
               duration: cfg.restSec,
               exercise: null,
               audio: "rest_start.mp3",
-              video: null,
+              video: restVideoMap[restAction],
               hasHalfway: false
             });
           }
@@ -3064,9 +3393,33 @@
       function getStepDisplay(step) {
         const lang = currentLang;
         if (step.type === "rest") {
+          if (step.isFinalRest) {
+            return {
+              title: t().restFinalTitle,
+              code: t().restFinalCode,
+              cues: t().restWaterCues,
+              tags: t().restWaterTags
+            };
+          }
+          if (step.restAction === "water") {
+            return {
+              title: t().restWaterTitle,
+              code: t().restCode(step.round, step.totalRounds),
+              cues: t().restWaterCues,
+              tags: t().restWaterTags
+            };
+          }
+          if (step.restAction === "towel") {
+            return {
+              title: t().restTowelTitle,
+              code: t().restCode(step.round, step.totalRounds),
+              cues: t().restTowelCues,
+              tags: t().restTowelTags
+            };
+          }
           return {
-            title: step.isFinalRest ? t().restFinalTitle : t().restTitle,
-            code: step.isFinalRest ? t().restFinalCode : t().restCode(step.round, step.totalRounds),
+            title: t().restTitle,
+            code: t().restCode(step.round, step.totalRounds),
             cues: t().restCues,
             tags: t().restTags
           };
@@ -3097,8 +3450,36 @@
         halfwayFired: false,
         countdownFired: false,
         activeVideoFile: null,
+        coachGender: loadSavedCoach(),
+        settingsVideoCoach: loadSavedCoach(),
         wakeLock: null
       };
+
+      function loadSavedCoach() {
+        try {
+          const saved = localStorage.getItem("iron_cadence_coach");
+          if (saved === "male" || saved === "female") return saved;
+        } catch (_) {}
+        return "male";
+      }
+
+      function setCoachGender(gender, { persist = true } = {}) {
+        const g = gender === "female" ? "female" : "male";
+        state.coachGender = g;
+        state.settingsVideoCoach = g;
+        if (persist) {
+          try { localStorage.setItem("iron_cadence_coach", g); } catch (_) {}
+        }
+        const imgSrc = g === "female" ? "./coaches/coach_female.jpg" : "./coaches/coach_male.jpg";
+        if (els.coachThumb) els.coachThumb.src = imgSrc;
+        if (els.stageCoachImg) els.stageCoachImg.src = imgSrc;
+        if (els.stageVideo) els.stageVideo.poster = imgSrc;
+        if (els.coachPillText) els.coachPillText.textContent = g === "female" ? t().coachFemalePill : t().coachMalePill;
+        if (els.vidCoachMaleBtn) els.vidCoachMaleBtn.classList.toggle("active", state.settingsVideoCoach === "male");
+        if (els.vidCoachFemaleBtn) els.vidCoachFemaleBtn.classList.toggle("active", state.settingsVideoCoach === "female");
+        renderVideoManifest();
+        syncStageDisplay();
+      }
 
       function loadSavedPreset() {
         try {
@@ -3142,9 +3523,21 @@
       const els = {
         brandTitle: document.getElementById("brandTitle"),
         brandSub: document.getElementById("brandSub"),
+        coachToggleBtn: document.getElementById("coachToggleBtn"),
+        coachThumb: document.getElementById("coachThumb"),
+        coachPillText: document.getElementById("coachPillText"),
         langToggleBtn: document.getElementById("langToggleBtn"),
-        audioStatusPill: document.getElementById("audioStatusPill"),
-        audioPillText: document.getElementById("audioPillText"),
+        settingsBtn: document.getElementById("settingsBtn"),
+        settingsModal: document.getElementById("settingsModal"),
+        settingsModalTitle: document.getElementById("settingsModalTitle"),
+        closeSettingsBtn: document.getElementById("closeSettingsBtn"),
+        settingsTabBtns: Array.from(document.querySelectorAll("[data-settings-tab]")),
+        settingsPanels: {
+          audio: document.getElementById("stab-audio"),
+          video: document.getElementById("stab-video")
+        },
+        vidCoachMaleBtn: document.getElementById("vidCoachMaleBtn"),
+        vidCoachFemaleBtn: document.getElementById("vidCoachFemaleBtn"),
         presetBtns: Array.from(document.querySelectorAll(".preset-btn")),
         missingBanner: document.getElementById("missingBanner"),
         missingBannerTitle: document.getElementById("missingBannerTitle"),
@@ -3152,6 +3545,7 @@
         missingBannerAction: document.getElementById("missingBannerAction"),
 
         stageFrame: document.getElementById("stageFrame"),
+        stageCoachImg: document.getElementById("stageCoachImg"),
         stageCanvas: document.getElementById("stageCanvas"),
         stageVideo: document.getElementById("stageVideo"),
         stageTag: document.getElementById("stageTag"),
@@ -3175,6 +3569,8 @@
         dialTime: document.getElementById("dialTime"),
         dialSub: document.getElementById("dialSub"),
 
+        voiceLivePill: document.getElementById("voiceLivePill"),
+        voiceLiveText: document.getElementById("voiceLiveText"),
         audioQueueBar: document.getElementById("audioQueueBar"),
         aqStatusText: document.getElementById("aqStatusText"),
         aqQueueCount: document.getElementById("aqQueueCount"),
@@ -3183,11 +3579,9 @@
         startPauseBtn: document.getElementById("startPauseBtn"),
         skipBtn: document.getElementById("skipBtn"),
 
-        tabBtns: Array.from(document.querySelectorAll(".tab-btn")),
+        tabBtns: Array.from(document.querySelectorAll(".drawer-tabs .tab-btn")),
         tabPanels: {
           profile: document.getElementById("tab-profile"),
-          audio: document.getElementById("tab-audio"),
-          video: document.getElementById("tab-video"),
           plan: document.getElementById("tab-plan")
         },
 
@@ -3351,24 +3745,31 @@
       function updateAudioBadges() {
         const loaded = audioCtrl.getLoadedCount();
         const total = AUDIO_MANIFEST.length;
-        els.audioPillText.textContent = t().audioPill(loaded, total);
-        els.audioStatusPill.classList.remove("ready", "warn", "missing");
-        if (loaded === total) {
-          els.audioStatusPill.classList.add("ready");
-          hideMissingAlertIfClear();
-        } else if (audioCtrl.lastMissing || loaded === 0) {
-          els.audioStatusPill.classList.add("missing");
-        } else {
-          els.audioStatusPill.classList.add("warn");
+        const hasIssue = loaded < total || Boolean(audioCtrl.lastMissing);
+        if (els.settingsBtn) {
+          els.settingsBtn.classList.toggle("has-alert", hasIssue);
         }
-
-        const audioTabBtn = els.tabBtns.find(b => b.dataset.tab === "audio");
-        if (audioTabBtn) audioTabBtn.textContent = t().tabAudio(loaded, total);
+        if (loaded === total) {
+          hideMissingAlertIfClear();
+        }
+        const audioSettingsTab = els.settingsTabBtns.find(b => b.dataset.settingsTab === "audio");
+        if (audioSettingsTab) audioSettingsTab.textContent = t().tabAudio(loaded, total);
       }
 
       function renderAudioQueueBar(info) {
         els.audioQueueBar.classList.remove("playing", "error");
         els.aqQueueCount.textContent = `Q:${info.queueLength}`;
+
+        if (els.voiceLivePill && els.voiceLiveText) {
+          els.voiceLivePill.classList.toggle("speaking", Boolean(info.isPlaying && info.currentTrack));
+          if (info.isPlaying && info.currentTrack) {
+            els.voiceLiveText.textContent = t().voiceSpeaking;
+          } else if (info.lastMissing || info.loadedCount < AUDIO_MANIFEST.length) {
+            els.voiceLiveText.textContent = t().voiceMissing;
+          } else {
+            els.voiceLiveText.textContent = t().voiceReady;
+          }
+        }
 
         if (info.isPlaying && info.currentTrack) {
           els.audioQueueBar.classList.add("playing");
@@ -3411,8 +3812,9 @@
 
       function renderVideoManifest() {
         els.videoManifestList.innerHTML = "";
-        for (const ex of EXERCISES) {
-          const info = videoTracks.get(ex.video);
+        const coach = state.settingsVideoCoach || state.coachGender;
+        for (const slot of COACH_VIDEO_SLOTS) {
+          const info = videoTracks.get(`${coach}/${slot.file}`) || videoTracks.get(slot.file);
           const row = document.createElement("div");
           row.className = "manifest-item";
           const badgeClass = info ? "ok" : "neutral";
@@ -3420,8 +3822,8 @@
 
           row.innerHTML = `
             <div class="m-info">
-              <div class="m-file ltr-num">${ex.video}</div>
-              <div class="m-role">${ex.name[currentLang]}</div>
+              <div class="m-file ltr-num">${slot.file}</div>
+              <div class="m-role">${slot.label[currentLang]}</div>
             </div>
             <div class="m-actions">
               <span class="badge ${badgeClass}">${badgeLabel}</span>
@@ -3454,7 +3856,7 @@
               <span class="plan-idx ltr-num">${String(idx + 1).padStart(2, "0")}</span>
               <div>
                 <div class="plan-title">${disp.title}</div>
-                <div class="plan-sub">${metaLabel} · <span class="ltr-num">${step.audio}</span></div>
+                <div class="plan-sub">${metaLabel}</div>
               </div>
             </div>
             <span class="plan-dur ltr-num">${formatMMSS(step.duration)}</span>
@@ -3495,13 +3897,15 @@
           ? t().nextPrefix(nextDisp.title, nextStep.duration)
           : t().nextFinish;
 
-        // Video loop or Tactical Card
-        const vidInfo = step.video ? videoTracks.get(step.video) : null;
-        if (vidInfo) {
+        // AI Coach Video Loop (Male/Female) when active/paused, or Coach Portrait when standing ready
+        const vidInfo = resolveCoachVideo(step.video);
+        const activeVidKey = `${state.coachGender}/${step.video || ""}`;
+        const showLiveVideo = Boolean(vidInfo && (state.status === "running" || state.status === "paused"));
+        if (showLiveVideo) {
           els.stageFrame.classList.add("has-video");
           els.stageSourceBadge.textContent = t().stageVideoBadge;
-          if (state.activeVideoFile !== step.video) {
-            state.activeVideoFile = step.video;
+          if (state.activeVideoFile !== activeVidKey) {
+            state.activeVideoFile = activeVidKey;
             els.stageVideo.src = vidInfo.url;
             els.stageVideo.currentTime = 0;
           }
@@ -3513,7 +3917,7 @@
           }
         } else {
           els.stageFrame.classList.remove("has-video");
-          els.stageSourceBadge.textContent = t().stageCardBadge;
+          els.stageSourceBadge.textContent = vidInfo ? t().stageVideoBadge : t().stageCardBadge;
           stopStageVideo();
         }
       }
@@ -3616,11 +4020,17 @@
         els.skipBtn.textContent = t().btnSkip;
 
         const profileTabBtn = els.tabBtns.find(b => b.dataset.tab === "profile");
-        const videoTabBtn = els.tabBtns.find(b => b.dataset.tab === "video");
         const planTabBtn = els.tabBtns.find(b => b.dataset.tab === "plan");
         if (profileTabBtn) profileTabBtn.textContent = t().tabProfile;
-        if (videoTabBtn) videoTabBtn.textContent = t().tabVideo;
         if (planTabBtn) planTabBtn.textContent = t().tabPlan;
+
+        const videoSettingsTab = els.settingsTabBtns.find(b => b.dataset.settingsTab === "video");
+        if (videoSettingsTab) videoSettingsTab.textContent = t().tabVideo;
+        if (els.settingsModalTitle) els.settingsModalTitle.textContent = t().settingsTitle;
+        if (els.closeSettingsBtn) els.closeSettingsBtn.textContent = t().btnClose;
+        if (els.vidCoachMaleBtn) els.vidCoachMaleBtn.textContent = t().vidCoachMale;
+        if (els.vidCoachFemaleBtn) els.vidCoachFemaleBtn.textContent = t().vidCoachFemale;
+        if (els.coachPillText) els.coachPillText.textContent = state.coachGender === "female" ? t().coachFemalePill : t().coachMalePill;
 
         els.audioPanelIntro.innerHTML = t().audioPanelIntro;
         els.videoPanelIntro.innerHTML = t().videoPanelIntro;
@@ -3927,9 +4337,51 @@
         btn.addEventListener("click", () => switchTab(btn.dataset.tab));
       });
 
-      els.audioStatusPill.addEventListener("click", () => {
-        switchTab("audio");
-        document.getElementById("drawerCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      function openSettingsModal(tabKey = "audio") {
+        switchSettingsTab(tabKey);
+        els.settingsModal.classList.add("open");
+      }
+
+      function closeSettingsModal() {
+        els.settingsModal.classList.remove("open");
+      }
+
+      function switchSettingsTab(tabKey) {
+        els.settingsTabBtns.forEach(btn => {
+          const active = btn.dataset.settingsTab === tabKey;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        Object.entries(els.settingsPanels).forEach(([k, panel]) => {
+          panel.classList.toggle("active", k === tabKey);
+        });
+      }
+
+      els.settingsBtn.addEventListener("click", () => openSettingsModal("audio"));
+      els.closeSettingsBtn.addEventListener("click", () => closeSettingsModal());
+      els.settingsModal.addEventListener("click", (e) => {
+        if (e.target === els.settingsModal) closeSettingsModal();
+      });
+      els.settingsTabBtns.forEach(btn => {
+        btn.addEventListener("click", () => switchSettingsTab(btn.dataset.settingsTab));
+      });
+
+      els.coachToggleBtn.addEventListener("click", () => {
+        setCoachGender(state.coachGender === "male" ? "female" : "male");
+      });
+
+      els.vidCoachMaleBtn.addEventListener("click", () => {
+        state.settingsVideoCoach = "male";
+        els.vidCoachMaleBtn.classList.add("active");
+        els.vidCoachFemaleBtn.classList.remove("active");
+        renderVideoManifest();
+      });
+
+      els.vidCoachFemaleBtn.addEventListener("click", () => {
+        state.settingsVideoCoach = "female";
+        els.vidCoachFemaleBtn.classList.add("active");
+        els.vidCoachMaleBtn.classList.remove("active");
+        renderVideoManifest();
       });
 
       els.langToggleBtn.addEventListener("click", () => {
@@ -3942,7 +4394,7 @@
           els.missingBanner.classList.remove("visible");
           return;
         }
-        switchTab("audio");
+        openSettingsModal("audio");
         els.audioFileInput.click();
       });
 
@@ -4031,9 +4483,7 @@
         audioCtrl.enqueue(filename, { interrupt: true });
       });
 
-      // Optional Local Multi-File MP4 Picker -> URL.createObjectURL + IndexedDB save
-      const EXPECTED_VIDEO_SET = new Set(EXERCISES.map(ex => ex.video));
-
+      // Optional Local Multi-File MP4 Picker -> URL.createObjectURL + IndexedDB save (per Coach Male/Female)
       els.pickVideoBtn.addEventListener("click", () => {
         els.videoFileInput.value = "";
         els.videoFileInput.click();
@@ -4043,6 +4493,7 @@
         const files = Array.from(e.target.files || []);
         if (!files.length) return;
 
+        const targetCoach = state.settingsVideoCoach || state.coachGender;
         const recordsToSave = [];
         const matched = [];
         const ignored = [];
@@ -4050,15 +4501,16 @@
         for (const file of files) {
           const normalized = file.name.trim().toLowerCase();
           if (EXPECTED_VIDEO_SET.has(normalized)) {
-            const prev = videoTracks.get(normalized);
+            const storeKey = `${targetCoach}/${normalized}`;
+            const prev = videoTracks.get(storeKey);
             if (prev && prev.isObjectUrl) URL.revokeObjectURL(prev.url);
-            videoTracks.set(normalized, {
+            videoTracks.set(storeKey, {
               url: URL.createObjectURL(file),
               source: "indexeddb",
               isObjectUrl: true
             });
             recordsToSave.push({
-              name: normalized,
+              name: storeKey,
               blob: file,
               size: file.size,
               updatedAt: Date.now()
@@ -4086,7 +4538,10 @@
       });
 
       els.rescanVideoBtn.addEventListener("click", async () => {
-        await hydrateVideoAssets({ rescanHosted: true });
+        const coach = state.settingsVideoCoach || state.coachGender;
+        setFeedback(els.videoPickerFeedback, `Scanning ./video/${coach}/ ...`);
+        await hydrateVideoAssets({ rescanHosted: true, coach });
+        setFeedback(els.videoPickerFeedback, `Scan complete for ${coach} coach.`);
       });
 
       els.clearVideoBtn.addEventListener("click", async () => {
@@ -4246,11 +4701,23 @@
             drawCapsule(shR.x, shR.y, hipR.x, hipR.y, S * 0.068, S * 0.056, torsoFill);
           }
 
-          // Head
+          // Head (plus ponytail silhouette when Female Coach is active)
           ctx.beginPath();
-          ctx.arc(head.x, head.y, S * 0.068, 0, Math.PI * 2);
+          ctx.arc(head.x, head.y, S * 0.066, 0, Math.PI * 2);
           ctx.fillStyle = boneFront;
           ctx.fill();
+          if (state.coachGender === "female") {
+            const tailDir = isFrontView ? 0.055 : -0.075;
+            drawCapsule(
+              head.x + S * tailDir,
+              head.y - S * 0.03,
+              head.x + S * (tailDir * 1.65),
+              head.y + S * 0.065,
+              S * 0.028,
+              S * 0.015,
+              "#cbd4c7"
+            );
+          }
 
           // Front limbs
           if (pose.legFront) {
@@ -4568,7 +5035,15 @@
           }, accent, false);
         }
 
-        function renderRest(toScreen, t) {
+        function renderRest(toScreen, t, restAction) {
+          if (restAction === "water") {
+            renderRestWater(toScreen, t);
+            return;
+          }
+          if (restAction === "towel") {
+            renderRestTowel(toScreen, t);
+            return;
+          }
           // Calm 4s inhale / 4s exhale tactical breathing ring + relaxed standing posture
           const breath = 0.5 - 0.5 * Math.cos((t / 4) * Math.PI);
           const center = toScreen.map(0, -0.46);
@@ -4594,9 +5069,10 @@
           const rise = breath * 0.018;
           const shY = -0.76 - rise;
           const hipY = -0.45;
+          const shW = state.coachGender === "female" ? 0.078 : 0.092;
           drawFigure(toScreen, {
-            shL: { x: -0.09, y: shY },
-            shR: { x: 0.09, y: shY },
+            shL: { x: -shW, y: shY },
+            shR: { x: shW, y: shY },
             hipL: { x: -0.06, y: hipY },
             hipR: { x: 0.06, y: hipY },
             head: { x: 0, y: shY - 0.11 },
@@ -4608,6 +5084,91 @@
             shadowW: 0.22,
             shadowAlpha: 0.36
           }, "rgba(104, 159, 99, 1)", true);
+        }
+
+        function renderRestWater(toScreen, t) {
+          // Coach raises sports water bottle smoothly to sip during rest
+          const sip = 0.5 - 0.5 * Math.cos(t * 1.45);
+          const headTilt = sip * 0.025;
+          const shY = -0.76;
+          const hipY = -0.45;
+          const shW = state.coachGender === "female" ? 0.078 : 0.092;
+          const handDrink = { x: lerp(0.14, 0.045, sip), y: lerp(-0.52, -0.82, sip) };
+          const elbowDrink = { x: lerp(0.17, 0.15, sip), y: lerp(-0.62, -0.68, sip) };
+
+          drawFigure(toScreen, {
+            shL: { x: -shW, y: shY },
+            shR: { x: shW, y: shY },
+            hipL: { x: -0.06, y: hipY },
+            hipR: { x: 0.06, y: hipY },
+            head: { x: -headTilt * 0.5, y: shY - 0.11 - headTilt * 0.3 },
+            legBack: { knee: { x: -0.075, y: -0.23 }, foot: { x: -0.085, y: -0.02 } },
+            legFront: { knee: { x: 0.075, y: -0.23 }, foot: { x: 0.085, y: -0.02 } },
+            armBack: { elbow: { x: -0.16, y: shY + 0.15 }, hand: { x: -0.08, y: hipY - 0.01 } },
+            armFront: { elbow: elbowDrink, hand: handDrink },
+            highlights: [handDrink],
+            shadowW: 0.23,
+            shadowAlpha: 0.38
+          }, "rgba(96, 178, 229, 1)", true);
+
+          // Draw sleek tactical water bottle in coach's hand
+          const bp = toScreen.map(handDrink.x, handDrink.y);
+          const S = toScreen.scale;
+          ctx.save();
+          ctx.translate(bp.x, bp.y);
+          ctx.rotate(lerp(-0.15, -1.05, sip));
+          ctx.fillStyle = "#2b3842";
+          ctx.strokeStyle = "#60b2e5";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.roundRect(-S * 0.028, -S * 0.085, S * 0.056, S * 0.125, 4);
+          ctx.fill();
+          ctx.stroke();
+          // Cap
+          ctx.fillStyle = "#e5a00d";
+          ctx.fillRect(-S * 0.018, -S * 0.105, S * 0.036, S * 0.022);
+          ctx.restore();
+        }
+
+        function renderRestTowel(toScreen, t) {
+          // Coach holds gym towel and wipes forehead smoothly back-and-forth
+          const wipe = Math.sin(t * 4.2);
+          const raise = 0.5 - 0.5 * Math.cos(t * 1.15);
+          const shY = -0.76;
+          const hipY = -0.45;
+          const shW = state.coachGender === "female" ? 0.078 : 0.092;
+          const handTowel = { x: lerp(0.11, 0.015 + wipe * 0.045, raise), y: lerp(-0.56, -0.87, raise) };
+          const elbowTowel = { x: lerp(0.16, 0.155, raise), y: lerp(-0.63, -0.74, raise) };
+
+          drawFigure(toScreen, {
+            shL: { x: -shW, y: shY },
+            shR: { x: shW, y: shY },
+            hipL: { x: -0.06, y: hipY },
+            hipR: { x: 0.06, y: hipY },
+            head: { x: wipe * 0.012 * raise, y: shY - 0.11 },
+            legBack: { knee: { x: -0.075, y: -0.23 }, foot: { x: -0.085, y: -0.02 } },
+            legFront: { knee: { x: 0.075, y: -0.23 }, foot: { x: 0.085, y: -0.02 } },
+            armBack: { elbow: { x: -0.15, y: shY + 0.15 }, hand: { x: -0.09, y: hipY + 0.01 } },
+            armFront: { elbow: elbowTowel, hand: handTowel },
+            highlights: [handTowel],
+            shadowW: 0.23,
+            shadowAlpha: 0.38
+          }, "rgba(104, 159, 99, 1)", true);
+
+          // Draw folded gym towel in coach's hand
+          const tp = toScreen.map(handTowel.x, handTowel.y);
+          const S = toScreen.scale;
+          ctx.save();
+          ctx.translate(tp.x, tp.y);
+          ctx.rotate(wipe * 0.18);
+          ctx.fillStyle = "#5f6b63";
+          ctx.strokeStyle = "#cbd4c7";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.roundRect(-S * 0.055, -S * 0.026, S * 0.11, S * 0.062, 4);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
         }
 
         function renderComplete(toScreen, t) {
@@ -4699,7 +5260,7 @@
               } else {
                 const step = state.steps[state.stepIndex];
                 if (!step || step.type === "rest") {
-                  renderRest(toScreen, animTime);
+                  renderRest(toScreen, animTime, step?.restAction || "breathe");
                 } else {
                   switch (step.exercise?.id) {
                     case "ex_jumping_jacks": renderJumpingJacks(toScreen, animTime, accent); break;
@@ -4766,6 +5327,10 @@
             if (activeProfileId) localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId);
             else localStorage.removeItem(ACTIVE_PROFILE_KEY);
           } catch (_) {}
+          const prof = getActiveProfile();
+          if (prof && (prof.gender === "male" || prof.gender === "female")) {
+            setCoachGender(prof.gender, { persist: true });
+          }
           renderAll();
         }
 
@@ -5475,10 +6040,11 @@
          ===================================================================== */
       initPreset(state.presetKey);
       applyLanguage(currentLang);
+      setCoachGender(state.coachGender, { persist: false });
       ExerciseAnimator.start();
       ProfileManager.hydrate();
       hydrateAudioAssets({ rescanHosted: true });
-      hydrateVideoAssets();
+      hydrateVideoAssets({ rescanHosted: true, bothCoaches: true });
     })();
   </script>
 </body>
