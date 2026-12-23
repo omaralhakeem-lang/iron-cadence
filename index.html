@@ -392,7 +392,7 @@
       background: transparent;
       z-index: 2;
       opacity: 0;
-      transition: opacity 340ms ease;
+      transition: opacity 650ms ease;
     }
 
     .stage-video.is-active {
@@ -3286,6 +3286,8 @@
         }
       }
 
+      const VIDEO_CACHE_VER = "v9";
+
       async function hydrateVideoAssets({ rescanHosted = true, coach = null, bothCoaches = false } = {}) {
         try {
           const saved = await dbGetAll(STORE_VIDEO);
@@ -3314,7 +3316,7 @@
               COACH_VIDEO_SLOTS.map(async (slot) => {
                 const key = `${c}/${slot.file}`;
                 if (videoTracks.has(key)) return;
-                const relUrl = `./video/${c}/${slot.file}`;
+                const relUrl = `./video/${c}/${slot.file}?${VIDEO_CACHE_VER}`;
                 const exists = await probeHostedMedia(relUrl, "video");
                 if (exists) {
                   videoTracks.set(key, { url: relUrl, source: "hosted", isObjectUrl: false });
@@ -3905,7 +3907,7 @@
             if (!outgoing.classList.contains("is-active")) {
               outgoing.pause();
             }
-          }, 360);
+          }, 680);
         };
 
         if (playNow) {
@@ -3936,7 +3938,7 @@
       [els.stageVideo, els.stageVideoB].forEach((vidEl) => {
         vidEl.addEventListener("timeupdate", () => {
           if (!vidEl.classList.contains("is-active") || vidEl.loop || state.restHandoffDone) return;
-          if (vidEl.duration && Number.isFinite(vidEl.duration) && (vidEl.duration - vidEl.currentTime) <= 0.42) {
+          if (vidEl.duration && Number.isFinite(vidEl.duration) && (vidEl.duration - vidEl.currentTime) <= 0.68) {
             triggerRestBreatheHandoff();
           }
         });
