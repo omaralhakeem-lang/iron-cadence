@@ -389,7 +389,14 @@
       height: 100%;
       object-fit: cover;
       display: none;
-      background: #000;
+      background: transparent;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 340ms ease;
+    }
+
+    .stage-video.is-active {
+      opacity: 1;
       z-index: 2;
     }
 
@@ -1947,7 +1954,8 @@
       <img id="stageCoachImg" class="stage-coach-img" src="./coaches/coach_male.jpg" alt="" />
       <div class="stage-photo-scrim" aria-hidden="true"></div>
       <canvas id="stageCanvas" class="stage-canvas" aria-hidden="true"></canvas>
-      <video id="stageVideo" class="stage-video" poster="./coaches/coach_male.jpg" muted loop playsinline webkit-playsinline preload="auto"></video>
+      <video id="stageVideo" class="stage-video is-active" poster="./coaches/coach_male.jpg" muted loop playsinline webkit-playsinline preload="auto"></video>
+      <video id="stageVideoB" class="stage-video" poster="./coaches/coach_male.jpg" muted loop playsinline webkit-playsinline preload="auto"></video>
       <div class="stage-scrim" aria-hidden="true"></div>
       <span class="reticle tl" aria-hidden="true"></span>
       <span class="reticle tr" aria-hidden="true"></span>
@@ -2768,6 +2776,7 @@
         { file: "rest_towel.mp4",   label: { ar: "استراحة: تجفيف العرق بالمنشفة", en: "Rest: Wiping Sweat (Towel)" } }
       ];
       const EXPECTED_VIDEO_SET = new Set(COACH_VIDEO_SLOTS.map(v => v.file));
+      const PLAY_ONCE_VIDEOS = new Set(["rest_water.mp4", "rest_towel.mp4"]);
 
       const PRESETS = {
         beginner: {
@@ -3450,6 +3459,8 @@
         halfwayFired: false,
         countdownFired: false,
         activeVideoFile: null,
+        activeVideoLayer: 0, // 0 = stageVideo, 1 = stageVideoB
+        restHandoffDone: false,
         coachGender: loadSavedCoach(),
         settingsVideoCoach: loadSavedCoach(),
         wakeLock: null
@@ -3474,6 +3485,7 @@
         if (els.coachThumb) els.coachThumb.src = imgSrc;
         if (els.stageCoachImg) els.stageCoachImg.src = imgSrc;
         if (els.stageVideo) els.stageVideo.poster = imgSrc;
+        if (els.stageVideoB) els.stageVideoB.poster = imgSrc;
         if (els.coachPillText) els.coachPillText.textContent = g === "female" ? t().coachFemalePill : t().coachMalePill;
         if (els.vidCoachMaleBtn) els.vidCoachMaleBtn.classList.toggle("active", state.settingsVideoCoach === "male");
         if (els.vidCoachFemaleBtn) els.vidCoachFemaleBtn.classList.toggle("active", state.settingsVideoCoach === "female");
@@ -3548,6 +3560,7 @@
         stageCoachImg: document.getElementById("stageCoachImg"),
         stageCanvas: document.getElementById("stageCanvas"),
         stageVideo: document.getElementById("stageVideo"),
+        stageVideoB: document.getElementById("stageVideoB"),
         stageTag: document.getElementById("stageTag"),
         stageSourceBadge: document.getElementById("stageSourceBadge"),
         exerciseName: document.getElementById("exerciseName"),
@@ -3865,6 +3878,74 @@
         });
       }
 
+      function getVideoLayers() {
+        const cur = state.activeVideoLayer === 0 ? els.stageVideo : els.stageVideoB;
+        const alt = state.activeVideoLayer === 0 ? els.stageVideoB : els.stageVideo;
+        return { cur, alt };
+      }
+
+      function crossfadeToVideo(url, { loop = true, playNow = true } = {}) {
+        const { cur, alt } = getVideoLayers();
+        const isFirstPlay = state.activeVideoFile === null;
+        const target = isFirstPlay ? cur : alt;
+        const outgoing = isFirstPlay ? alt : cur;
+
+        target.loop = loop;
+        target.muted = true;
+        target.src = url;
+        target.currentTime = 0;
+
+        const reveal = () => {
+          if (!isFirstPlay) {
+            state.activeVideoLayer = state.activeVideoLayer === 0 ? 1 : 0;
+          }
+          target.classList.add("is-active");
+          outgoing.classList.remove("is-active");
+          setTimeout(() => {
+            if (!outgoing.classList.contains("is-active")) {
+              outgoing.pause();
+            }
+          }, 360);
+        };
+
+        if (playNow) {
+          const vp = target.play();
+          if (vp && typeof vp.then === "function") {
+            vp.then(reveal).catch(reveal);
+          } else {
+            reveal();
+          }
+        } else {
+          reveal();
+          target.pause();
+        }
+      }
+
+      function triggerRestBreatheHandoff() {
+        if (state.restHandoffDone || state.status !== "running") return;
+        const step = state.steps[state.stepIndex];
+        if (!step || step.type !== "rest") return;
+        const breatheInfo = resolveCoachVideo("rest_breathe.mp4");
+        state.restHandoffDone = true;
+        if (breatheInfo) {
+          state.activeVideoFile = `${state.coachGender}/rest_breathe.mp4`;
+          crossfadeToVideo(breatheInfo.url, { loop: true, playNow: true });
+        }
+      }
+
+      [els.stageVideo, els.stageVideoB].forEach((vidEl) => {
+        vidEl.addEventListener("timeupdate", () => {
+          if (!vidEl.classList.contains("is-active") || vidEl.loop || state.restHandoffDone) return;
+          if (vidEl.duration && Number.isFinite(vidEl.duration) && (vidEl.duration - vidEl.currentTime) <= 0.42) {
+            triggerRestBreatheHandoff();
+          }
+        });
+        vidEl.addEventListener("ended", () => {
+          if (!vidEl.classList.contains("is-active") || vidEl.loop || state.restHandoffDone) return;
+          triggerRestBreatheHandoff();
+        });
+      });
+
       function syncStageDisplay() {
         if (state.status === "complete") {
           els.stageFrame.dataset.phase = "complete";
@@ -3897,23 +3978,26 @@
           ? t().nextPrefix(nextDisp.title, nextStep.duration)
           : t().nextFinish;
 
-        // AI Coach Video Loop (Male/Female) when active/paused, or Coach Portrait when standing ready
-        const vidInfo = resolveCoachVideo(step.video);
-        const activeVidKey = `${state.coachGender}/${step.video || ""}`;
+        // AI Coach Video Loop (Male/Female) with Play-Once + Breathe Handoff for Water/Towel Rest
+        const desiredVideoFile = (step.type === "rest" && state.restHandoffDone) ? "rest_breathe.mp4" : step.video;
+        const vidInfo = resolveCoachVideo(desiredVideoFile);
+        const activeVidKey = `${state.coachGender}/${desiredVideoFile || ""}`;
         const showLiveVideo = Boolean(vidInfo && (state.status === "running" || state.status === "paused"));
         if (showLiveVideo) {
           els.stageFrame.classList.add("has-video");
           els.stageSourceBadge.textContent = t().stageVideoBadge;
+          const shouldLoop = !PLAY_ONCE_VIDEOS.has(desiredVideoFile);
           if (state.activeVideoFile !== activeVidKey) {
             state.activeVideoFile = activeVidKey;
-            els.stageVideo.src = vidInfo.url;
-            els.stageVideo.currentTime = 0;
-          }
-          if (state.status === "running") {
-            const vp = els.stageVideo.play();
-            if (vp && typeof vp.catch === "function") vp.catch(() => {});
+            crossfadeToVideo(vidInfo.url, { loop: shouldLoop, playNow: state.status === "running" });
           } else {
-            els.stageVideo.pause();
+            const { cur } = getVideoLayers();
+            if (state.status === "running") {
+              const vp = cur.play();
+              if (vp && typeof vp.catch === "function") vp.catch(() => {});
+            } else {
+              cur.pause();
+            }
           }
         } else {
           els.stageFrame.classList.remove("has-video");
@@ -3924,9 +4008,14 @@
 
       function stopStageVideo() {
         if (state.activeVideoFile !== null) {
-          els.stageVideo.pause();
-          els.stageVideo.removeAttribute("src");
-          try { els.stageVideo.load(); } catch (_) {}
+          [els.stageVideo, els.stageVideoB].forEach(v => {
+            v.pause();
+            v.removeAttribute("src");
+            try { v.load(); } catch (_) {}
+          });
+          els.stageVideo.classList.add("is-active");
+          els.stageVideoB.classList.remove("is-active");
+          state.activeVideoLayer = 0;
           state.activeVideoFile = null;
         }
       }
@@ -4077,6 +4166,7 @@
         state.sessionLogged = false;
         state.halfwayFired = false;
         state.countdownFired = false;
+        state.restHandoffDone = false;
 
         els.presetBtns.forEach(btn => {
           const active = btn.dataset.preset === presetKey;
@@ -4186,6 +4276,7 @@
         state.remainingMs = step.duration * 1000;
         state.halfwayFired = false;
         state.countdownFired = false;
+        state.restHandoffDone = false;
         state.lastTickTs = Date.now();
 
         if (playAudio) {
